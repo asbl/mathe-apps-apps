@@ -34,7 +34,7 @@ jobs:
           PW_PATH: ${{ github.workspace }}/node_modules/playwright
           LA_APPS: ${{ github.workspace }}/grundschule/apps:${{ github.workspace }}/sek/apps
         run: |
-          python3 engine/build.py --apps "$LA_APPS%%:*" --apps "${LA_APPS##*:}" --dist engine/dist --all > /dev/null
+          python3 engine/build.py --apps "${{ github.workspace }}/grundschule/apps" --apps "${{ github.workspace }}/sek/apps" --dist engine/dist --all > /dev/null
           cd engine && node tests/vorschau.js | tail -3
       - name: Fehlende Bilder übernehmen und PR öffnen
         env:
