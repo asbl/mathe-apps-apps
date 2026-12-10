@@ -1,0 +1,34 @@
+# Testet die Apps direkt in diesem Repository: Aufgaben-Tests (tasks.test.js) aller Apps gegen die
+# Sek-Engine (Sibling-Checkout, core/assets werden verlinkt). Build und Browser-Tests laufen im
+# Container (asbl/mathe-apps-container), sobald der Pin angehoben wird.
+name: Apps testen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tasks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: asbl/mathe-apps-sek-engine
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Aufgaben-Tests aller Apps (Sek-Engine)
+        run: |
+          set -eo pipefail
+          ln -s ../engine/core grundschule/core
+          ln -s ../engine/assets grundschule/assets
+          ln -s ../engine/core sek/core
+          ln -s ../engine/assets sek/assets
+          for t in grundschule/apps/*/tasks.test.js sek/apps/*/tasks.test.js; do node "$t" | tail -1; done

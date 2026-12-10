@@ -1,0 +1,65 @@
+# Erzeugt fehlende Vorschaubilder (z. B. für die sek-Apps) mit der Sek-Engine und öffnet einen PR.
+# Aufruf: Actions → „Vorschaubilder erzeugen“ → Run workflow (manuell, z. B. nach neuen Apps).
+name: Vorschaubilder erzeugen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  vorschau:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: asbl/mathe-apps-sek-engine
+          path: engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-dejavu-core fonts-noto-core > /dev/null
+      - name: Apps bauen und Vorschaubilder erzeugen
+        env:
+          PW_PATH: ${{ github.workspace }}/node_modules/playwright
+          LA_APPS: ${{ github.workspace }}/grundschule/apps:${{ github.workspace }}/sek/apps
+        run: |
+          python3 engine/build.py --apps "$LA_APPS%%:*" --apps "${LA_APPS##*:}" --dist engine/dist --all > /dev/null
+          cd engine && node tests/vorschau.js | tail -3
+      - name: Fehlende Bilder übernehmen und PR öffnen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          neu=0
+          for b in grundschule sek; do
+            for d in "$b"/apps/*/; do
+              file=$(python3 -c "import json;print(json.load(open('$d/manifest.json'))['file'])")
+              stem="${file%.html}"
+              if [ -f "engine/dist/vorschau/$stem.jpg" ] && [ ! -f "$b/vorschau/$stem.jpg" ]; then
+                mkdir -p "$b/vorschau"
+                cp "engine/dist/vorschau/$stem.jpg" "$b/vorschau/$stem.jpg"
+                echo "neu: $b/vorschau/$stem.jpg"
+                neu=1
+              fi
+            done
+          done
+          if [ "$neu" = 0 ]; then echo "::notice::alle Vorschaubilder vorhanden"; exit 0; fi
+          git switch -c vorschau-bilder
+          git add '*/vorschau/'
+          git commit -qm "Vorschaubilder ergänzt (node tests/vorschau.js der Sek-Engine)"
+          git push -f origin vorschau-bilder
+          gh pr view vorschau-bilder >/dev/null 2>&1 || gh pr create --base main --head vorschau-bilder \
+            --title "Vorschaubilder ergänzt" \
+            --body "Automatisch erzeugt mit der Sek-Engine (`node tests/vorschau.js`) für Apps ohne Vorschaubild."
