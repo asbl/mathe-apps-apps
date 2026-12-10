@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: asbl/mathe-apps-sek-engine
+          repository: asbl/mathe-apps-sek
           path: engine
       - uses: actions/setup-node@v4
         with:
