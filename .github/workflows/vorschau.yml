@@ -57,7 +57,7 @@ jobs:
           done
           if [ "$neu" = 0 ]; then echo "::notice::alle Vorschaubilder vorhanden"; exit 0; fi
           git switch -c vorschau-bilder
-          git add '*/vorschau/'
+          git add -A -- sek/vorschau grundschule/vorschau
           git commit -qm "Vorschaubilder ergänzt (node tests/vorschau.js der Sek-Engine)"
           git push -f origin vorschau-bilder
           gh pr view vorschau-bilder >/dev/null 2>&1 || gh pr create --base main --head vorschau-bilder \
