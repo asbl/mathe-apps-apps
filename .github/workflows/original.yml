@@ -1,0 +1,42 @@
+# Übernimmt wöchentlich Änderungen des Originals (Bingenberger/mathe_lernapps) an den Grundschul-Apps als Pull Request.
+name: Original abgleichen
+
+on:
+  schedule:
+    - cron: "37 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  abgleichen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Änderungen übernehmen
+        id: sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c original-abgleich
+          set +e
+          python3 tools/original.py | tee sync.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          [ "$rc" = 2 ] && git add -A
+          if git diff --cached --quiet; then echo "neu=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -qm "Grundschul-Apps: Änderungen aus dem Original übernommen$([ "$rc" = 2 ] && echo ' – KONFLIKTE von Hand lösen')"
+          echo "neu=ja" >> "$GITHUB_OUTPUT"
+      - name: PR öffnen
+        if: steps.sync.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push -f origin original-abgleich
+          gh pr view original-abgleich >/dev/null 2>&1 || gh pr create --base main --head original-abgleich \
+            --title "Grundschul-Apps aus dem Original übernehmen" \
+            --body "$(printf 'Automatischer Abgleich mit Bingenberger/mathe_lernapps.\n\n```\n%s\n```\n\nVor dem Mergen die CI des Containers (mathe-apps-container) laufen lassen.' "$(cat sync.log)")"

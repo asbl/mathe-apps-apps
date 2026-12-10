@@ -1,0 +1,11 @@
+{
+  "repo": "https://github.com/Bingenberger/mathe_lernapps.git",
+  "zweig": "main",
+  "bereich": "grundschule",
+  "ohne": [
+    "apps/z0_demo"
+  ],
+  "dazu": [
+    "tests/lib"
+  ]
+}

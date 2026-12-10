@@ -1,0 +1,13 @@
+# Verknüpfungen auf Engine und Build-Ausgabe (werden vom Container mit tools/sammlung.py links angelegt)
+*/core
+*/assets
+*/dist
+
+# lokal, nie committet
+tests/env.local.sh
+*/tests/env.local.sh
+*/tests/screenshots/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
