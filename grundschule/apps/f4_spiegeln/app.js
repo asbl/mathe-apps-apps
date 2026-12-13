@@ -579,5 +579,64 @@
     resultText: resultText('schraeg')
   };
 
-  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel, drehen, drehsym, schraeg }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText, reflect, quarterFig };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – festes Beispiel auf einem 8×6-Gitter, Achse in der Mitte (pos2 = 8).
+     Schritt-Felder: cells (Gitterzustand), hl ([[x,y]] Hervorhebung), axis. Die laufende Aufgabe (cur) bleibt unberührt.
+     ===================================================================================================== */
+  const EX_COLS = 8, EX_ROWS = 6, EX_AXIS = { type: 'v', pos2: 8 };
+  const EX_FIG = MG.parse(['##.', '#..', '##.']);                       // nicht symmetrisch: gespiegelt ≠ abgemalt
+  const EX_GIVEN = MG.empty(EX_COLS, EX_ROWS);
+  EX_FIG.forEach((r, y) => r.forEach((c, x) => { EX_GIVEN[y + 1][x] = c; }));
+  const EX_FULL = complete(EX_GIVEN, 'v');                             // richtiges Spiegelbild
+  const EX_SHIFT = MG.copy(EX_GIVEN);                                   // Spiegelbild um eine Spalte verschoben
+  EX_GIVEN.forEach((r, y) => r.forEach((c, x) => { if (c) EX_SHIFT[y][5 - x] = c; }));
+  const EX_COPY = MG.copy(EX_GIVEN);                                    // nur abgemalt (nicht gespiegelt)
+  EX_GIVEN.forEach((r, y) => r.forEach((c, x) => { if (c) EX_COPY[y][x + 4] = c; }));
+  const EX_Q = MG.parse(['##', '#.']);                                  // Viertel für den Faltschnitt
+  const EX_QG = MG.empty(EX_COLS, EX_ROWS); EX_Q.forEach((r, y) => r.forEach((c, x) => { EX_QG[y][x] = c; }));
+  const EX_HALF = complete(EX_QG, 'v'), EX_BOTH = complete(EX_HALF, 'h');
+  const V_F4 = { n: MG.count(EX_GIVEN) };
+
+  /** Erklärung mit Kästchengitter (MirrorGrid, nicht interaktiv) */
+  function gridMount(cols, rows, axis) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'f4-mat f4-explain' });
+      const a = h('div', { class: 'f4-host' });
+      wrap.append(h('div', { class: 'f4-panel' }, a));
+      stage.append(wrap);
+      const m = new MG(a, { cols, rows, cells: MG.empty(cols, rows), axis, edit: 'none', colors: [1, 2], palette: false, tools: false, interactive: false });
+      return {
+        show(step) {
+          m.setState({ cells: step.cells || MG.empty(cols, rows), axis: step.axis || axis });
+          m.highlight(step.hl || null);
+        }
+      };
+    };
+  }
+
+  const explanations = {
+    spiegeln: {
+      steps: () => [
+        { id: 'start', text: T('erk.sp.1', V_F4), cells: EX_GIVEN, axis: EX_AXIS },
+        { id: 'achse', text: T('erk.sp.2', V_F4), cells: EX_GIVEN, axis: EX_AXIS, hl: [[0, 1], [7, 1]] },
+        { id: 'abstand', text: T('erk.sp.3', V_F4), cells: EX_SHIFT, axis: EX_AXIS, hl: [[5, 1], [7, 1]] },
+        { id: 'kopie', text: T('erk.sp.4', V_F4), cells: EX_COPY, axis: EX_AXIS, hl: [[4, 1], [7, 1]] },
+        { id: 'farbe', text: T('erk.sp.5', V_F4), cells: EX_FULL, axis: EX_AXIS },
+        { id: 'richtig', text: T('erk.sp.6', V_F4), cells: EX_FULL, axis: EX_AXIS },
+        { id: 'merke', text: T('erk.sp.7', V_F4), cells: EX_FULL, axis: EX_AXIS }
+      ],
+      mount: gridMount(EX_COLS, EX_ROWS, EX_AXIS)
+    },
+    faltschnitt: {
+      steps: () => [
+        { id: 'start', text: T('erk.fa.1'), cells: EX_QG, axis: EX_AXIS },
+        { id: 'falten', text: T('erk.fa.2'), cells: EX_HALF, axis: EX_AXIS, hl: [[0, 0], [7, 0]] },
+        { id: 'doppelt', text: T('erk.fa.3'), cells: EX_BOTH, axis: { type: 'h', pos2: EX_ROWS }, hl: [[0, 0], [0, 5]] },
+        { id: 'merke', text: T('erk.fa.4'), cells: EX_BOTH, axis: { type: 'h', pos2: EX_ROWS } }
+      ],
+      mount: gridMount(EX_COLS, EX_ROWS, EX_AXIS)
+    }
+  };
+
+  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel, drehen, drehsym, schraeg }, explanations, BILDER, LETTERS, PICS, unfold, complete, pad, axesText, reflect, quarterFig };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

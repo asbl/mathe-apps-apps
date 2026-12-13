@@ -1,10 +1,15 @@
 {
   "task": "Rechne schriftlich: {term}",
-  "col.0": "Einer", "col.1": "Zehner", "col.2": "Hunderter", "col.3": "Tausender", "col.4": "Zehntausender", "col.5": "Hunderttausender", "col.6": "Millionen",
+  "col.0": "Einer",
+  "col.1": "Zehner",
+  "col.2": "Hunderter",
+  "col.3": "Tausender",
+  "col.4": "Zehntausender",
+  "col.5": "Hunderttausender",
+  "col.6": "Millionen",
   "ok": "Richtig. {term} = {diff}.",
   "h2": "{term} = {diff}.",
   "h1.dec": "Rechne Spalte für Spalte von rechts. Das Komma steht untereinander.",
-
   "h1.none.a": "Beginne bei den Einern: {t} − {u}. Rechne dann Spalte für Spalte nach links.",
   "h1.a": "{name}: {t} − {u} geht nicht. Wechsle 1 {next} in 10 {name}. Dann rechnest du {w} − {u}.",
   "h1.null.a": "{name}: {t} − {u} geht nicht, und daneben steht eine 0. Wechsle zuerst weiter links: Aus der 0 wird erst eine 10, dann eine 9.",
@@ -19,7 +24,6 @@
   "ma.changed.a": "1 {next} ist gewechselt in 10 {name}. Jetzt sind es {w}.",
   "ma.taken.a": "{w} − {u} = {r}. Es bleiben {r} {name}.",
   "ma.done": "Fertig gerechnet. Tippe auf „Fertig“.",
-
   "h1.none.e": "Beginne bei den Einern: {u} plus wie viel gleich {t}? Rechne dann Spalte für Spalte nach links.",
   "h1.e": "{name}: Von {u} bis {t} geht es nicht. Ergänze bis {w}: {u} plus wie viel gleich {w}? Schreibe dann den Übertrag 1 in die nächste Spalte.",
   "h1.null.e": "{name}: Von {u} bis {t} geht es nicht. Ergänze bis {w} und schreibe den Übertrag 1. In der nächsten Spalte rechnest du den Übertrag mit.",
@@ -31,9 +35,7 @@
   "ma.short.e": "{name}: unten {u}. Oben steht nur {t}. Wir ergänzen bis {w}.",
   "ma.filled.e": "{u} + {r} = {t}. Es fehlen {r}. Schreibe {r}.",
   "ma.filled.x.e": "{u} + {r} = {w}. Schreibe {r}. 10 {name} werden gebündelt: Übertrag 1 zu den {next}n.",
-
   "nu.p": "Rechne schriftlich. Achte auf die Nullen: {term}",
-
   "pr.p": "Stimmt {term} = {claim}? Mache die Probe: Rechne {claim} + {b}. Entscheide dann.",
   "pr.ja": "Die Rechnung stimmt.",
   "pr.nein": "Die Rechnung stimmt nicht.",
@@ -43,7 +45,6 @@
   "pr.ok.ja": "Richtig. {claim} + {b} = {sum}: Die Rechnung stimmt.",
   "pr.ok.nein": "Richtig. {claim} + {b} = {sum}, nicht {a}: Die Rechnung stimmt nicht.",
   "pr.verdict": "Entscheide",
-
   "de.p": "Fehlerdetektiv: Schau dir die Rechnung an. Was ist hier passiert?",
   "de.klein": "In einer Spalte wurde unten minus oben gerechnet.",
   "de.vergessen.a": "Nach dem Wechseln wurde die Ziffer links nicht um 1 kleiner gemacht.",
@@ -56,7 +57,6 @@
   "de.h2.null": "In der Spalte der {name} steht {got} statt {want}. Richtig ist: {term} = {diff}.",
   "de.h2.stimmt": "Jede Spalte ist richtig: {term} = {diff}.",
   "de.ok": "Richtig erkannt. {term} = {diff}.",
-
   "du.p": "Zieht abwechselnd eine Ziffer und setzt sie in eure Rechnung. Wessen Unterschied liegt am nächsten bei 100?",
   "du.draw": "Ziffer ziehen",
   "du.again": "Neues Spiel",
@@ -67,7 +67,6 @@
   "du.diff": "Unterschied: {s}",
   "du.end": "Kind {p} gewinnt: nur {d} von 100 entfernt.",
   "du.tie": "Unentschieden: beide {d} von 100 entfernt.",
-
   "fo.spiegel.p": "{a} und {b} sind Spiegelzahlen. Rechne {a} − {b}.",
   "fo.spiegel.h1": "Die Zehner fallen weg. Schau nur auf Hunderter und Einer: {h} und {e}.",
   "fo.spiegel.h2": "{a} − {b} = {s}. Das ist {k} · 99.",
@@ -94,12 +93,19 @@
   "fo.groesste.h1.min": "Die Hunderterziffern sollen Nachbarn sein. Dann soll die größere Zahl klein weitergehen und die kleinere groß.",
   "fo.groesste.h2": "{x} − {y} = {s}.",
   "fo.groesste.ok": "Richtig. {x} − {y} = {s}.",
-
   "res.material.3": "Stark! Du hast verstanden, wie das Verfahren geht.",
   "res.begleitet.3": "Stark! Du rechnest Spalte für Spalte richtig.",
   "res.selbst.3": "Stark! Du rechnest schriftlich minus.",
   "res.nullen.3": "Stark! Auch Nullen bringen dich nicht durcheinander.",
   "res.probe.3": "Stark! Du prüfst Rechnungen mit der Probe.",
   "res.detektiv.3": "Stark! Du findest die Fehler.",
-  "res.forscher.3": "Stark geforscht! Du kennst Geheimnisse beim Minusrechnen."
+  "res.forscher.3": "Stark geforscht! Du kennst Geheimnisse beim Minusrechnen.",
+  "erk.b6.head.a": "Schriftliche Subtraktion",
+  "erk.b6.1.a": "Rechne {a} − {b} schriftlich.",
+  "erk.b6.2.a": "Achtung: immer oben − unten rechnen, nie herum! |3 − 8| = 5 wäre falsch ({herum}).",
+  "erk.b6.3.a": "3 − 8 geht nicht: entbündele 1 Zehner von der 2. Dann 13 − 8 = 5.",
+  "erk.b6.4.a": "Zehner: nach dem Entbündeln steht da 1. 1 − 7 geht nicht: wieder entbündeln → 11 − 7 = 4.",
+  "erk.b6.5.a": "Richtig: {a} − {b} = {diff}. Hunderter: 4 − 1 = 3.",
+  "erk.b6.6.a": "Probe: {diff} + {b} = {a}. Stimmt!",
+  "erk.b6.7.a": "Merke: oben − unten, bei zu kleiner Ziffer entbündeln – und die Probe machen."
 }

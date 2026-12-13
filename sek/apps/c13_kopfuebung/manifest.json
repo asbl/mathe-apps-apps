@@ -31,6 +31,31 @@
     "ZAHL_STATT_EXPONENT": "die Zahl statt des Exponenten angegeben",
     "KOMMA_FALSCH": "Komma um eine Stelle falsch gesetzt"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "kopfpotenz",
+      "title": "Potenzen im Kopf: n-mal die Zahl, Nullen bei Zehnerpotenzen",
+      "modes": [
+        "kopfpotenz",
+        "funktion",
+        "umkehren",
+        "zehnerpotenz",
+        "mix"
+      ],
+      "errorCodes": {
+        "QUADRAT_VERDOPPELT": "quadrat",
+        "KUBIK_DREIFACH": "kubik",
+        "BASIS_MAL_EXPONENT": "kubik",
+        "EXPONENT_FALSCH": "kubik",
+        "ZAHL_STATT_EXPONENT": "kubik",
+        "NULLEN_FALSCH": "zehner",
+        "KOMMA_FALSCH": "zehner",
+        "OPERATION_VERWECHSELT": "quadrat",
+        "UMKEHR_FALSCH": "merke"
+      }
+    }
+  ],
   "competences": [
     {"id": "funktionswert", "title": "Funktionswerte im Kopf berechnen und umkehren", "modes": ["funktion", "umkehren"], "hefte": {"standard": [], "F": []}},
     {"id": "potenz_kopf", "title": "Potenzen und Zehnerpotenzen im Kopf", "modes": ["zehnerpotenz", "kopfpotenz"], "hefte": {"standard": [], "F": []}},

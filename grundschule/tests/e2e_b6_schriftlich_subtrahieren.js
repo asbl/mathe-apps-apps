@@ -260,9 +260,28 @@ async function run(browser, name) {
     ok(x.d.a >= 2005 && x.d.a <= 9999, 'Probe bis 10 000');
     eq(p2.errors, [], 'keine Fehler in der Konsole'); }
 
+  section('Erklärungen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await setMethod(page, 'abziehen');                       // frischer Kontext: Pflicht-Einstellung (Verfahren) setzen
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'entbuendeln', i: 0, n: 7, step: 'start' }, '„Entbündeln“ direkt geöffnet (eine Erklärung), Schritt 1 von 7');
+  eq(await page.locator('.erk .sc').count(), 1, 'schriftliches Schema im Material');
+  await page.locator('.erk-dot').nth(4).click();
+  eq([(await view()).step, (await page.locator('.erk .sc').textContent()).includes('345')], ['richtig', true], 'Schritt 5: richtige Lösung 345 im Schema');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
   section('Ganze Runde, Lehrkraftbereich');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await page.goto(URL0 + '?embed=1&profil=S');
+  await setMethod(page, 'abziehen');                       // frischer Kontext: Pflicht-Einstellung (Verfahren) setzen
   await page.goto(URL0);
-  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
+  if (await page.locator('.profile-tile').count()) { await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click(); }
   await page.locator('.mode-tile', { hasText: 'Selbst rechnen' }).click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();

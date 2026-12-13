@@ -90,6 +90,37 @@
     "WEG_ERGAENZT": "Beobachtung: Rechenweg Ergänzen gewählt",
     "WEG_OHNE_FELD": "Beobachtung: ohne das Feld gerechnet"
   },
+  "laufzeit": {
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "erklaerungen": [
+    {
+      "id": "zerlegen",
+      "title": "Zerlegen: Warum rechne ich beide Teile mal?",
+      "modes": [
+        "zerlegen",
+        "waehlen"
+      ],
+      "errorCodes": {
+        "TEILPRODUKT_FEHLT": "falle",
+        "TEILPRODUKT_FALSCH": "links"
+      }
+    },
+    {
+      "id": "ergaenzen",
+      "title": "Ergänzen: Warum ziehe ich ganze Spalten ab?",
+      "modes": [
+        "ergaenzen",
+        "waehlen"
+      ],
+      "errorCodes": {
+        "NUR_SPALTEN_ABGEZOGEN": "falle",
+        "PLUS_STATT_MINUS": "minus"
+      }
+    }
+  ],
   "competences": [
     {
       "id": "zerlegen",

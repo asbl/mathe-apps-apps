@@ -66,5 +66,12 @@
   "res.probe.3": "Stark! Rest und Probe stimmen.",
   "res.zehner.3": "Stark! Durch Zehnerzahlen geht es leicht.",
   "res.detektiv.3": "Stark! Du findest jeden Fehler.",
-  "res.forscher.3": "Stark! Du denkst wie ein Teiler-Fuchs."
+  "res.forscher.3": "Stark! Du denkst wie ein Teiler-Fuchs.",
+  "erk.c7.1": "Schriftlich dividieren: 612 : 3.",
+  "erk.c7.2": "Stelle für Stelle von links beginnen: 6 : 3 = 2.",
+  "erk.c7.3": "Nächste Ziffer herunterholen: 1. 1 : 3 geht nicht → 0 in den Quotienten, Rest 1. Dann 12 : 3 = 4.",
+  "erk.c7.4": "Achtung: Die 0 im Quotienten gehört dazu – sonst ist die Stellenzahl falsch. 612 : 3 = 204.",
+  "erk.c7.5": "Der Rest muss immer kleiner sein als der Divisor (hier 3).",
+  "erk.c7.6": "Probe: 204 · 3 = 612, Rest 0. Stimmt!",
+  "erk.c7.7": "Merke: von links stelle für stelle, Ziffer herunterholen, 0 nicht vergessen, Rest prüfen, Probe machen."
 }

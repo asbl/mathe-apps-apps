@@ -43,6 +43,14 @@
     "DREHRICHTUNG": "in die Gegenrichtung gedreht (gegen den Uhrzeigersinn)",
     "DREHWINKEL": "um einen anderen Winkel gedreht"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "spiegeln", "title": "Spiegelbild ergänzen: gleicher Abstand an der Achse", "modes": ["zauber", "ergaenzen", "symmetrisch", "gespiegelt", "bildspiegel"],
+     "errorCodes": {"SPIEGEL_VERSCHOBEN": "kopie", "SPIEGEL_ABSTAND": "abstand", "SPIEGEL_FARBE": "farbe", "SPIEGELN_DREHEN": "kopie",
+                     "ACHSE_NICHT_ERKANNT": "achse", "ACHSE_VERSCHOBEN": "achse", "ACHSE_FALSCH_JA": "achse"}},
+    {"id": "faltschnitt", "title": "Faltschnitt: jede Faltlinie spiegelt das Bild", "modes": ["faltschnitt", "duell"],
+     "errorCodes": {"FALTSCHNITT_KOPIERT": "falten", "FALTSCHNITT_EINE_LAGE": "doppelt"}}
+  ],
   "competences": [
     {"id": "drehpunkt", "title": "Drehen um einen Punkt, Drehsymmetrie", "modes": ["drehen", "drehsym"],
      "hefte": {"standard": ["K4.symmetrie_und_drehen"], "F": ["K4.symmetrie_und_drehen"]}},

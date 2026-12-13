@@ -16,3 +16,6 @@
 .c12-tab th{ background:var(--accent); color:#fff; }
 .c12-tab .c12-tab-pfeil{ font-size:1.05rem; font-weight:400; vertical-align:middle; }
 .c12-tab .c12-tab-neu{ color:var(--accent); }
+.c12-explain{ gap:.7rem; }
+.c12-plot{ max-width:100%; overflow-x:auto; display:flex; justify-content:center; }
+.c12-plot .pl-svg{ max-width:100%; height:auto; }

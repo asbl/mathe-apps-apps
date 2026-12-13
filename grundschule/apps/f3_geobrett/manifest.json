@@ -3,26 +3,161 @@
   "file": "f3_geobrett.html",
   "title": "Geobrett",
   "subtitle": "Figuren spannen, nachspannen, spiegeln und Flächen vergleichen",
-  "klassen": [1, 2, 3],
+  "klassen": [
+    1,
+    2,
+    3
+  ],
   "leitidee": "Raum und Form",
   "layout": "side",
-  "components": ["cover", "geoboard"],
-  "related": ["f5", "f4", "f2"],
+  "components": [
+    "cover",
+    "geoboard"
+  ],
+  "related": [
+    "f5",
+    "f4",
+    "f2"
+  ],
   "modes": [
-    {"id": "frei", "title": "Frei spannen", "phase": 1, "ab": "I", "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "nachspannen", "title": "Nachspannen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "formen", "title": "Formen spannen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "spiegeln", "title": "Spiegeln an einer Achse", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "flaechen", "title": "Flächen vergleichen", "phase": 3, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "diktat", "title": "Geobrett-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Geobrett-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]},
-    {"id": "gleichflaeche", "title": "Gleiche Fläche – anderer Umfang", "phase": 1, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]}
+    {
+      "id": "frei",
+      "title": "Frei spannen",
+      "phase": 1,
+      "ab": "I",
+      "free": true,
+      "levels": [
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "nachspannen",
+      "title": "Nachspannen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "formen",
+      "title": "Formen spannen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "spiegeln",
+      "title": "Spiegeln an einer Achse",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "flaechen",
+      "title": "Flächen vergleichen",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "diktat",
+      "title": "Geobrett-Diktat",
+      "phase": 3,
+      "ab": "II",
+      "partner": true,
+      "free": true,
+      "levels": [
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "forscher",
+      "title": "Geobrett-Fuchs",
+      "ab": "III",
+      "levels": [
+        3
+      ],
+      "profiles": [
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "gleichflaeche",
+      "title": "Gleiche Fläche – anderer Umfang",
+      "phase": 1,
+      "ab": "II",
+      "levels": [
+        4
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
   ],
   "levels": [
-    {"id": 1, "title": "Figuren mit geraden Seiten", "zr": 20},
-    {"id": 2, "title": "Figuren mit schrägen Seiten", "zr": 20},
-    {"id": 3, "title": "Drehen, Spiegeln, Flächen", "zr": 20},
-    {"id": 4, "title": "Fläche und Umfang", "zr": 20, "klasse": 4}
+    {
+      "id": 1,
+      "title": "Figuren mit geraden Seiten",
+      "zr": 20
+    },
+    {
+      "id": 2,
+      "title": "Figuren mit schrägen Seiten",
+      "zr": 20
+    },
+    {
+      "id": 3,
+      "title": "Drehen, Spiegeln, Flächen",
+      "zr": 20
+    },
+    {
+      "id": 4,
+      "title": "Fläche und Umfang",
+      "zr": 20,
+      "klasse": 4
+    }
   ],
   "settings": {},
   "errorCodes": {
@@ -38,18 +173,139 @@
     "UMFANG_GLEICH": "gespannte Figur hat denselben Umfang wie die Vorlage",
     "UMFANG_SCHRAEG": "schräge Seiten: Umfang nicht in ganzen Kästchen messbar"
   },
+  "laufzeit": {
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "erklaerungen": [
+    {
+      "id": "flaeche",
+      "title": "Fläche ist nicht Umfang: Kästchen zählen",
+      "modes": [
+        "flaechen",
+        "gleichflaeche",
+        "frei",
+        "forscher"
+      ],
+      "errorCodes": {
+        "FLAECHE_AUSDEHNUNG": "ausdehnung",
+        "FLAECHE_UNGLEICH": "zaehlen",
+        "UMFANG_GLEICH": "umfang",
+        "UMFANG_SCHRAEG": "umfang"
+      }
+    },
+    {
+      "id": "figur",
+      "title": "Geschlossene Figur spannen – nicht gespiegelt oder gedreht",
+      "modes": [
+        "nachspannen",
+        "formen",
+        "diktat",
+        "spiegeln"
+      ],
+      "errorCodes": {
+        "FIGUR_OFFEN": "offen",
+        "FIGUR_GESPIEGELT": "gleich",
+        "FIGUR_GEDREHT": "gleich",
+        "FORM_ECKEN": "ecken",
+        "FORM_EIGENSCHAFT": "ecken",
+        "SPIEGEL_VERSCHOBEN": "gleich",
+        "SPIEGEL_ABSTAND": "gleich"
+      }
+    }
+  ],
   "competences": [
-    {"id": "umfang", "title": "Gleiche Fläche, anderer Umfang (Geobrett)", "modes": ["gleichflaeche"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
-    {"id": "spannen", "title": "Figuren spannen und nachspannen", "modes": ["frei", "nachspannen", "diktat"],
-     "hefte": {"standard": ["K1.flaechen_auslegen_muster", "K2.flaechen_und_geobrett"], "F": ["K1.flaechen_auslegen_muster"]}},
-    {"id": "formen", "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)", "modes": ["formen"],
-     "hefte": {"standard": ["K1.flaechen_auslegen_muster", "K2.flaechen_und_geobrett", "K3.plaene_und_flaechen"], "F": ["K1.flaechen_auslegen_muster"]}},
-    {"id": "spiegeln", "title": "Figuren an einer Achse spiegeln", "modes": ["spiegeln"],
-     "hefte": {"standard": ["K2.flaechen_und_geobrett", "K3.symmetrie_und_muster"], "F": []}},
-    {"id": "flaechen", "title": "Flächen vergleichen", "modes": ["flaechen"],
-     "hefte": {"standard": ["K3.plaene_und_flaechen", "K3.symmetrie_und_muster"], "F": []}},
-    {"id": "forschen", "title": "Figuren am Geobrett untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.plaene_und_flaechen"], "F": []}}
+    {
+      "id": "umfang",
+      "title": "Gleiche Fläche, anderer Umfang (Geobrett)",
+      "modes": [
+        "gleichflaeche"
+      ],
+      "hefte": {
+        "standard": [
+          "K4.flaecheninhalt_und_umfang"
+        ],
+        "F": [
+          "K4.flaecheninhalt_und_umfang"
+        ]
+      }
+    },
+    {
+      "id": "spannen",
+      "title": "Figuren spannen und nachspannen",
+      "modes": [
+        "frei",
+        "nachspannen",
+        "diktat"
+      ],
+      "hefte": {
+        "standard": [
+          "K1.flaechen_auslegen_muster",
+          "K2.flaechen_und_geobrett"
+        ],
+        "F": [
+          "K1.flaechen_auslegen_muster"
+        ]
+      }
+    },
+    {
+      "id": "formen",
+      "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)",
+      "modes": [
+        "formen"
+      ],
+      "hefte": {
+        "standard": [
+          "K1.flaechen_auslegen_muster",
+          "K2.flaechen_und_geobrett",
+          "K3.plaene_und_flaechen"
+        ],
+        "F": [
+          "K1.flaechen_auslegen_muster"
+        ]
+      }
+    },
+    {
+      "id": "spiegeln",
+      "title": "Figuren an einer Achse spiegeln",
+      "modes": [
+        "spiegeln"
+      ],
+      "hefte": {
+        "standard": [
+          "K2.flaechen_und_geobrett",
+          "K3.symmetrie_und_muster"
+        ],
+        "F": []
+      }
+    },
+    {
+      "id": "flaechen",
+      "title": "Flächen vergleichen",
+      "modes": [
+        "flaechen"
+      ],
+      "hefte": {
+        "standard": [
+          "K3.plaene_und_flaechen",
+          "K3.symmetrie_und_muster"
+        ],
+        "F": []
+      }
+    },
+    {
+      "id": "forschen",
+      "title": "Figuren am Geobrett untersuchen (Forscher)",
+      "modes": [
+        "forscher"
+      ],
+      "hefte": {
+        "standard": [
+          "K3.plaene_und_flaechen"
+        ],
+        "F": []
+      }
+    }
   ]
 }

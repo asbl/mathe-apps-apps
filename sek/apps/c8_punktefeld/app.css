@@ -42,3 +42,19 @@
 }
 
 .pf-filled{ display:grid; place-items:center; min-width:4rem; height:2.6rem; padding:0 .5rem; border:.16rem solid var(--ok); border-radius:.4rem; background:var(--okbg); font-size:1.5rem; font-weight:700; }
+
+/* Erklärung (core/erweiterungen/erklaerung.js): Feld nur zum Zeigen, Punkte hervorheben */
+.pf-field.is-view{ cursor:default; touch-action:auto; max-height:46vh; }
+.pf-field.is-view .pf-knob{ display:none; }
+.pf-dot.pf-pick{ stroke:#ffd23f; stroke-width:1.6; paint-order:stroke; }
+.pf-dot.pf-more.pf-pick{ fill:#ffd23f; stroke:#d1495b; stroke-width:1.1; }
+.pf-dot.pf-gone{ fill:#fff; stroke:#c3cad1; stroke-width:.8; opacity:.6; }
+.pf-open{ display:grid; place-items:center; min-width:4rem; height:2.6rem; padding:0 .5rem; border:.16rem dashed var(--line); border-radius:.4rem; color:var(--mute); font-size:1.5rem; font-weight:700; }
+.pf-explain .pf-row[hidden]{ display:none; }
+
+/* Erklärung: Neues oder Verändertes pulst einmal kurz */
+@keyframes pf-pulse{ 0%{ transform:scale(1); } 40%{ transform:scale(1.5); } 100%{ transform:scale(1); } }
+.pf-dot.pf-new{ transform-box:fill-box; transform-origin:center; animation:pf-pulse .6s ease-out; }
+.pf-explain .pf-row.pf-new{ animation:pf-rowin .5s ease-out; }
+@keyframes pf-rowin{ from{ opacity:0; transform:translateY(.4rem); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .pf-dot.pf-new,.pf-explain .pf-row.pf-new{ animation:none; } }

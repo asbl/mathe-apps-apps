@@ -449,9 +449,48 @@
     resultText: resultText('forscher')
   };
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – schriftliches Schema als Material (nicht interaktiv, cur unberührt).
+     Beispiel: 347 + 128. Schritt-Felder: res 'wrong'|'right'|null, car (Übertrag zeigen), hl (Spalte), ask.
+     ===================================================================================================== */
+  const EX_B5 = { a: 347, b: 128, sum: 475, wrong: 465 };
+  function schemeMountB5(c) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'b5-explain' });
+      const sh = h('div', { class: 'b5-scheme-host' });
+      wrap.append(h('div', { class: 'b5-bhead', text: T('erk.b5.head') }), sh);
+      stage.append(wrap);
+      const w = 4;
+      const f = new S(sh, { rows: [String(c.a), String(c.b)], op: '+', width: w, carry: 'oben', interactive: false });
+      const cellsOf = n => { const cells = new Array(w).fill(''); String(n).split('').reverse().forEach((x, i) => { cells[i] = x; }); return cells; };
+      const t = S.add([c.a, c.b]);
+      return {
+        show(step) {
+          f.highlight(step.hl == null ? null : step.hl);
+          f.setState({ res: step.res === 'right' ? cellsOf(c.sum) : step.res === 'wrong' ? cellsOf(c.wrong) : new Array(w).fill(''),
+                       car: step.car ? t.car : new Array(w + 1).fill('') });
+        }
+      };
+    };
+  }
+  const explanations = {
+    uebertrag: {
+      steps: () => [
+        { id: 'start', text: T('erk.b5.1', EX_B5), res: 'wrong' },
+        { id: 'einer', text: T('erk.b5.2', EX_B5), res: 'wrong', hl: 0, car: true },
+        { id: 'uebertrag', text: T('erk.b5.3', EX_B5), res: 'wrong', hl: 1, car: true,
+          ask: { q: T('erk.b5.q3'), options: [{ label: T('erk.b5.o1') }, { label: T('erk.b5.o2'), ok: true }, { label: T('erk.b5.o3') }], yes: T('erk.b5.y3'), no: T('erk.b5.n3') } },
+        { id: 'spalten', text: T('erk.b5.4'), res: 'wrong', hl: 1 },
+        { id: 'probe', text: T('erk.b5.5', EX_B5), res: 'right', car: true },
+        { id: 'merke', text: T('erk.b5.6', EX_B5), res: 'right', car: true }
+      ],
+      mount: schemeMountB5(EX_B5)
+    }
+  };
+
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
     modes: { material: materialMode, begleitet, selbst, untereinander, ueberschlag, kleckse, zielzahl: { free: zielzahl }, forscher, probe },
-    gen, carries, solState, estOk, rounded, fmt, str, wrongSum
+    explanations, gen, carries, solState, estOk, rounded, fmt, str, wrongSum
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

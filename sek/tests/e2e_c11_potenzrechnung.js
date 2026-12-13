@@ -59,6 +59,33 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'wurzelgesetz');
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
+  section('Erklärungen');
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  eq((await page.locator('.erk-open').allTextContents()).length, 3, 'Startbildschirm: Knopf „Erklärungen“ bietet drei Erklärungen an');
+  await page.locator('.erk-open[data-erk="regeln"]').click();
+  eq(await view(), { id: 'regeln', i: 0, n: 5, step: 'start' }, '„Potenzregeln“ geöffnet, Schritt 1 von 5');
+  await page.locator('.erk-next').click();
+  eq([(await view()).step, await page.locator('.erk-opt').allTextContents()], ['add', ['multiplizieren', 'addieren', 'gar nichts']], 'Schritt 2: Frage zu den Exponenten');
+  await page.locator('.erk-opt', { hasText: 'addieren' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort: „Genau“');
+  await page.locator('.erk-dot').nth(4).click();
+  eq([(await view()).step, await page.locator('.erk .c11-line').count()], ['merke', 3], 'letzter Schritt: drei Merke-Regeln im Material');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=negativ&schritt=3');
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'negativ', i: 2, n: 5, step: 'kehrwert' }, 'per URL: „negativ“, Schritt 3 (Kehrwert)');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&modus=regeln&stufe=1&leise=1', x => !!coded(x, 'EXP_ADDIERT'));
+  await pick(page, coded(t, 'EXP_ADDIERT'));
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler EXP_ADDIERT: Knopf „Erklärung ansehen“ in der Rückmeldung');
+  await why.click();
+  eq(await view(), { id: 'regeln', i: 1, n: 5, step: 'add' }, 'öffnet „Potenzregeln“ am Addier-Schritt');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
   section('Handy');
   await page.setViewportSize({ width: 390, height: 780 });
   await start(page, '?modus=vereinfachen&stufe=2&lock=1&embed=1&seed=5');

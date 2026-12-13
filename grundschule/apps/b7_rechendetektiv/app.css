@@ -19,6 +19,7 @@ div.b7-line{ border:.1rem solid #e0d6b4; }
 .b7-line.is-err, .b7-col.is-err{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .b7-scheme{ display:flex; justify-content:center; }
 .b7-scheme .sc{ --sc-cell:46px; }
+.b7-explain .b7-line{ white-space:normal; text-align:center; }
 .b7-cols{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
 .b7-col{ min-height:3rem; padding:.1rem .7rem; font-weight:700; }
 

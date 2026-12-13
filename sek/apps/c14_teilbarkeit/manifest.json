@@ -35,6 +35,17 @@
     "EINS_IST_PRIM": "die 1 für eine Primzahl gehalten",
     "PRIM_VERKANNT": "Primzahl nicht erkannt"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "teiler", "title": "Teiler oder nicht? – Division mit Rest", "modes": ["teilt"],
+     "errorCodes": {"REST_UEBERSEHEN": "rest", "TEILER_VERKANNT": "rest0"}},
+    {"id": "teilerzahl", "title": "Alle Teiler finden – mit Teilerpaaren", "modes": ["teilerzahl"],
+     "errorCodes": {"NUR_PAARE_GEZAEHLT": "paare", "EINS_ODER_ZAHL_VERGESSEN": "eins", "TEILER_VERGESSEN": "paare"}},
+    {"id": "regeln", "title": "Teilbarkeitsregeln: Endziffer und Quersumme", "modes": ["regeln"],
+     "errorCodes": {"ENDZIFFER_STATT_QUERSUMME": "endziffer", "QUERSUMME_REGEL_VERWECHSELT": "verwechselt", "ENDZIFFERN_REGEL_FALSCH": "endziffer2"}},
+    {"id": "prim", "title": "Primzahl oder nicht?", "modes": ["prim"],
+     "errorCodes": {"UNGERADE_FUER_PRIM": "ungerade", "EINS_IST_PRIM": "eins", "PRIM_VERKANNT": "zwei"}}
+  ],
   "competences": [
     {"id": "teiler", "title": "Teiler erkennen und alle Teiler einer Zahl finden", "modes": ["teilt", "teilerzahl"], "hefte": {"standard": [], "F": []}},
     {"id": "vielfache", "title": "Vielfache einer Zahl bestimmen", "modes": ["vielfache"], "hefte": {"standard": [], "F": []}},

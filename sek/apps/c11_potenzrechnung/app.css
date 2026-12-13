@@ -6,6 +6,13 @@
 .c11-rule .mt{ display:inline; white-space:normal; }
 .c11-rule .mt-sup, .c11-rule .mt-frac, .c11-rule .mt-root{ display:inline-flex; vertical-align:middle; }
 .c11-rule .mt-sup{ vertical-align:super; }
+.c11-explain{ gap:.7rem; }
+.c11-lines{ display:flex; flex-direction:column; align-items:center; gap:.4rem; max-width:100%; }
+.c11-line{ padding:.35rem 1rem; border:.12rem solid var(--line); border-radius:.7rem; background:#fff; font-size:1.6rem; }
+.c11-line.is-err{ border-style:dashed; border-color:var(--hint); background:var(--hintbg); }
+.c11-line .mt{ display:inline; white-space:normal; }
+.c11-line .mt-sup, .c11-line .mt-frac, .c11-line .mt-root{ display:inline-flex; vertical-align:middle; }
+.c11-line .mt-sup{ vertical-align:super; }
 .choices .choice{ font-variant-numeric:lining-nums; }
 /* Formelsatz */
 .mt{ display:inline-flex; align-items:center; flex-wrap:nowrap; white-space:nowrap; line-height:1.15; }

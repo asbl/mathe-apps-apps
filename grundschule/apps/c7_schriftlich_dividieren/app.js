@@ -366,8 +366,37 @@
     start();
   }
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Textzeilen als Material. Beispiel: 612 : 3 = 204.
+     Schritt-Felder: lines: [{ text, err? }].
+     ===================================================================================================== */
+  function explainMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'c7-explain' });
+      const lines = h('div', { class: 'c7-lines' });
+      wrap.append(h('div', { class: 'c7-head', text: typeof head === 'function' ? head() : head }), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'c7-line' + (l.err ? ' is-err' : ''), text: l.text }))); } };
+    };
+  }
+  const explanations = {
+    stellen: {
+      steps: () => [
+        { id: 'start', text: T('erk.c7.1'), lines: [{ text: '612 : 3 = ?' }] },
+        { id: 'stellen', text: T('erk.c7.2'), lines: [{ text: '6 : 3 = 2' }] },
+        { id: 'holen', text: T('erk.c7.3'), lines: [{ text: '1 herunterholen: 1 : 3 = 0, Rest 1' }, { text: '12 : 3 = 4' }] },
+        { id: 'nullen', text: T('erk.c7.4'), lines: [{ text: 'die 0 in den Quotienten nicht vergessen!', err: true }, { text: '612 : 3 = 204' }] },
+        { id: 'rest', text: T('erk.c7.5'), lines: [{ text: 'Rest muss kleiner als der Divisor sein', err: true }, { text: 'hier: Rest 0' }] },
+        { id: 'probe', text: T('erk.c7.6'), lines: [{ text: 'Probe: 204 · 3 = 612, Rest 0' }] },
+        { id: 'merke', text: T('erk.c7.7'), lines: [{ text: 'Stelle für Stelle von links, Ziffer herunterholen, 0 nicht vergessen, Probe' }] }
+      ],
+      mount: explainMount('612 : 3 = ?')
+    }
+  };
+
   LA.app = {
     steps, divide, material, judgeDiv, sayStep, gen, round1,      // für Tests
+    explanations,
     modes: { verteilen, begleitet, selbst, stellen, nullen, probe, zehner, detektiv, rennen: { free: rennen }, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

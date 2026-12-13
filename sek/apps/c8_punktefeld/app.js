@@ -52,19 +52,21 @@
   const bound = b => (b <= 0 ? colX(0) - G5 / 2 : (colX(b - 1) + S + colX(b)) / 2);                 // Grenze vor Spalte b
 
   let cur = null;
-  /** Arbeitsbereich: Feld, Knöpfe, Rechenzeilen. tools: { cut, ext } – welche Griffe es gibt */
+  /** Arbeitsbereich: Feld, Knöpfe, Rechenzeilen. tools: { cut, ext } – welche Griffe es gibt;
+      tools.view: nur zeigen (Erklärung) – keine Griffe, kein Ziehen, die laufende Aufgabe (cur) bleibt unberührt */
   function mount(stage, task, tools) {
     const d = task.data, maxCols = tools.ext ? d.m : d.n;
     const wrap = h('div', { class: 'pf-mat' }), left = h('div', { class: 'pf-left' });
     stage.append(wrap);
     const st = { cut: 0, ext: 0 };
     const W = colX(maxCols) + PADL / 2, H = PADT + d.a * S + PADB;
-    const svg = sv('svg', { class: 'pf-field', viewBox: '0 0 ' + W + ' ' + H, role: 'slider', tabindex: '0', 'aria-valuemin': '0', style: '--pf-cols:' + maxCols });
+    const svg = sv('svg', tools.view ? { class: 'pf-field is-view', viewBox: '0 0 ' + W + ' ' + H, role: 'img', style: '--pf-cols:' + maxCols }
+      : { class: 'pf-field', viewBox: '0 0 ' + W + ' ' + H, role: 'slider', tabindex: '0', 'aria-valuemin': '0', style: '--pf-cols:' + maxCols });
     const dots = [];
     svg.append(Object.assign(sv('text', { x: PADL / 2 - 1, y: PADT + d.a * S / 2 + 3, class: 'pf-side' }), { textContent: String(d.a) }));
     for (let c = 0; c < maxCols; c++) for (let r = 0; r < d.a; r++) {
       const dot = sv('circle', { cx: colX(c) + S / 2, cy: PADT + r * S + S / 2, r: R });
-      dots.push([c, dot]); svg.append(dot);
+      dots.push([c, dot, r]); svg.append(dot);
     }
     const labels = sv('g', { class: 'pf-labels' }), line = sv('line', { class: 'pf-cutline', y1: PADT - 4, y2: H - 2 }),
       knob = sv('circle', { class: 'pf-knob', r: 5, cy: PADT - 6 }), extLine = sv('line', { class: 'pf-extline', y1: PADT - 2, y2: H - 2 }),
@@ -88,11 +90,14 @@
     const mid = (b0, b1) => (bound(b0) + bound(b1)) / 2;
     function draw() {
       const x = st.cut, y = d.n - x, k = st.ext, m = d.n + k;
-      for (const [c, dot] of dots) {
+      for (const [c, dot, r] of dots) {
         let cls = 'pf-dot';
         if (c >= d.n) cls = c < m ? 'pf-dot pf-more' : 'pf-dot pf-ghost';
         else if (x) cls += c < x ? ' pf-l' : ' pf-r';
-        dot.setAttribute('class', cls);
+        const mk = me.mark && me.mark(c, r);                                     // Erklärung: einzelne Punkte hervorheben
+        cls += mk ? ' pf-' + mk : '';
+        const was = (dot.getAttribute('class') || '').replace(' pf-new', '');
+        dot.setAttribute('class', cls + (me.pulse && was !== cls ? ' pf-new' : ''));   // Erklärung: Geändertes kurz pulsen lassen
       }
       labels.replaceChildren();
       if (x) { labels.append(text(mid(0, x), PADT - 5, String(x)), text(mid(x, d.n), PADT - 5, String(y))); }
@@ -104,8 +109,10 @@
       if (tools.ext) { const bx = bound(m); extLine.setAttribute('x1', bx); extLine.setAttribute('x2', bx); extKnob.setAttribute('x', bx - 4); }
       const state = (x ? T('c8.aria.cut', { x, y }) : '') + (k ? T('c8.aria.ext', { k, m }) : '');
       svg.setAttribute('aria-label', T('c8.aria', { a: d.a, n: d.n, state }));
-      svg.setAttribute('aria-valuenow', String(tools.cut && !k ? x : k));
-      svg.setAttribute('aria-valuemax', String(tools.cut && !k ? d.n - 1 : d.m - d.n));
+      if (!tools.view) {
+        svg.setAttribute('aria-valuenow', String(tools.cut && !k ? x : k));
+        svg.setAttribute('aria-valuemax', String(tools.cut && !k ? d.n - 1 : d.m - d.n));
+      }
       if (calc) {
         const q = '?';
         if (tools.mode === 'zerlegen') {
@@ -116,17 +123,19 @@
           rows[2].textContent = d.a + ' · ' + d.n + ' =';
         }
       }
-      LA.app.field = { cut: x, ext: k, x, y: x ? y : 0, m };
+      if (!tools.view) LA.app.field = { cut: x, ext: k, x, y: x ? y : 0, m };
     }
-    function setCut(v) { if (cur.locked) return; st.cut = Math.max(0, Math.min(d.n - 1, v)); if (st.cut) st.ext = 0; note.textContent = ''; draw(); }
-    function setExt(v) { if (cur.locked) return; st.ext = Math.max(0, Math.min(maxCols - d.n, v)); if (st.ext) st.cut = 0; note.textContent = ''; draw(); }
+    function setCut(v) { if (me.locked) return; st.cut = Math.max(0, Math.min(d.n - 1, v)); if (st.cut) st.ext = 0; note.textContent = ''; draw(); }
+    function setExt(v) { if (me.locked) return; st.ext = Math.max(0, Math.min(maxCols - d.n, v)); if (st.ext) st.cut = 0; note.textContent = ''; draw(); }
+    const me = { wrap, st, draw, bar, note, targets, rows, task, setCut, setExt, locked: false, mark: null };
+    if (tools.view) { bar.hidden = true; draw(); return me; }
     // Ziehen: die Position wird auf die nächste Spaltengrenze gerundet.
     const toView = e => { const r = svg.getBoundingClientRect(); return (e.clientX - r.left) * (W / r.width); };
     const nearest = (vx, from, to) => { let best = from; for (let b = from; b <= to; b++) if (Math.abs(bound(b) - vx) < Math.abs(bound(best) - vx)) best = b; return best; };
     let drag = null;
     const apply = e => { const vx = toView(e); if (drag === 'cut') setCut(nearest(vx, 1, d.n - 1)); else setExt(nearest(vx, d.n, maxCols) - d.n); };
     svg.addEventListener('pointerdown', e => {
-      if (cur.locked) return;
+      if (me.locked) return;
       const vx = toView(e);
       drag = !tools.cut ? 'ext' : !tools.ext ? 'cut' : (vx > bound(d.n) - S * 0.6 ? 'ext' : 'cut');
       try { svg.setPointerCapture(e.pointerId); } catch (err) { /* egal */ }
@@ -141,7 +150,7 @@
       e.preventDefault();
       if (tools.cut && !(tools.ext && st.ext)) setCut((st.cut || (dx > 0 ? 0 : 1)) + dx); else setExt(st.ext + dx);
     });
-    cur = { wrap, st, draw, bar, note, targets, task, setCut, setExt, locked: false };
+    cur = me;
     draw();
     return cur;
   }
@@ -267,5 +276,61 @@
     resultText: resultText('waehlen')
   };
 
-  LA.app = { modes: { zerlegen, ergaenzen, waehlen }, vars, genZerlegen, genErgaenzen, genWaehlen, bound, colX };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js): dasselbe Feld, nur zum Zeigen, Schritt für Schritt.
+     Beispiel 9 · 18 wie im Selbstdiagnosebogen (Klasse 5, Nr. 2). Ein Schritt: { id?, text, cut, ext, rows, mark }
+       rows  sichtbare Rechenzeilen mit Ergebnis (Werte oder null = noch offen); mark(c, r, d) → 'pick' | 'gone' | null
+     ===================================================================================================== */
+  const EX = Object.assign(vars(9, 18), { pk_rest: 9 * 2 - 2 });   // übrig bleibende Punkte, wenn nur {k} statt {k} Spalten abgezogen wird
+  /** Erklärung als Feld + Rechnung; jeder Schritt stellt seinen Zustand vollständig her (auch beim Zurückblättern). */
+  function explainMount(mode, tools) {
+    return (stage, ctx) => {
+      const me = mount(stage, { data: EX }, Object.assign({ calc: true, mode, view: true }, tools));
+      me.wrap.classList.add('pf-explain');
+      let shown = 0, started = false;
+      return {
+        show(step) {
+          me.mark = step.mark ? (c, r) => step.mark(c, r, EX) : null;
+          me.st.cut = step.cut || 0; me.st.ext = step.ext || 0;
+          me.pulse = started;
+          me.draw();
+          const vals = step.rows || [];
+          me.rows.forEach((row, i) => { row.parentNode.hidden = i >= vals.length; row.parentNode.classList.toggle('pf-new', started && i >= shown && i < vals.length); });
+          me.targets.forEach((el, i) => el.replaceChildren(vals[i] != null ? h('span', { class: 'pf-filled', text: String(vals[i]) }) : h('span', { class: 'pf-open', text: '?' })));
+          shown = vals.length; started = true;
+        }
+      };
+    };
+  }
+  const T9 = k => T(k, EX);
+  const ergaenzenSteps = () => {
+    const extra = (c, r, d) => c >= d.n && c < d.m;
+    return [
+      { id: 'start', text: T9('erk.er.1') },
+      { id: 'nachbar', text: T9('erk.er.2'), ext: EX.k, rows: [EX.pm] },
+      { id: 'zuviel', text: T9('erk.er.3'), ext: EX.k, rows: [EX.pm] },
+      { id: 'falle', text: T9('erk.er.4'), ask: { q: T9('erk.er.q4'), options: [{ label: '0' }, { label: String(EX.pk_rest), ok: true }, { label: String(EX.pk) }], yes: T9('erk.er.y4'), no: T9('erk.er.n4') }, ext: EX.k, rows: [EX.pm], mark: (c, r, d) => (extra(c, r, d) && r === 0 ? 'gone' : null) },
+      { id: 'spalten', text: T9('erk.er.5'), ext: EX.k, rows: [EX.pm, EX.pk], mark: (c, r, d) => (extra(c, r, d) ? 'gone' : null) },
+      { id: 'minus', text: T9('erk.er.6'), ext: EX.k, rows: [EX.pm, EX.pk, EX.p], mark: (c, r, d) => (extra(c, r, d) ? 'gone' : null) },
+      { id: 'merke', text: T9('erk.er.7'), ext: EX.k, rows: [EX.pm, EX.pk, EX.p], mark: (c, r, d) => (extra(c, r, d) ? 'gone' : null) }
+    ];
+  };
+  const zerlegenSteps = () => {
+    const right = (c, r, d) => c >= d.t && c < d.n;
+    return [
+      { id: 'start', text: T9('erk.ze.1') },
+      { id: 'linie', text: T9('erk.ze.2'), cut: EX.t },
+      { id: 'links', text: T9('erk.ze.3'), cut: EX.t, rows: [EX.pt] },
+      { id: 'falle', text: T9('erk.ze.4'), ask: { q: T9('erk.ze.q4'), options: [{ label: '1' }, { label: String(EX.a), ok: true }, { label: String(EX.t) }], yes: T9('erk.ze.y4'), no: T9('erk.ze.n4') }, cut: EX.t, rows: [EX.pt], mark: (c, r, d) => (right(c, r, d) && r === 0 ? 'pick' : null) },
+      { id: 'rechts', text: T9('erk.ze.5'), cut: EX.t, rows: [EX.pt, EX.pe], mark: (c, r, d) => (right(c, r, d) ? 'pick' : null) },
+      { id: 'summe', text: T9('erk.ze.6'), cut: EX.t, rows: [EX.pt, EX.pe, EX.p] },
+      { id: 'merke', text: T9('erk.ze.7'), cut: EX.t, rows: [EX.pt, EX.pe, EX.p] }
+    ];
+  };
+  const explanations = {
+    zerlegen: { steps: zerlegenSteps, mount: explainMount('zerlegen', { cut: true }) },
+    ergaenzen: { steps: ergaenzenSteps, mount: explainMount('ergaenzen', { ext: true }) }
+  };
+
+  LA.app = { modes: { zerlegen, ergaenzen, waehlen }, explanations, vars, genZerlegen, genErgaenzen, genWaehlen, bound, colX };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

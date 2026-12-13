@@ -58,6 +58,22 @@
     "VORZEICHEN": "Vorzeichen der Lösung falsch",
     "WURZEL_PLUSMINUS": "Wurzel als ±-Wert oder negativ angegeben (√16 = ±4)"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "regeln", "title": "Potenzregeln: Basis bleibt, Exponenten rechnen", "modes": ["regeln", "vereinfachen"],
+     "errorCodes": {"EXP_ADDIERT": "add", "EXP_MULTIPLIZIERT": "add", "EXP_DIVIDIERT": "quot", "REGEL_VERWECHSELT": "add",
+                     "POTENZ_ALS_FAKTOR": "klammer", "SUMME_ALS_PRODUKT": "klammer", "FAKTOREN_ADDIERT": "klammer",
+                     "FAKTOR_IN_POTENZ": "klammer", "FAKTOR_VERGESSEN": "klammer", "FAKTOR_NICHT_POTENZIERT": "klammer",
+                     "BASIS_MAL_EXPONENT": "klammer", "BASEN_MULTIPLIZIERT": "merke", "BASEN_ADDIERT": "merke"}},
+    {"id": "negativ", "title": "Exponent 0 und negativ: Kehrwert bilden", "modes": ["negativ", "vereinfachen", "wurzel"],
+     "errorCodes": {"NEG_EXP_ALS_MINUS": "kehrwert", "KEHRWERT_FEHLT": "kehrwert", "NEG_EXP_FALSCH": "kehrwert", "NEG_EXP_VERGESSEN": "kehrwert",
+                     "ZAEHLER_VERGESSEN": "kehrwert", "BRUCH_ALS_FAKTOR": "kehrwert", "WURZEL_VERGESSEN": "kehrwert",
+                     "NULL_EXPONENT": "null", "MINUS_ZUR_BASIS": "vorzeichen", "MINUS_VOR_POTENZ": "vorzeichen"}},
+    {"id": "gleichung", "title": "Potenzgleichungen: wie viele Lösungen?", "modes": ["gleichung", "wurzel"],
+     "errorCodes": {"WURZEL_PLUSMINUS": "wurzel", "MINUS_LOESUNG_FEHLT": "wurzel",
+                     "GERADE_NEGATIV": "negativ", "UNGERADE_KEINE": "negativ", "PLUSMINUS_UNGERADE": "negativ",
+                     "VORZEICHEN": "negativ", "VORZEICHEN_UNGERADE": "negativ"}}
+  ],
   "competences": [
     {"id": "regeln", "title": "Potenzregeln erkennen und anwenden (SD Nr. 3, 4)", "modes": ["regeln"], "hefte": {"standard": [], "F": []}},
     {"id": "negativ", "title": "Potenzen mit Exponent null und negativem Exponenten berechnen, Minuszeichen deuten (SD Nr. 5, 6)", "modes": ["negativ"], "hefte": {"standard": [], "F": []}},

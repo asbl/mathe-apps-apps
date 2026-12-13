@@ -400,5 +400,46 @@
     resultText: resultText('gleichflaeche')
   };
 
-  LA.app = { modes: { frei: { free: frei }, nachspannen, formen, spiegeln, flaechen, diktat: { free: diktat }, forscher, gleichflaeche }, FORMS, paras, squareSizes, triangles, straight, poly, perimeter, otherFig, GF };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Geobrett als Material, nicht interaktiv; cur bleibt unberührt.
+     Schritt-Felder: bands: [{ pts, closed, color }] je Brett (bei "figur" ein Brett).
+     ===================================================================================================== */
+  const EX_A = [[0, 0], [4, 0], [4, 1], [0, 1]];                 // 4×1: Fläche 4, Umfang 10
+  const EX_B = [[0, 0], [2, 0], [2, 2], [0, 2]];                 // 2×2: Fläche 4, Umfang 8
+  const EX_Q = [[1, 1], [3, 1], [3, 3], [1, 3]];                  // Ziel-Viereck für „figur"
+  const EX_Q_MIRROR = EX_Q.map(([x, y]) => [4 - x, y]);          // gespiegelt
+  function boardsMount(figs, n) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'f3-mat f3-explain' });
+      const hosts = figs.map(() => host());
+      wrap.append(...hosts.map((a, i) => panel(i ? T('green') : T('blue'), a)));
+      stage.append(wrap);
+      const boards = hosts.map((a, i) => new G(a, { n, fixed: [{ pts: figs[i], closed: true, color: i ? GREEN : BLUE }], interactive: false, small: false, tools: false }));
+      return { show(step) { (step.bands || []).forEach((band, i) => { if (boards[i]) boards[i].setState({ bands: [band] }); }); } };
+    };
+  }
+  const explanations = {
+    flaeche: {
+      steps: () => [
+        { id: 'start', text: T('erk.fl.1'), bands: [{ pts: EX_A, closed: true, color: BLUE }, { pts: EX_B, closed: true, color: GREEN }] },
+        { id: 'zaehlen', text: T('erk.fl.2'), bands: [{ pts: EX_A, closed: true, color: BLUE }, { pts: EX_B, closed: true, color: GREEN }] },
+        { id: 'ausdehnung', text: T('erk.fl.3'), bands: [{ pts: EX_A, closed: true, color: BLUE }, { pts: EX_B, closed: true, color: GREEN }] },
+        { id: 'umfang', text: T('erk.fl.4'), bands: [{ pts: EX_A, closed: true, color: BLUE }, { pts: EX_B, closed: true, color: GREEN }] },
+        { id: 'merke', text: T('erk.fl.5'), bands: [{ pts: EX_A, closed: true, color: BLUE }, { pts: EX_B, closed: true, color: GREEN }] }
+      ],
+      mount: boardsMount([EX_A, EX_B], 5)
+    },
+    figur: {
+      steps: () => [
+        { id: 'start', text: T('erk.fig.1'), bands: [{ pts: EX_Q, closed: true, color: BLUE }] },
+        { id: 'offen', text: T('erk.fig.2'), bands: [{ pts: EX_Q, closed: false, color: BLUE }] },
+        { id: 'gleich', text: T('erk.fig.3'), bands: [{ pts: EX_Q_MIRROR, closed: true, color: 3 }] },
+        { id: 'ecken', text: T('erk.fig.4'), bands: [{ pts: EX_Q, closed: true, color: BLUE }] },
+        { id: 'merke', text: T('erk.fig.5'), bands: [{ pts: EX_Q, closed: true, color: BLUE }] }
+      ],
+      mount: boardsMount([EX_Q], 5)
+    }
+  };
+
+  LA.app = { modes: { frei: { free: frei }, nachspannen, formen, spiegeln, flaechen, diktat: { free: diktat }, forscher, gleichflaeche }, explanations, FORMS, paras, squareSizes, triangles, straight, poly, perimeter, otherFig, GF };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

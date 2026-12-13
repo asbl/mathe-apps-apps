@@ -125,6 +125,33 @@
   };
   const mode = (gen, id) => Object.assign({ generate: gen.generate || gen, resultText: resultText(id) }, common);
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Textzeilen als Material, Schritt für Schritt.
+     Schritt-Felder: lines: [{ text, err? }].
+     ===================================================================================================== */
+  function explainMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'kf-mat kf-explain' });
+      const lines = h('div', { class: 'kf-lines' });
+      wrap.append(h('div', { class: 'kf-term', text: typeof head === 'function' ? head() : head }), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'kf-line' + (l.err ? ' is-err' : ''), text: l.text }))); } };
+    };
+  }
+  const explanations = {
+    kopfpotenz: {
+      steps: () => [
+        { id: 'start', text: T('erk.kp.1'), lines: [{ text: '2^3 = 2 · 2 · 2 = 8' }] },
+        { id: 'quadrat', text: T('erk.kp.2'), lines: [{ text: '3^2 = 3 · 3 = 9', err: true }, { text: '3^2 = 6 wäre falsch' }],
+          ask: { q: T('erk.kp.q2'), options: [{ label: T('erk.kp.o1') }, { label: T('erk.kp.o2'), ok: true }, { label: T('erk.kp.o3') }], yes: T('erk.kp.y2'), no: T('erk.kp.n2') } },
+        { id: 'kubik', text: T('erk.kp.3'), lines: [{ text: '2^3 = 2 · 2 · 2 = 8' }, { text: 'a^n = a · a · … · a  (n-mal)' }] },
+        { id: 'zehner', text: T('erk.kp.4'), lines: [{ text: '10^2 = 100' }, { text: '10^3 = 1000' }, { text: '10^4 = 10000' }] },
+        { id: 'merke', text: T('erk.kp.5'), lines: [{ text: 'a^n = n-mal a' }, { text: '10^n = 1 mit n Nullen' }] }
+      ],
+      mount: explainMount(() => T('erk.kp.head'))
+    }
+  };
+
   LA.app = { modes: { funktion: mode(funktion, 'funktion'), umkehren: mode(umkehren, 'umkehren'), zehnerpotenz: mode(zehnerpotenz, 'zehnerpotenz'),
-    kopfpotenz: mode(kopfpotenz, 'kopfpotenz'), mix: mode(mix, 'mix') }, funktion, umkehren, zehnerpotenz, kopfpotenz, sup };
+    kopfpotenz: mode(kopfpotenz, 'kopfpotenz'), mix: mode(mix, 'mix') }, explanations, funktion, umkehren, zehnerpotenz, kopfpotenz, sup };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

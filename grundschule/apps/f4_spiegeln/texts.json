@@ -150,5 +150,16 @@
   "sc.drehen": "Geodreieck drehen 15°",
   "res.drehen.3": "Stark! Du drehst sicher um den Punkt.",
   "res.drehsym.3": "Stark! Du erkennst Drehsymmetrie.",
-  "res.schraeg.3": "Stark! Du spiegelst mit dem Geodreieck."
+  "res.schraeg.3": "Stark! Du spiegelst mit dem Geodreieck.",
+  "erk.sp.1": "Hier fehlt die rechte Hälfte ({n} Kästchen sind vorgegeben). Die gestrichelte Linie in der Mitte ist die Spiegelachse.",
+  "erk.sp.2": "Jedes Kästchen hat ein Spiegelbild auf der anderen Seite der Achse – das linke Kästchen ganz außen liegt ganz rechts gespiegelt.",
+  "erk.sp.3": "Achtung: Das Spiegelbild liegt nicht direkt an der Achse, sondern gleich weit auf der anderen Seite. Sonst ist es verschoben.",
+  "erk.sp.4": "Nicht einfach abmalen! Beim Spiegeln steht das Bild spiegelverkehrt – links und rechts sind vertauscht. Drehen wäre etwas anderes.",
+  "erk.sp.5": "Die Farbe bleibt beim Spiegeln gleich.",
+  "erk.sp.6": "So sieht das fertige gespiegelte Bild aus.",
+  "erk.sp.7": "Merke: Achse finden, Abstand zählen, auf der anderen Seite ebenso weit setzen. Farbe bleibt.",
+  "erk.fa.1": "Das Papier ist einmal senkrecht gefaltet. Oben links siehst du den Ausschnitt.",
+  "erk.fa.2": "Beim Aufklappen erscheint der Schnitt gespiegelt an der Faltlinie – nicht verschoben kopiert.",
+  "erk.fa.3": "Zweimal gefaltet? Dann spiegelt sich das Bild an beiden Faltlinien: senkrecht und waagerecht.",
+  "erk.fa.4": "Merke: An jeder Faltlinie spiegelt sich das Bild. Beim Aufklappen nie einfach abmalen."
 }

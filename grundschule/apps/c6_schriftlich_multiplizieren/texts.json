@@ -71,5 +71,12 @@
   "h2.multi": "{zeilen} Zusammen: {summe} = {p}.",
   "h2.zeile": "{a} · {d} = {w}.",
   "h2.zeile1": "{a} · {d} = {w}, eine Stelle nach links gerückt: {v}.",
-  "h2.zeilek": "{a} · {d} = {w}, {k} Stellen nach links gerückt: {v}."
+  "h2.zeilek": "{a} · {d} = {w}, {k} Stellen nach links gerückt: {v}.",
+  "erk.c6.1": "Schriftlich multiplizieren: 347 · 12.",
+  "erk.c6.2": "Zuerst mit den Einern der zweiten Zahl: 347 · 2 = 694.",
+  "erk.c6.3": "Achtung: Die zweite Zeile rückt eine Stelle nach links, denn 347 · 1 heißt 347 · 10 = 3470.",
+  "erk.c6.4": "Übertrag nicht vergessen: 347 · 6 = 2082 – 8 schreiben, 2 in die nächste Spalte übertragen.",
+  "erk.c6.5": "Zum Schluss die Zeilen addieren: 694 + 3470 = 4164.",
+  "erk.c6.6": "Mal mit einer 0: die 0 anhängen – 347 · 20 = 6940.",
+  "erk.c6.7": "Merke: zweite Zeile eine Stelle nach links, Übertrag nicht vergessen, dann addieren."
 }
