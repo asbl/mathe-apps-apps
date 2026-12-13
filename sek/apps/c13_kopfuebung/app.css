@@ -5,3 +5,7 @@
 .kf-step{ padding:.3rem 1rem; border:.14rem dashed var(--hint); border-radius:.7rem; background:var(--hintbg); font-size:1.4rem; font-weight:700; }
 .stage{ overflow:auto; justify-content:safe center; }
 @media (max-width: 600px){ .kf-term{ font-size:1.8rem; } .kf-def{ font-size:1.25rem; } }
+.kf-explain{ gap:.7rem; }
+.kf-lines{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.kf-line{ padding:.35rem 1rem; border:.12rem solid var(--line); border-radius:.7rem; background:#fff; font-size:1.6rem; font-weight:700; }
+.kf-line.is-err{ border-style:dashed; border-color:var(--hint); background:var(--hintbg); }

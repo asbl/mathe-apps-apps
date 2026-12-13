@@ -381,9 +381,48 @@
     resultText: resultText('forscher')
   };
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – schriftliches Schema mit Entbündeln als Material (nicht interaktiv).
+     Beispiel: 523 − 178 = 345. Schritt-Felder: res 'wrong'|'right'|null, ex (Entbündeln zeigen), hl (Spalte).
+     ===================================================================================================== */
+  const EX_B6 = { a: 523, b: 178, diff: 345, herum: 455 };
+  function schemeMountB6(c) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'b6-explain' });
+      const sh = h('div', { class: 'b6-scheme-host' });
+      wrap.append(h('div', { class: 'b6-bhead', text: T('erk.b6.head') }), sh);
+      stage.append(wrap);
+      const w = 3;
+      const f = new S(sh, { rows: [String(c.a), String(c.b)], op: '−', width: w, exchange: true, carry: 'none', interactive: false });
+      const cellsOf = n => { const cells = new Array(w).fill(''); String(n).split('').reverse().forEach((x, i) => { cells[i] = x; }); return cells; };
+      const ex = S.exchange(c.a, c.b);
+      return {
+        show(step) {
+          f.highlight(step.hl == null ? null : step.hl);
+          f.setState({ res: step.res === 'right' ? cellsOf(c.diff) : step.res === 'wrong' ? cellsOf(c.herum) : new Array(w).fill(''),
+                       ex: step.ex ? ex : new Array(w).fill('') });
+        }
+      };
+    };
+  }
+  const explanations = {
+    entbuendeln: {
+      steps: () => [
+        { id: 'start', text: T('erk.b6.1', EX_B6), res: null },
+        { id: 'herum', text: T('erk.b6.2', EX_B6), res: 'wrong', hl: 0 },
+        { id: 'entbuendeln', text: T('erk.b6.3.a'), res: null, hl: 0, ex: true },
+        { id: 'nullen', text: T('erk.b6.4.a'), res: null, hl: 1, ex: true },
+        { id: 'richtig', text: T('erk.b6.5', EX_B6), res: 'right', ex: true },
+        { id: 'probe', text: T('erk.b6.6', EX_B6), res: 'right', ex: true },
+        { id: 'merke', text: T('erk.b6.7', EX_B6), res: 'right', ex: true }
+      ],
+      mount: schemeMountB6(EX_B6)
+    }
+  };
+
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
     modes: { material: materialMode, begleitet, selbst, nullen, probe, detektiv, duell: { free: duell }, forscher },
-    gen, solState, colInfo, sayCol, wrongResult, kaprekar, extremes, fmt, str, method
+    explanations, gen, solState, colInfo, sayCol, wrongResult, kaprekar, extremes, fmt, str, method
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

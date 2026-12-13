@@ -40,6 +40,26 @@
     "NULL_PROBLEM": "an einer Null in der ersten Zahl falsch gerechnet",
     "PROBE_FALSCH": "Probe: Umkehraddition falsch gerechnet oder falsch gedeutet"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "entbuendeln",
+      "title": "Schriftlich subtrahieren: Entbündeln, nie falsch herum",
+      "modes": [
+        "material",
+        "begleitet",
+        "selbst",
+        "nullen"
+      ],
+      "errorCodes": {
+        "ENTBUENDELN_VERGESSEN": "entbuendeln",
+        "UEBERTRAG_VERGESSEN": "entbuendeln",
+        "KLEIN_VON_GROSS": "herum",
+        "NULL_PROBLEM": "nullen",
+        "PROBE_FALSCH": "probe"
+      }
+    }
+  ],
   "competences": [
     {"id": "verstehen", "title": "Das Verfahren verstehen (Material, Sprechweise)", "modes": ["material", "begleitet"],
      "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen", "K3.schriftlich_subtrahieren_ergaenzen"]}},

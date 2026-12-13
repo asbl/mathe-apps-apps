@@ -112,6 +112,25 @@ async function run(browser, name) {
   ok((await bubble(page)).startsWith('Richtig'), 'Komma-Eingabe');
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
+  section('Erklärungen');
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'verschieben', i: 0, n: 8, step: 'start' }, '„Verschieben“ direkt geöffnet (eine Erklärung), Schritt 1 von 8');
+  eq(await page.locator('.erk .pl-svg').count(), 1, 'Koordinatensystem im Material');
+  await page.locator('.erk-dot').nth(2).click();
+  eq((await view()).step, 'x', 'Schritt 3: Verschiebung in x');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&modus=verschieben&stufe=2&leise=1', x => !!coded(x, 'VERSCHIEBUNG_X'));
+  await pick(page, coded(t, 'VERSCHIEBUNG_X'));
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler VERSCHIEBUNG_X: Knopf „Erklärung ansehen“');
+  await why.click();
+  eq(await view(), { id: 'verschieben', i: 2, n: 8, step: 'x' }, 'öffnet „Verschieben“ am x-Schritt');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
   section('Handy');
   await page.setViewportSize({ width: 390, height: 780 });
   await start(page, '?modus=verschieben&stufe=2&lock=1&embed=1&seed=5');

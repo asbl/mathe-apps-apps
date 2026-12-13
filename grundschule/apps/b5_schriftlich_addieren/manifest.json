@@ -42,6 +42,27 @@
     "UEBERSCHLAG_FALSCH": "Überschlag passt nicht zur Aufgabe",
     "PROBE_FALSCH": "Probe falsch gerechnet oder falsch gedeutet"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "uebertrag",
+      "title": "Schriftlich addieren: Übertrag in die nächste Spalte",
+      "modes": [
+        "material",
+        "begleitet",
+        "selbst",
+        "untereinander"
+      ],
+      "errorCodes": {
+        "UEBERTRAG_VERGESSEN": "uebertrag",
+        "UEBERTRAG_FALSCH_SPALTE": "uebertrag",
+        "STELLEN_VERSCHOBEN": "spalten",
+        "EINS_ALS_ZEHN": "einer",
+        "UEBERSCHLAG_FALSCH": "merke",
+        "PROBE_FALSCH": "probe"
+      }
+    }
+  ],
   "competences": [
     {"id": "verstehen", "title": "Übertrag als Bündeln verstehen", "modes": ["material", "begleitet"],
      "hefte": {"standard": ["K3.schriftlich_addieren"], "F": ["K3.schriftlich_addieren"]}},

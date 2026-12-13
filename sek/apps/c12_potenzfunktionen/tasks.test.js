@@ -113,4 +113,32 @@ test('Fehlertypen bei typischen Antworten', () => {
   t = find('sachkontext', 2, x => x.data.K === 'sicht' && !x.data.inverse && !Number.isInteger(x.solution));
   assert.ok(MO.sachkontext.check(t, String(t.solution).replace('.', ',')).ok, 'Komma-Eingabe');
 });
+
+test('Erklärungen: Manifest und App-Inhalt passen zusammen', () => {
+  const A = LA.app;
+  const erk = manifest.erklaerungen || [];
+  assert.ok(erk.length >= 1, 'mindestens eine Erklärung im Manifest');
+  assert.deepStrictEqual(manifest.laufzeit, { nutzt: { erklaerung: 1 } });
+  const M = LA.app.modes;
+  const ctx = { t: (k, v) => LA.t(k, v) };
+  for (const e of erk) {
+    const spec = A.explanations[e.id];
+    assert.ok(spec, 'Inhalt fehlt in app.js: ' + e.id);
+    assert.ok(e.modes.every(m => M[m]), 'unbekannter Modus in ' + e.id + ': ' + e.modes.join(','));
+    const steps = spec.steps(ctx);
+    assert.ok(steps.length >= 4, e.id + ': zu wenige Schritte (' + steps.length + ')');
+    const ids = new Set(steps.map(s => s.id));
+    for (const [code, step] of Object.entries(e.errorCodes || {})) {
+      assert.ok(manifest.errorCodes[code], 'unbekannter Fehlercode: ' + code);
+      assert.ok(ids.has(step), e.id + ': Schritt „' + step + '“ fehlt');
+    }
+    for (const s of steps) {
+      assert.ok(typeof s.text === 'string' && s.text && !/(?<!\^)\{[a-z_]+\}/.test(s.text), e.id + ': Platzhalter im Text: ' + s.text);
+      if (s.ask) {
+        assert.ok(s.ask.options.some(o => o.ok), e.id + ': Frage ohne richtige Option');
+        assert.ok(s.ask.yes && s.ask.no, e.id + ': Rückmeldung zur Frage fehlt');
+      }
+    }
+  }
+});
 console.log(`\n${n} Tests bestanden (C12 Potenzfunktionen).`);

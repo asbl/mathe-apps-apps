@@ -60,6 +60,34 @@ async function run(browser, name) {
   await choose(page, false);
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
+  section('Erklärungen');
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  eq((await page.locator('.erk-open').allTextContents()).length, 4, 'Startbildschirm: Knopf „Erklärungen“ bietet vier Erklärungen an');
+  await page.locator('.erk-open[data-erk="regeln"]').click();
+  eq(await view(), { id: 'regeln', i: 0, n: 6, step: 'start' }, '„Teilbarkeitsregeln“ geöffnet, Schritt 1 von 6');
+  await page.locator('.erk-next').click(); await page.locator('.erk-next').click();
+  eq([(await view()).step, await page.locator('.erk .td-line').allTextContents()],
+    ['quersumme', ['2 + 3 + 5 + 8 = 18', '18 : 3 = 6 ohne Rest', '2358 : 3 ohne Rest']], 'Schritt 3: Quersumme steht im Material');
+  await page.locator('.erk-close').click();
+  eq(await page.locator('.erk').count(), 0, 'geschlossen');
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=teiler&schritt=3');
+  await page.waitForSelector('.erk');
+  eq((await view()).step, 'rest', 'per URL ?erklaerung=teiler&schritt=3: Frage-Schritt');
+  eq(await page.locator('.erk-opt').allTextContents(), ['wenn b : a einen Rest lässt', 'wenn b : a ohne Rest aufgeht', 'wenn a kleiner als b ist'], 'Frage mit drei Optionen');
+  await page.locator('.erk-opt', { hasText: 'ohne Rest' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort: „Genau“');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&modus=teilt&stufe=1&leise=1', x => x.solution === false);
+  await choose(page, true);
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler REST_UEBERSEHEN: Knopf „Erklärung ansehen“ in der Rückmeldung');
+  await why.click();
+  eq(await view(), { id: 'teiler', i: 2, n: 5, step: 'rest' }, 'öffnet „teiler“ am Rest-Schritt');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
   section('Handy: Ja/Nein-Knöpfe im Bild');
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto(URL0 + '?modus=teilt&stufe=1&lock=1&embed=1&profil=F&beispiel=1&leise=1&seed=3');

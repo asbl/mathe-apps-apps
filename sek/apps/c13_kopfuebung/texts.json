@@ -26,5 +26,17 @@
   "res.umkehren.3": "Stark! Du rechnest sicher rückwärts.",
   "res.zehnerpotenz.3": "Stark! Du kennst die Zehnerpotenzen.",
   "res.kopfpotenz.3": "Stark! Potenzen kannst du im Kopf.",
-  "res.mix.3": "Stark! Kopf warm für die Stunde."
+  "res.mix.3": "Stark! Kopf warm für die Stunde.",
+  "erk.kp.head": "2^{3} = ?",
+  "erk.kp.1": "2^{3} heißt: 2 · 2 · 2 – die 2 dreimal mit sich selbst malnehmen.",
+  "erk.kp.2": "Quadrat heißt zweimal: 3^{2} = 3 · 3 = 9 – nicht 6!",
+  "erk.kp.q2": "3^{2} = ?",
+  "erk.kp.o1": "6",
+  "erk.kp.o2": "9",
+  "erk.kp.o3": "12",
+  "erk.kp.y2": "Genau: 3 · 3 = 9.",
+  "erk.kp.n2": "Nicht ganz: Quadrat heißt zweimal – 3 · 3 = 9.",
+  "erk.kp.3": "Kubik heißt dreimal: 2^{3} = 2 · 2 · 2 = 8. Allgemein: a^{n} = a · a · … · a (n-mal).",
+  "erk.kp.4": "Zehnerpotenzen: 10^{3} = 1000 – so viele Nullen wie der Exponent. 10^{2} = 100, 10^{4} = 10000.",
+  "erk.kp.5": "Merke: a^{n} = n-mal a · … · a. Bei 10^{n}: 1 mit n Nullen. Umkehraufgabe: √1000 = 10, weil 10^{3} = 1000."
 }

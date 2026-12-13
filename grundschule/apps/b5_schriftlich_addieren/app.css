@@ -58,3 +58,5 @@
   .b5-info{ min-height:1.6rem; max-width:none; }
   .b5-material{ min-height:4rem; }
 }
+.b5-explain{ display:flex; flex-direction:column; align-items:center; gap:.5rem; width:100%; }
+.b5-scheme-host{ display:flex; justify-content:center; }

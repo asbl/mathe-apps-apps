@@ -3,4 +3,7 @@
 .td-term{ padding:.5rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; text-align:center; }
 .td-step{ padding:.3rem 1rem; border:.14rem dashed var(--hint); border-radius:.7rem; background:var(--hintbg); font-size:1.35rem; font-weight:700; text-align:center; }
 .stage{ overflow:auto; justify-content:safe center; }
-@media (max-width: 600px){ .td-term{ font-size:1.55rem; } }
+.td-explain{ gap:.6rem; }
+.td-lines{ display:flex; flex-direction:column; align-items:center; gap:.35rem; }
+.td-line{ padding:.3rem 1rem; border:.14rem dashed var(--hint); border-radius:.7rem; background:var(--hintbg); font-size:1.5rem; font-weight:700; text-align:center; }
+@media (max-width: 600px){ .td-term{ font-size:1.55rem; } .td-line{ font-size:1.25rem; } }

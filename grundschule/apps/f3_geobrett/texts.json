@@ -110,5 +110,15 @@
   "gf.h1": "Gleich viele Kästchen, aber anders angeordnet: lang und schmal hat einen größeren Umfang, kompakt einen kleineren.",
   "gf.h2": "Zum Beispiel diese Figur: Fläche {a}, Umfang {p2}.",
   "gf.ok": "Richtig. Gleiche Fläche ({a}), aber anderer Umfang.",
-  "res.gleichflaeche.3": "Stark! Gleiche Fläche heißt nicht gleicher Umfang."
+  "res.gleichflaeche.3": "Stark! Gleiche Fläche heißt nicht gleicher Umfang.",
+  "erk.fl.1": "Zwei Figuren am Geobrett. Welche hat die größere Fläche?",
+  "erk.fl.2": "Zähle die Kästchen: Die blaue Figur hat 4 Kästchen, die grüne auch 4. Gleiche Fläche!",
+  "erk.fl.3": "Achtung: Die blaue Figur ist lang und dünn – das ist ihre Ausdehnung, nicht ihre Fläche. Fläche zählt nur die Kästchen: 4 = 4.",
+  "erk.fl.4": "Der Umfang ist etwas anderes: Er zählt den Rand. Blau hat Umfang 10, grün hat 8. Gleiche Fläche, anderer Umfang!",
+  "erk.fl.5": "Merke: Fläche = Kästchen zählen. Umfang = Rand entlang. Nicht verwechseln!",
+  "erk.fig.1": "So soll die Figur aussehen: ein Viereck. Spann sie nach.",
+  "erk.fig.2": "Achtung: Das Band muss geschlossen sein – sonst ist es noch keine Figur.",
+  "erk.fig.3": "Spann genau dieselbe Figur – nicht gespiegelt (so wie hier in Rot) und nicht gedreht.",
+  "erk.fig.4": "Zähle die Ecken: 4 Ecken. Das ist ein Viereck.",
+  "erk.fig.5": "Merke: Figur schließen, genau hinsehen – gleiche Figur heißt nicht gespiegelt oder gedreht."
 }

@@ -47,3 +47,8 @@
 .c6-bhead, .c6-bres{ font-weight:700; }
 .c6-sold.c6-row0{ background:#dbe8f8; } .c6-sold.c6-row1{ background:#fde3cc; } .c6-sold.c6-row2{ background:#dcefd9; }
 .c6-guide{ display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; max-width:24rem; }
+.c6-explain{ display:flex; flex-direction:column; align-items:center; gap:.6rem; width:100%; }
+.c6-head{ font-size:1.8rem; font-weight:700; }
+.c6-lines{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.c6-line{ padding:.35rem 1rem; border:.12rem solid var(--line); border-radius:.7rem; background:#fff; font-size:1.5rem; font-weight:700; white-space:normal; }
+.c6-line.is-err{ border-style:dashed; border-color:var(--hint); background:var(--hintbg); }

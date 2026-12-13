@@ -238,6 +238,22 @@ async function run(browser, name) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
+  section('Erklärungen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'uebertrag', i: 0, n: 6, step: 'start' }, '„Übertrag“ direkt geöffnet (eine Erklärung), Schritt 1 von 6');
+  eq(await page.locator('.erk .sc').count(), 1, 'schriftliches Schema im Material');
+  await page.locator('.erk-next').click(); await page.locator('.erk-next').click();
+  eq([(await view()).step, await page.locator('.erk-opt').allTextContents()], ['uebertrag', ['eine 0', 'der Übertrag 1', 'nichts']], 'Schritt 3: Frage zum Übertrag');
+  await page.locator('.erk-opt', { hasText: 'Übertrag 1' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort: „Genau“');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
   section('Ganze Runde, Lehrkraftbereich, Übertrag-Position');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);

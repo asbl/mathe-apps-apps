@@ -421,5 +421,76 @@
     resultText: sum => (sum.stars === 3 ? T('res.rechner.3') : null)
   };
 
-  LA.app = { modes: { stimmt, antippen, warum, schnell, ueberschlag, fallen: { free: fallen }, forscher, rechner }, lead, typo, sortTask, CATS, calc, wrong, steps, numbers, diagnose, estimate, exact, term, CAUSES, GEN, rnd };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – festes Beispiel wie im Selbstdiagnosebogen: 347 + 128.
+     „uebertrag“ zeigt das schriftliche Schema (Komponente scheme), „ueberschlag“ nur Textzeilen.
+     Schritt-Felder: res 'wrong' = behauptetes Ergebnis, 'right' = richtig · car: Übertrag zeigen · hl: Spalte hervorheben · lines: Textzeilen.
+     ===================================================================================================== */
+  const EX_ADD = { op: '+', a: 347, b: 128, right: exact('+', 347, 128), shown: wrong(3, '+', 347, 128, 'UEBERTRAG').shown };
+  const V_ADD = Object.assign({ term: term(EX_ADD), e1: 15, z1: 6, z2: 7 }, EX_ADD);
+  const V_UEB = { term: term(EX_ADD), shown: EX_ADD.shown, ra: 350, rb: 130, est: 480, right: EX_ADD.right, diff: 480 - EX_ADD.shown };
+
+  /** Erklärung mit schriftlichem Schema (ohne die laufende Aufgabe zu berühren) */
+  function schemeMount(c) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'b7-mat b7-explain' });
+      const box = h('div', { class: 'b7-file' },
+        h('div', { class: 'b7-fhead', text: T('file') }),
+        h('div', { class: 'b7-task', text: term(c) + ' = ' + c.shown }));
+      const sh = h('div', { class: 'b7-scheme' });
+      box.append(sh); wrap.append(box); stage.append(wrap);
+      const w = Math.max(len(c.a), len(c.b), len(c.shown)) + 1;
+      const f = new S(sh, { rows: [String(c.a), String(c.b)], op: SIGN[c.op], width: w, carry: 'oben', interactive: false });
+      const cellsOf = n => { const cells = new Array(w).fill(''); String(n).split('').reverse().forEach((x, i) => { cells[i] = x; }); return cells; };
+      const t = S.add([c.a, c.b]);
+      return {
+        show(step) {
+          f.highlight(step.hl == null ? null : step.hl);
+          f.setState({ res: step.res === 'right' ? cellsOf(c.right) : step.res === 'wrong' ? cellsOf(c.shown) : new Array(w).fill(''),
+                       car: step.car ? t.car : new Array(w + 1).fill('') });
+        }
+      };
+    };
+  }
+  /** Erklärung nur mit Textzeilen */
+  function linesMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'b7-mat b7-explain' });
+      const lines = h('div', { class: 'b7-steps' });
+      wrap.append(h('div', { class: 'b7-task b7-big', text: typeof head === 'function' ? head() : head }), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'b7-line' + (l.err ? ' is-err' : ''), text: l.text }))); } };
+    };
+  }
+
+  const explanations = {
+    uebertrag: {
+      steps: () => [
+        { id: 'start', text: T('erk.ue.1', V_ADD), res: 'wrong' },
+        { id: 'einer', text: T('erk.ue.2', V_ADD), res: 'wrong', hl: 0, car: true },
+        { id: 'uebertrag', text: T('erk.ue.3', V_ADD), res: 'wrong', hl: 1,
+          ask: { q: T('erk.ue.q3'), options: [{ label: T('erk.ue.o1') }, { label: T('erk.ue.o2'), ok: true }, { label: T('erk.ue.o3') }], yes: T('erk.ue.y3'), no: T('erk.ue.n3') } },
+        { id: 'spalten', text: T('erk.ue.4', V_ADD), res: 'wrong', hl: 1 },
+        { id: 'herum', text: T('erk.ue.5', V_ADD), res: 'wrong' },
+        { id: 'richtig', text: T('erk.ue.6', V_ADD), res: 'right', car: true },
+        { id: 'merke', text: T('erk.ue.7', V_ADD), res: 'right', car: true }
+      ],
+      mount: schemeMount(EX_ADD)
+    },
+    ueberschlag: {
+      steps: () => [
+        { id: 'start', text: T('erk.ueb.1', V_UEB), lines: [{ text: '347 + 128 = 465  (Rechner zeigt)' }] },
+        { id: 'rundung', text: T('erk.ueb.2', V_UEB), lines: [{ text: '347 ≈ 350' }, { text: '128 ≈ 130' }] },
+        { id: 'ueberschlag', text: T('erk.ueb.3', V_UEB), lines: [{ text: '350 + 130 = 480' }] },
+        { id: 'plausibel', text: T('erk.ueb.4', V_UEB), lines: [{ text: '480 − 465 = 15' }, { text: '15 viel kleiner als 100 → nahe dabei' }],
+          ask: { q: T('erk.ueb.q4', V_UEB), options: [{ label: T('erk.ueb.o1') }, { label: T('erk.ueb.o2'), ok: true }], yes: T('erk.ueb.y4', V_UEB), no: T('erk.ueb.n4', V_UEB) } },
+        { id: 'pruefen', text: T('erk.ueb.5', V_UEB), lines: [{ text: 'genau: 347 + 128 = 475' }, { text: '465 ist falsch – Tippfehler!', err: true }] },
+        { id: 'merke', text: T('erk.ueb.6', V_UEB), lines: [{ text: 'Überschlag = Plausibilitäts-Check' }, { text: 'große Abweichung → genau nachrechnen' }] }
+      ],
+      mount: linesMount(() => T('erk.ueb.head', V_UEB))
+    }
+  };
+
+  LA.app = { modes: { stimmt, antippen, warum, schnell, ueberschlag, fallen: { free: fallen }, forscher, rechner }, explanations,
+    lead, typo, sortTask, CATS, calc, wrong, steps, numbers, diagnose, estimate, exact, term, CAUSES, GEN, rnd };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

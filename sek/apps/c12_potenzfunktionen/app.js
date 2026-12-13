@@ -356,5 +356,49 @@
   const bestimmen = choiceMode('bestimmen', bestimmenTask, bestimmenDraw);
   const wirkung = choiceMode('wirkung', wirkungTask, wirkungDraw);
 
-  LA.app = { modes: { zuordnen, eigenschaften, verschieben, schnitt, bestimmen, wirkung, sachkontext }, fterm, fval, wertebereich, KONTEXTE };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Koordinatensystem als Material (LA.Plot.svg).
+     Schritt-Felder: term (mt-Markup), fns: [{a,n,d,e,color,dash}], vlines/hlines/points.
+     Beispiel: y = x² (grau) und y = (x − 2)² + 1 (blau).
+     ===================================================================================================== */
+  const EX_BASE = { a: 1, n: 2, d: 0, e: 0 }, EX_SHIFT = { a: 1, n: 2, d: 2, e: 1 };
+  const BASE_F = { f: fval(EX_BASE), color: '#9e9e9e', dash: true, width: 2 };
+  const SHIFT_F = { f: fval(EX_SHIFT), color: COLORS[0] };
+  function plotMount() {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'c12-mat c12-explain' });
+      const term = h('div', { class: 'c12-term' });
+      const box = h('div', { class: 'c12-plot' });
+      wrap.append(term, box);
+      stage.append(wrap);
+      return {
+        show(step) {
+          if (step.term) term.replaceChildren(mt(supToMt(step.term)));
+          box.replaceChildren(plot({
+            x: [-5, 5], y: [-5, 5], unit: 24,
+            fns: (step.fns || [BASE_F, SHIFT_F]).map(f => ({ f: f.f || fval(f), color: f.color, dash: !!f.dash, width: f.width || 2 })),
+            vlines: step.vlines || [], hlines: step.hlines || [], points: step.points || [],
+            title: step.title || ''
+          }));
+        }
+      };
+    };
+  }
+  const explanations = {
+    verschieben: {
+      steps: () => [
+        { id: 'start', text: T('erk.vs.1'), term: 'y = (x − 2)^{2} + 1', fns: [BASE_F, SHIFT_F], title: 'grau: y = x², blau: verschoben' },
+        { id: 'y', text: T('erk.vs.2'), term: 'y = (x − 2)^{2} + 1', fns: [BASE_F, SHIFT_F], hlines: [{ y: 1 }], points: [{ x: 2, y: 1, color: '#b32635', label: '(2 | 1)' }] },
+        { id: 'x', text: T('erk.vs.3'), term: 'y = (x − 2)^{2} + 1', fns: [BASE_F, SHIFT_F], vlines: [{ x: 2 }], hlines: [{ y: 1 }], points: [{ x: 2, y: 1, color: '#b32635', label: '(2 | 1)' }] },
+        { id: 'streck', text: T('erk.vs.4'), term: 'y = 2·(x − 2)^{2} + 1', fns: [BASE_F, SHIFT_F, { f: fval({ a: 2, n: 2, d: 2, e: 1 }), color: '#b32635', dash: true }], title: 'rot gestrichelt: a = 2' },
+        { id: 'spiegel', text: T('erk.vs.5'), term: 'y = −(x − 2)^{2} + 1', fns: [BASE_F, SHIFT_F, { f: fval({ a: -1, n: 2, d: 2, e: 1 }), color: '#b32635', dash: true }], title: 'rot gestrichelt: gespiegelt' },
+        { id: 'symmetrie', text: T('erk.vs.6'), term: 'y = x^{2} und y = x^{3}', fns: [BASE_F, { f: x => x ** 3, color: COLORS[2], dash: true }], title: 'x² achsensymmetrisch, x³ punktsymmetrisch' },
+        { id: 'null', text: T('erk.vs.7'), term: '(x − 2)^{2} + 1 = 0', fns: [BASE_F, SHIFT_F], title: 'keine Nullstelle: immer positiv' },
+        { id: 'merke', text: T('erk.vs.8'), term: 'y = a·(x − d)^{2} + e', fns: [BASE_F, SHIFT_F] }
+      ],
+      mount: plotMount()
+    }
+  };
+
+  LA.app = { modes: { zuordnen, eigenschaften, verschieben, schnitt, bestimmen, wirkung, sachkontext }, explanations, fterm, fval, wertebereich, KONTEXTE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

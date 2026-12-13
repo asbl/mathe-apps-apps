@@ -206,6 +206,39 @@ async function run(browser, name) {
     eq(pg.errors, [], 'keine Fehler in der Konsole');
     await c2.close(); }
 
+  section('Erklärungen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  eq(await page.locator('.erk-open').allTextContents(), ['Schriftlich addieren: Übertrag nicht vergessen', 'Überschlag: Rechenergebnisse prüfen'], 'Startbildschirm: beide Erklärungen');
+  await page.locator('.erk-open[data-erk="uebertrag"]').click();
+  eq(await view(), { id: 'uebertrag', i: 0, n: 7, step: 'start' }, '„Übertrag“ geöffnet, Schritt 1 von 7');
+  eq(await page.locator('.erk .b7-scheme').count(), 1, 'schriftliches Schema im Material');
+  await page.locator('.erk-next').click(); await page.locator('.erk-next').click();
+  eq([(await view()).step, await page.locator('.erk-opt').allTextContents()], ['uebertrag', ['eine 0', 'der Übertrag 1', 'nichts']], 'Schritt 3: Frage zum Übertrag');
+  await page.locator('.erk-opt', { hasText: 'Übertrag 1' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort: „Genau“');
+  await page.locator('.erk-dot').nth(5).click();
+  eq([(await view()).step, (await page.locator('.erk .b7-scheme').textContent()).includes('475')], ['richtig', true], 'Schritt 6: richtige Lösung 475 im Schema');
+  await page.locator('.erk-close').click();
+  eq(await page.locator('.erk').count(), 0, 'geschlossen');
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=ueberschlag&schritt=3');
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'ueberschlag', i: 2, n: 6, step: 'ueberschlag' }, 'per URL: „ueberschlag“, Schritt 3');
+  eq(await page.locator('.erk .b7-line').allTextContents(), ['350 + 130 = 480'], 'Schritt 3: Überschlag im Material');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&modus=stimmt&stufe=3&leise=1', x => x.data.c && x.data.c.err === 'UEBERTRAG');
+  await choose(page, t, 'ja');
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler F_UEBERTRAG: Knopf „Erklärung ansehen“ in der Rückmeldung');
+  await why.click();
+  eq(await view(), { id: 'uebertrag', i: 2, n: 7, step: 'uebertrag' }, 'öffnet „Übertrag“ am Fehlerschritt');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
   section('Ganze Runde, Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);

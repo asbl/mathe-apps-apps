@@ -218,6 +218,23 @@ async function run(browser, name) {
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
+  section('Erklärungen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  eq((await page.locator('.erk-open').allTextContents()).length, 2, 'Startbildschirm: zwei Erklärungen');
+  await page.locator('.erk-open[data-erk="flaeche"]').click();
+  eq(await view(), { id: 'flaeche', i: 0, n: 5, step: 'start' }, '„Fläche“ geöffnet, Schritt 1 von 5');
+  eq(await page.locator('.erk .gb').count(), 2, 'zwei Geobretter im Material');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=figur&schritt=2');
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'figur', i: 1, n: 5, step: 'offen' }, 'per URL: „figur“, Schritt 2 (offen)');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
   section('Ganze Runde, Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);

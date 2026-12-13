@@ -282,6 +282,35 @@ async function run(browser, name) {
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
+  section('Erklärungen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  eq(await page.locator('.erk-open').allTextContents(), ['Spiegelbild ergänzen: gleicher Abstand an der Achse', 'Faltschnitt: jede Faltlinie spiegelt das Bild'], 'Startbildschirm: beide Erklärungen');
+  await page.locator('.erk-open[data-erk="spiegeln"]').click();
+  eq(await view(), { id: 'spiegeln', i: 0, n: 7, step: 'start' }, '„Spiegeln“ geöffnet, Schritt 1 von 7');
+  eq(await page.locator('.erk .mg-cell.is-on').count(), 5, 'Schritt 1: fünf vorgegebene Kästchen im Gitter');
+  await page.locator('.erk-next').click();
+  eq([(await view()).step, await page.locator('.erk .mg-cell.is-hl').count()], ['achse', 2], 'Schritt 2: Kästchen und Spiegelbild hervorgehoben');
+  await page.locator('.erk-dot').nth(5).click();
+  eq([(await view()).step, await page.locator('.erk .mg-cell.is-on').count()], ['richtig', 10], 'Schritt 6: fertiges Bild mit 10 Kästchen');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=faltschnitt&schritt=3');
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'faltschnitt', i: 2, n: 4, step: 'doppelt' }, 'per URL: „faltschnitt“, Schritt 3');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&modus=symmetrisch&stufe=1&leise=1', x => x.data.yes === false);
+  await choose(page, t, 'ja');
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler ACHSE_FALSCH_JA: Knopf „Erklärung ansehen“');
+  await why.click();
+  eq(await view(), { id: 'spiegeln', i: 1, n: 7, step: 'achse' }, 'öffnet „Spiegeln“ am Achsen-Schritt');
+  await page.locator('.erk-close').click();
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
   section('Ganze Runde, Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);

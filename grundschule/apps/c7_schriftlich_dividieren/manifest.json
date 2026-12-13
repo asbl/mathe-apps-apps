@@ -37,6 +37,29 @@
     "PROBE_OHNE_REST": "bei der Probe den Rest vergessen",
     "EINMALEINS": "ein falsches Vielfaches des Divisors gewählt"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "stellen",
+      "title": "Schriftlich dividieren: Stelle für Stelle, Nullen nicht vergessen",
+      "modes": [
+        "verteilen",
+        "begleitet",
+        "selbst",
+        "stellen",
+        "nullen",
+        "zehner"
+      ],
+      "errorCodes": {
+        "NULL_IM_QUOTIENT": "nullen",
+        "REST_ZU_GROSS": "rest",
+        "HERUNTERHOLEN": "holen",
+        "STELLENZAHL": "stellen",
+        "PROBE_OHNE_REST": "probe",
+        "EINMALEINS": "merke"
+      }
+    }
+  ],
   "competences": [
     {"id": "verstehen", "title": "Schriftliches Dividieren als Verteilen verstehen", "modes": ["verteilen", "begleitet", "stellen", "detektiv"],
      "hefte": {"standard": ["K4.schriftlich_dividieren"], "F": ["K4.schriftlich_dividieren"]}},

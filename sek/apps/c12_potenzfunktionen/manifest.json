@@ -57,6 +57,32 @@
     "HALBIERT_STATT_WURZEL": "durch den Exponenten geteilt statt die Wurzel gezogen",
     "FAKTOR_VERGESSEN": "Faktor vor der Potenz vergessen"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "verschieben",
+      "title": "Parabel verschieben und strecken: y = a·(x − d)² + e",
+      "modes": [
+        "verschieben",
+        "eigenschaften",
+        "zuordnen"
+      ],
+      "errorCodes": {
+        "VERSCHIEBUNG_X": "x",
+        "VERSCHIEBUNG_Y": "y",
+        "X_Y_VERTAUSCHT": "x",
+        "STRECKFAKTOR": "streck",
+        "SPIEGELUNG": "spiegel",
+        "GERADE_UNGERADE": "symmetrie",
+        "SYMMETRIE": "symmetrie",
+        "NULL_VERLOREN": "null",
+        "NULL_ERFUNDEN": "null",
+        "DEFINITIONSBEREICH": "null",
+        "WERTEBEREICH": "null",
+        "EXP_VORZEICHEN": "null"
+      }
+    }
+  ],
   "competences": [
     {"id": "zuordnen", "title": "Graphen von Potenzfunktionen erkennen und Termen zuordnen (SD Nr. 14)", "modes": ["zuordnen"], "hefte": {"standard": [], "F": []}},
     {"id": "eigenschaften", "title": "Eigenschaften einer Potenzfunktion beschreiben (SD Nr. 15)", "modes": ["eigenschaften"], "hefte": {"standard": [], "F": []}},

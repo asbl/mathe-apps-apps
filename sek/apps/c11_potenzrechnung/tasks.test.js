@@ -87,4 +87,35 @@ test('Fehlertypen bei typischen Antworten', () => {
   t = find('regeln', 1, x => / · /.test(x.data.plain) && x.data.wrongs.some(w => x.data.codes[w] === 'EXP_MULTIPLIZIERT'));
   assert.ok(t);
 });
+
+test('Erklärungen: Manifest und App-Inhalt passen zusammen', () => {
+  const A = LA.app;
+  const erk = manifest.erklaerungen || [];
+  assert.ok(erk.length >= 3, 'mindestens drei Erklärungen im Manifest');
+  assert.deepStrictEqual(manifest.laufzeit, { nutzt: { erklaerung: 1 } });
+  const ctx = { t: (k, v) => LA.t(k, v) };
+  for (const e of erk) {
+    const spec = A.explanations[e.id];
+    assert.ok(spec, 'Inhalt fehlt in app.js: ' + e.id);
+    assert.ok(e.modes.every(m => MO[m]), 'unbekannter Modus in ' + e.id + ': ' + e.modes.join(','));
+    const steps = spec.steps(ctx);
+    assert.ok(steps.length >= 4, e.id + ': zu wenige Schritte (' + steps.length + ')');
+    const ids = new Set(steps.map(s => s.id));
+    for (const [code, step] of Object.entries(e.errorCodes || {})) {
+      assert.ok(manifest.errorCodes[code], 'unbekannter Fehlercode: ' + code);
+      assert.ok(ids.has(step), e.id + ': Schritt „' + step + '“ fehlt');
+    }
+    for (const s of steps) {
+      assert.ok(typeof s.text === 'string' && s.text && !/(?<!\^)\{[a-z_]+\}/.test(s.text), e.id + ': Platzhalter im Text: ' + s.text);
+      assert.ok(Array.isArray(s.lines) && s.lines.length, e.id + ': keine Formelzeilen');
+      if (s.ask) {
+        assert.ok(s.ask.options.some(o => o.ok), e.id + ': Frage ohne richtige Option');
+        assert.ok(s.ask.yes && s.ask.no, e.id + ': Rückmeldung zur Frage fehlt');
+      }
+    }
+  }
+  // Formel-Markup der Erklärungen lässt sich parsen (mt ohne DOM-Werfer) und die Kernregeln stimmen
+  const lines = A.explanations.regeln.steps(ctx).find(s => s.id === 'merke').lines.map(l => l.text);
+  assert.ok(lines.some(l => l.includes('a^{m+n}')) && lines.some(l => l.includes('a^{m·n}')));
+});
 console.log(`\n${n} Tests bestanden (C11 Potenzen, Wurzeln und Gleichungen).`);

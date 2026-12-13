@@ -116,6 +116,73 @@
   };
   const mode = (gen, id) => Object.assign({ generate: gen, resultText: resultText(id) }, common);
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js): dasselbe Material als Textzeilen, Schritt für Schritt.
+     Ein Schritt: { id?, text, lines?: [{ text, err? }] } – lines erscheinen im Material, text in der Sprechblase.
+     Feste Beispiele (wie der Selbstdiagnosebogen): 58 : 7 · 12 · 2358 durch 3 · 51.
+     ===================================================================================================== */
+  function explainMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'td-mat td-explain' });
+      const lines = h('div', { class: 'td-lines' });
+      wrap.append(h('div', { class: 'td-term', text: typeof head === 'function' ? head() : head }), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'td-line' + (l.err ? ' is-err' : ''), text: l.text }))); } };
+    };
+  }
+
+  const V_TEIL = { a: 7, b: 58, q: 8, r: 2, prod: 56 };
+  const V_ZAHL = { n: 12, k: 6 };
+  const V_REGEL = { n: 2358, d: 3, qs: 18 };
+  const V_PRIM = { n: 51, k: 3, other: 17 };
+
+  const explanations = {
+    teiler: {
+      steps: () => [
+        { id: 'start', text: T('erk.teil.1', V_TEIL), lines: [{ text: '58 : 7 = ?' }] },
+        { id: 'div', text: T('erk.teil.2', V_TEIL), lines: [{ text: '58 : 7 = 8' }, { text: '7 · 8 = 56' }] },
+        { id: 'rest', text: T('erk.teil.3', V_TEIL), lines: [{ text: '56 + 2 = 58' }, { text: 'Rest 2', err: true }],
+          ask: { q: T('erk.teil.q3'), options: [{ label: T('erk.teil.o1') }, { label: T('erk.teil.o2'), ok: true }, { label: T('erk.teil.o3') }], yes: T('erk.teil.y3'), no: T('erk.teil.n3') } },
+        { id: 'rest0', text: T('erk.teil.4', V_TEIL), lines: [{ text: '54 : 6 = 9' }, { text: 'Rest 0 → Teiler' }] },
+        { id: 'merke', text: T('erk.teil.5', V_TEIL), lines: [{ text: 'Teiler ⇔ Division ohne Rest' }] }
+      ],
+      mount: explainMount(() => T('erk.teil.head', V_TEIL))
+    },
+    teilerzahl: {
+      steps: () => [
+        { id: 'start', text: T('erk.zahl.1', V_ZAHL), lines: [{ text: 'Teiler von 12: ?' }] },
+        { id: 'paare', text: T('erk.zahl.2', V_ZAHL), lines: [{ text: '1 · 12' }, { text: '2 · 6' }, { text: '3 · 4' }],
+          ask: { q: T('erk.zahl.q2'), options: [{ label: '3' }, { label: '6', ok: true }, { label: '12' }], yes: T('erk.zahl.y2'), no: T('erk.zahl.n2') } },
+        { id: 'eins', text: T('erk.zahl.3', V_ZAHL), lines: [{ text: '1, 2, 3, 4, 6, 12' }] },
+        { id: 'quadrat', text: T('erk.zahl.4'), lines: [{ text: '16 = 4 · 4 → nur eine 4', err: true }, { text: 'Teiler von 16: 1, 2, 4, 8, 16' }] },
+        { id: 'merke', text: T('erk.zahl.5', V_ZAHL), lines: [{ text: '12 hat 6 Teiler' }] }
+      ],
+      mount: explainMount(() => T('erk.zahl.head', V_ZAHL))
+    },
+    regeln: {
+      steps: () => [
+        { id: 'start', text: T('erk.reg.1', V_REGEL), lines: [{ text: '2358 : 3 = ?' }] },
+        { id: 'endziffer', text: T('erk.reg.2', V_REGEL), lines: [{ text: 'Endziffer 8 → durch 3?', err: true }] },
+        { id: 'quersumme', text: T('erk.reg.3', V_REGEL), lines: [{ text: '2 + 3 + 5 + 8 = 18' }, { text: '18 : 3 = 6 ohne Rest' }, { text: '2358 : 3 ohne Rest' }] },
+        { id: 'verwechselt', text: T('erk.reg.4'), lines: [{ text: '3 → Quersumme durch 3' }, { text: '9 → Quersumme durch 9' }, { text: '6 → gerade + Quersumme durch 3' }] },
+        { id: 'endziffer2', text: T('erk.reg.5'), lines: [{ text: '2 → letzte Ziffer gerade' }, { text: '5 → Endziffer 0 oder 5' }, { text: '10 → Endziffer 0' }, { text: '4 → letzte zwei Ziffern durch 4' }] },
+        { id: 'merke', text: T('erk.reg.6', V_REGEL), lines: [{ text: '2358 durch 3 teilbar: ja' }] }
+      ],
+      mount: explainMount(() => T('erk.reg.head', V_REGEL))
+    },
+    prim: {
+      steps: () => [
+        { id: 'start', text: T('erk.prim.1', V_PRIM), lines: [{ text: '51 = ?' }] },
+        { id: 'ungerade', text: T('erk.prim.2', V_PRIM),
+          ask: { q: T('erk.prim.q2', V_PRIM), options: [{ label: '5 · 10' }, { label: '3 · 17', ok: true }, { label: '7 · 7' }], yes: T('erk.prim.y2', V_PRIM), no: T('erk.prim.n2', V_PRIM) } },
+        { id: 'zwei', text: T('erk.prim.3', V_PRIM), lines: [{ text: '51 = 3 · 17', err: true }, { text: 'Teiler: 1, 3, 17, 51' }] },
+        { id: 'eins', text: T('erk.prim.4'), lines: [{ text: '1 hat nur einen Teiler', err: true }] },
+        { id: 'merke', text: T('erk.prim.5', V_PRIM), lines: [{ text: 'Primzahl ⇔ nur 1 und n selbst' }] }
+      ],
+      mount: explainMount(() => T('erk.prim.head', V_PRIM))
+    }
+  };
+
   LA.app = { modes: { teilt: mode(teilt, 'teilt'), teilerzahl: mode(teilerzahl, 'teilerzahl'), vielfache: mode(vielfache, 'vielfache'), regeln: mode(regeln, 'regeln'), prim: mode(prim, 'prim') },
-    teiler, quersumme, isPrime, paare };
+    explanations, teiler, quersumme, isPrime, paare };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

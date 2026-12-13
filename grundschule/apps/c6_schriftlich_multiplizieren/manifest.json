@@ -38,6 +38,28 @@
     "ADD_ZEILEN": "Fehler beim Addieren der Zeilen",
     "UEBERSCHLAG_FALSCH": "Überschlag passt nicht"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {
+      "id": "zeilen",
+      "title": "Schriftlich multiplizieren: zweite Zeile um eine Stelle verschieben",
+      "modes": [
+        "malkreuz",
+        "begleitet",
+        "selbst",
+        "zeilen"
+      ],
+      "errorCodes": {
+        "ZEILE_NICHT_VERSCHOBEN": "zeile",
+        "UEBERTRAG_VOR_MULT": "uebertrag",
+        "UEBERTRAG_VERGESSEN": "uebertrag",
+        "ADD_ZEILEN": "summe",
+        "NULL_MULT": "null",
+        "EINMALEINS": "merke",
+        "UEBERSCHLAG_FALSCH": "merke"
+      }
+    }
+  ],
   "competences": [
     {"id": "einstellig", "title": "Schriftlich mit einstelligem Faktor", "modes": ["malkreuz", "begleitet", "selbst", "kleckse"],
      "hefte": {"standard": ["K4.schriftlich_multiplizieren_einstellig"], "F": ["K4.schriftlich_multiplizieren_einstellig"]}},

@@ -369,5 +369,54 @@
   const wurzel = choiceMode('wurzel', wurzelTask);
   const gleichung = choiceMode('gleichung', gleichungTask);
 
-  LA.app = { modes: { regeln, negativ, vereinfachen, zehner, wurzel, gleichung }, sup, frac, mono, mono2, plain, sci, rootSign };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Formelsatz mit mt(), Schritt für Schritt.
+     Schritt-Felder: lines: [{ text (mt-Markup), err? }] – jede Zeile ist ein Formelblock im Material.
+     ===================================================================================================== */
+  function formulaMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'c11-mat c11-explain' });
+      const lines = h('div', { class: 'c11-lines' });
+      wrap.append(h('div', { class: 'c11-term' }, mt(head)), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'c11-line' + (l.err ? ' is-err' : ''), text: '' }, mt(l.text)))); } };
+    };
+  }
+
+  const explanations = {
+    regeln: {
+      steps: () => [
+        { id: 'start', text: T('erk.rg.1'), lines: [{ text: '2^{3} = 2 · 2 · 2' }, { text: '2^{4} = 2 · 2 · 2 · 2' }] },
+        { id: 'add', text: T('erk.rg.2'), lines: [{ text: '2^{3} · 2^{4} = 2^{3+4} = 2^{7}' }],
+          ask: { q: T('erk.rg.q2'), options: [{ label: T('erk.rg.o1') }, { label: T('erk.rg.o2'), ok: true }, { label: T('erk.rg.o3') }], yes: T('erk.rg.y2'), no: T('erk.rg.n2') } },
+        { id: 'quot', text: T('erk.rg.3'), lines: [{ text: '2^{5} : 2^{2} = 2^{5−2} = 2^{3}' }] },
+        { id: 'klammer', text: T('erk.rg.4'), lines: [{ text: '(2^{3})^{2} = 2^{3·2} = 2^{6}' }, { text: '(a + b)^{2} ≠ a^{2} + b^{2}', err: true }] },
+        { id: 'merke', text: T('erk.rg.5'), lines: [{ text: 'a^{m} · a^{n} = a^{m+n}' }, { text: 'a^{m} : a^{n} = a^{m−n}' }, { text: '(a^{m})^{n} = a^{m·n}' }] }
+      ],
+      mount: formulaMount('2^{3} · 2^{4} = ?')
+    },
+    negativ: {
+      steps: () => [
+        { id: 'start', text: T('erk.ng.1'), lines: [{ text: '2^{−3} = ?' }] },
+        { id: 'null', text: T('erk.ng.2'), lines: [{ text: 'a^{0} = 1  (a ≠ 0)' }, { text: '2^{0} = 1' }] },
+        { id: 'kehrwert', text: T('erk.ng.3'), lines: [{ text: '2^{−3} = \\f{1}{2^{3}} = \\f{1}{8}' }],
+          ask: { q: T('erk.ng.q3'), options: [{ label: '−8' }, { label: '1/8', ok: true }, { label: '8' }], yes: T('erk.ng.y3'), no: T('erk.ng.n3') } },
+        { id: 'vorzeichen', text: T('erk.ng.4'), lines: [{ text: '−2^{3} = −(2^{3}) = −8', err: true }, { text: '(−2)^{2} = 4' }] },
+        { id: 'merke', text: T('erk.ng.5'), lines: [{ text: 'a^{−n} = \\f{1}{a^{n}}' }, { text: 'a^{0} = 1' }] }
+      ],
+      mount: formulaMount('2^{−3} = ?')
+    },
+    gleichung: {
+      steps: () => [
+        { id: 'start', text: T('erk.gl.1'), lines: [{ text: 'x^{2} = 9' }] },
+        { id: 'wurzel', text: T('erk.gl.2'), lines: [{ text: 'x = ±\\r{}{9} = ±3' }],
+          ask: { q: T('erk.gl.q2'), options: [{ label: 'x = 3' }, { label: 'x = ±3', ok: true }, { label: T('erk.gl.o3') }], yes: T('erk.gl.y2'), no: T('erk.gl.n2') } },
+        { id: 'negativ', text: T('erk.gl.3'), lines: [{ text: 'x^{2} = −9  →  keine Lösung', err: true }, { text: 'x^{3} = −8  →  x = −2' }] },
+        { id: 'merke', text: T('erk.gl.4'), lines: [{ text: 'n gerade, b > 0:  x = ±\\r{}{b}' }, { text: 'n gerade, b < 0:  keine Lösung' }, { text: 'n ungerade:  genau eine Lösung' }] }
+      ],
+      mount: formulaMount('x^{2} = 9')
+    }
+  };
+
+  LA.app = { modes: { regeln, negativ, vereinfachen, zehner, wurzel, gleichung }, explanations, sup, frac, mono, mono2, plain, sci, rootSign };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

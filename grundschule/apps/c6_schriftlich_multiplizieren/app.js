@@ -377,8 +377,37 @@
     start();
   }
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Textzeilen als Material. Beispiel: 347 · 12 = 4164.
+     Schritt-Felder: lines: [{ text, err? }].
+     ===================================================================================================== */
+  function explainMount(head) {
+    return (stage, ctx) => {
+      const wrap = h('div', { class: 'c6-explain' });
+      const lines = h('div', { class: 'c6-lines' });
+      wrap.append(h('div', { class: 'c6-head', text: typeof head === 'function' ? head() : head }), lines);
+      stage.append(wrap);
+      return { show(step) { lines.replaceChildren(...(step.lines || []).map(l => h('div', { class: 'c6-line' + (l.err ? ' is-err' : ''), text: l.text }))); } };
+    };
+  }
+  const explanations = {
+    zeilen: {
+      steps: () => [
+        { id: 'start', text: T('erk.c6.1'), lines: [{ text: '347 · 12 = ?' }] },
+        { id: 'einer', text: T('erk.c6.2'), lines: [{ text: '347 · 2 = 694' }] },
+        { id: 'zeile', text: T('erk.c6.3'), lines: [{ text: '347 · 1 = 347 – falsch eingerückt!', err: true }, { text: 'richtig: 347 · 10 = 3470, eine Stelle nach links' }] },
+        { id: 'uebertrag', text: T('erk.c6.4'), lines: [{ text: '347 · 6 = 2082: 8 schreiben, 2 übertragen' }] },
+        { id: 'summe', text: T('erk.c6.5'), lines: [{ text: '694 + 3470 = 4164' }] },
+        { id: 'null', text: T('erk.c6.6'), lines: [{ text: '347 · 20 = 6940 – die 0 anhängen' }] },
+        { id: 'merke', text: T('erk.c6.7'), lines: [{ text: '2. Zeile eine Stelle nach links, Übertrag nicht vergessen, dann addieren' }] }
+      ],
+      mount: explainMount('347 · 12 = ?')
+    }
+  };
+
   LA.app = {
     sayStep, row, model, judgeMul, noCarry, carryFirst, zeroAsOne, zeroAsOneA, noShift, wrongFor, gen, round1,      // für Tests
+    explanations,
     modes: { malkreuz: malkreuzMode, begleitet, selbst, zeilen, ueberschlag, kleckse, detektiv, duell: { free: duell }, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

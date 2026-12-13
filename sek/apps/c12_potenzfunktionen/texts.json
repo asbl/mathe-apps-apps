@@ -142,5 +142,13 @@
   "wk.dreifach": "verdreifacht",
   "wk.mehr": "y wird {v}-mal so groß",
   "wk.weniger": "y wird durch {v} geteilt",
-  "wk.tab": "Beispiel mit a = 1"
+  "wk.tab": "Beispiel mit a = 1",
+  "erk.vs.1": "Zwei Graphen: grau y = x², blau y = (x − 2)² + 1. Was ist mit der Parabel passiert?",
+  "erk.vs.2": "+ 1 außerhalb der Klammer hebt den ganzen Graphen um 1 nach oben. Scheitel bei (2 | 1).",
+  "erk.vs.3": "(x − 2) in der Klammer verschiebt um 2 nach rechts. Merke: Minus in der Klammer heißt rechts, plus heißt links.",
+  "erk.vs.4": "Achtung: Ein Faktor vor der Klammer streckt (a = 2, rot) – hier ist a = 1, die blaue Parabel ist nicht steiler.",
+  "erk.vs.5": "Achtung: Minus vor der Klammer (a = −1, rot) spiegelt die Parabel an der x-Achse – sie öffnet nach unten.",
+  "erk.vs.6": "Symmetrie: gerader Exponent (x²) ist achsensymmetrisch zur y-Achse, ungerader (x³) punktsymmetrisch zum Ursprung.",
+  "erk.vs.7": "Nullstellen: (x − 2)² + 1 ist immer mindestens 1 – der blaue Graph hat keine Nullstelle. y = (x − 2)² hätte eine bei x = 2.",
+  "erk.vs.8": "Merke: y = a·(x − d)² + e – d verschiebt rechts/links, e hebt/senkt, a streckt und spiegelt."
 }

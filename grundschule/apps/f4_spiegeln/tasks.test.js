@@ -257,4 +257,32 @@ test('Forscher: fünf Aufgabenarten', () => {
   for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SPIEGEL_VERSCHOBEN', 'SPIEGEL_ABSTAND', 'SPIEGEL_FARBE', 'ACHSE_FALSCH_JA', 'ACHSE_NICHT_ERKANNT', 'ACHSE_VERSCHOBEN', 'SPIEGELN_DREHEN', 'FALTSCHNITT_KOPIERT', 'FALTSCHNITT_EINE_LAGE', 'DREHRICHTUNG', 'DREHWINKEL'].includes(c));
 });
 
+test('Erklärungen: Manifest und App-Inhalt passen zusammen', () => {
+  const erk = manifest.erklaerungen || [];
+  assert.ok(erk.length >= 2, 'mindestens zwei Erklärungen im Manifest');
+  assert.deepStrictEqual(manifest.laufzeit, { nutzt: { erklaerung: 1 } });
+  const ctx = { t: (k, v) => LA.t(k, v) };
+  for (const e of erk) {
+    const spec = A.explanations[e.id];
+    assert.ok(spec, 'Inhalt fehlt in app.js: ' + e.id);
+    assert.ok(e.modes.every(m => M[m]), 'unbekannter Modus in ' + e.id + ': ' + e.modes.join(','));
+    const steps = spec.steps(ctx);
+    assert.ok(steps.length >= 4, e.id + ': zu wenige Schritte (' + steps.length + ')');
+    const ids = new Set(steps.map(s => s.id));
+    for (const [code, step] of Object.entries(e.errorCodes || {})) {
+      assert.ok(manifest.errorCodes[code], 'unbekannter Fehlercode: ' + code);
+      assert.ok(ids.has(step), e.id + ': Schritt „' + step + '“ fehlt');
+    }
+    for (const s of steps) {
+      assert.ok(typeof s.text === 'string' && s.text && !/\{[a-z_]+\}/.test(s.text), e.id + ': Platzhalter im Text: ' + s.text);
+      assert.ok(Array.isArray(s.cells), e.id + ': Gitterzustand fehlt');
+    }
+  }
+  // Beispiel „spiegeln“: Spiegelbild ist gespiegelt (nicht Kopie) und liegt im gleichen Abstand an der Achse
+  const s = A.explanations.spiegeln.steps(ctx);
+  const full = s.find(x => x.id === 'richtig').cells, copy = s.find(x => x.id === 'kopie').cells;
+  assert.ok(MG.symmetric(full, 'v'), 'fertiges Bild ist achsensymmetrisch');
+  assert.ok(!MG.equal(full, copy), 'Spiegelbild ist keine Kopie');
+});
+
 console.log(n + ' Tests bestanden (f4_spiegeln).');

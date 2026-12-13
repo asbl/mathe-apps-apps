@@ -38,6 +38,13 @@
     "UEBERSCHLAG_RUNDUNG": "beim Überschlag falsch gerundet (zum Beispiel immer abgerundet)",
     "RECHNER_UNGEPRUEFT": "Rechnerergebnis ohne Überschlag übernommen, obwohl falsch"
   },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "uebertrag", "title": "Schriftlich addieren: Übertrag nicht vergessen", "modes": ["stimmt", "antippen", "warum"],
+     "errorCodes": {"F_UEBERTRAG": "uebertrag", "F_ZEHNER": "spalten", "F_STELLE": "spalten", "F_HERUM": "herum", "F_RICHTIG": "start"}},
+    {"id": "ueberschlag", "title": "Überschlag: Rechenergebnisse prüfen", "modes": ["schnell", "ueberschlag", "rechner"],
+     "errorCodes": {"PLAUSIBEL_FALSCH": "plausibel", "UEBERSCHLAG_RUNDUNG": "rundung", "RECHNER_UNGEPRUEFT": "pruefen"}}
+  ],
   "competences": [
     {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["stimmt", "antippen", "warum", "fallen"],
      "hefte": {"standard": ["K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten", "K3.schriftlich_addieren", "K3.schriftlich_subtrahieren_ergaenzen"], "F": ["K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"]}},
