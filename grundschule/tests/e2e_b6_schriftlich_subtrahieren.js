@@ -263,7 +263,9 @@ async function run(browser, name) {
   section('Erklärungen');
   ctx = await newContext(browser); page = await newPage(ctx);
   const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
-  await page.goto(URL0 + '?embed=1&profil=S&leise=1&verfahren=abziehen');
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await setMethod(page, 'abziehen');                       // frischer Kontext: Pflicht-Einstellung (Verfahren) setzen
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
   await page.locator('.erk-home').click();
   await page.waitForSelector('.erk');
   eq(await view(), { id: 'entbuendeln', i: 0, n: 7, step: 'start' }, '„Entbündeln“ direkt geöffnet (eine Erklärung), Schritt 1 von 7');
@@ -275,8 +277,11 @@ async function run(browser, name) {
   await ctx.close();
 
   section('Ganze Runde, Lehrkraftbereich');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await page.goto(URL0 + '?embed=1&profil=S');
+  await setMethod(page, 'abziehen');                       // frischer Kontext: Pflicht-Einstellung (Verfahren) setzen
   await page.goto(URL0);
-  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
+  if (await page.locator('.profile-tile').count()) { await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click(); }
   await page.locator('.mode-tile', { hasText: 'Selbst rechnen' }).click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
