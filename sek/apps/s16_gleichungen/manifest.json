@@ -58,6 +58,7 @@
   { "id": 4, "title": "mit Brüchen und mehreren Schritten", "zr": 100 }
  ],
  "settings": {},
+ "laufzeit": { "nutzt": { "erklaerung": 1 } },
  "errorCodes": {
   "SYNTAX": "Eingabe nicht verstanden – z. B. „x = 3“ oder nur „3“ eingeben",
   "WRONG": "Das stimmt nicht – prüfe die Umformung mit der Compute Engine",

@@ -49,6 +49,7 @@
   { "id": 3, "title": "x⁵, x⁶ und mit Faktor davor", "zr": 1000 }
  ],
  "settings": {},
+ "laufzeit": { "nutzt": { "erklaerung": 1 } },
  "errorCodes": {
   "SYNTAX": "Eingabe nicht verstanden – z. B. „x = 3“, „±4“ oder „-4; 4“",
   "WRONG": "Das Ergebnis stimmt nicht",
