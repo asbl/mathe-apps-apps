@@ -29,3 +29,5 @@
 
 .c9-filled{ display:grid; place-items:center; min-width:4rem; height:3rem; padding:0 .5rem; border:.16rem solid var(--ok); border-radius:.5rem; background:var(--okbg); font-size:1.8rem; font-weight:700; }
 .c9-exp .c9-filled{ min-width:3rem; height:2.4rem; font-size:1.3rem; }
+.c9-steps{ font-size:1.2rem; font-weight:600; }
+.c9-explain{ flex-direction:column; gap:.7rem; }

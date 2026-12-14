@@ -7,6 +7,12 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "balance"],
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "gleichgewicht", "title": "Gleichgewicht an der Waage: beide Seiten wiegen gleich viel",
+     "modes": ["schwerer", "gleichgewicht", "bestimmen", "einheit", "ergaenzen"],
+     "errorCodes": {"GROESSE_GEWICHT": "leichter", "UMWANDLUNG_NULLEN": "umwandlung", "KOMMA_FALSCH": "gleich"}}
+  ],
   "related": ["e4", "e6", "e1", "d5"],
   "modes": [
     {"id": "schwerer", "title": "Schwerer oder leichter?", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},

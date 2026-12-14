@@ -8,6 +8,11 @@
   "layout": "side",
   "components": [],
   "related": ["c8", "c3"],
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "potenz", "title": "Was ist eine Potenz? Basis und Exponent", "modes": ["quadrat", "schreiben", "berechnen", "vergleichen", "richtig"],
+     "errorCodes": {"QUADRAT_VERDOPPELT": "quadrat", "BASIS_MAL_EXPONENT": "fehler", "EXPONENT_FALSCH": "produkt", "VERTAUSCHT": "fehler", "NULLEN_FALSCH": "merke"}}
+  ],
   "modes": [
     {"id": "quadrat", "title": "Quadratzahlen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "schreiben", "title": "Als Potenz schreiben", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},

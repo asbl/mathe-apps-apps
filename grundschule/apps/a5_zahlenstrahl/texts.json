@@ -130,5 +130,13 @@
   "se.h1.b": "Zähle die Augen auf der Karte. Suche dann die Zahl.",
   "se.h2.b": "Es sind {n} Augen. Die Karte gehört an die {n}.",
   "or.p.b": "Lege alle Bildkarten an die passende Zahl.",
-  "or.h1.b": "Zähle bei jeder Karte die Augen. Die kleinste Zahl liegt links."
+  "or.h1.b": "Zähle bei jeder Karte die Augen. Die kleinste Zahl liegt links.",
+  "erk.ab.1": "Der Zahlenstrahl zeigt Zahlen der Reihe nach: weiter rechts ist immer größer. Die großen Striche tragen die Zahlen 0, 5, 10, 15, 20.",
+  "erk.ab.2": "Der Pfeil zeigt auf einen kleinen Strich. Zähle von der beschrifteten Zahl: 10, 11, 12, 13. Jeder kleine Strich ist 1 weiter.",
+  "erk.ab.3": "Die Nachbarn einer Zahl sind die direkt daneben: Vorgänger 12 und Nachfolger 14.",
+  "erk.ab.4": "Weiter rechts heißt größer: 13 liegt rechts von 12, also ist 13 > 12.",
+  "erk.ab.q4": "Was stimmt: 12 und 13?",
+  "erk.ab.y4": "Genau: 13 > 12, denn 13 steht weiter rechts.",
+  "erk.ab.n4": "Schau auf den Strahl: 13 steht rechts von 12 – weiter rechts ist größer, also 13 > 12.",
+  "erk.ab.5": "Merke: Erst zur großen beschrifteten Zahl gehen, dann die kleinen Striche zählen (jeder = 1). Weiter rechts = größer."
 }

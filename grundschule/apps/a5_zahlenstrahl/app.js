@@ -578,10 +578,43 @@
   // Der Strahl braucht die volle Breite: alle Aufgaben nutzen das breite Layout (Eingabe unter dem Arbeitsbereich)
   for (const m of [ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, raetsel, forscher]) { const gen = m.generate; m.generate = (...a) => Object.assign(gen(...a), { wide: true }); }
 
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Zahlenstrahl als Material (LA.NumberLine).
+     Schritt-Felder: cfg (Strahl-Konfiguration), pointer (Pfeil „Welche Zahl?“), marks {id: Wert}.
+     ===================================================================================================== */
+  const ROW20 = { mode: 'row', min: 0, max: 20, unit: 1, labelStep: 5, labels: 'major', tool: 'none', interactive: false, figure: null };
+  const explanations = {
+    ablesen: {
+      steps: () => [
+        { id: 'start', text: T('erk.ab.1'), cfg: ROW20 },
+        { id: 'skala', text: T('erk.ab.2'), cfg: ROW20, pointer: 13 },
+        { id: 'nachbarn', text: T('erk.ab.3'), cfg: ROW20, pointer: 13, marks: { l: 12, r: 14 } },
+        { id: 'richtung', text: T('erk.ab.4'), cfg: ROW20, pointer: 13, marks: { l: 12 },
+          ask: { q: T('erk.ab.q4'), options: [{ label: '12 > 13' }, { label: '13 > 12', ok: true }, { label: '12 = 13' }], yes: T('erk.ab.y4'), no: T('erk.ab.n4') } },
+        { id: 'merke', text: T('erk.ab.5'), cfg: Object.assign({}, ROW20, { labels: [0, 5, 10, 15, 20] }), pointer: 17 }
+      ],
+      mount(stage) {
+        const holder = h('div', { class: 'a5-line' });
+        stage.append(holder);
+        let f = null;
+        return {
+          show(step) {
+            if (f) f.destroy();
+            holder.replaceChildren();
+            f = new NL(holder, step.cfg);
+            if (step.pointer != null) f.setPointer(step.pointer);
+            for (const [id, v] of Object.entries(step.marks || {})) f.setMark(id, v);
+          }
+        };
+      }
+    }
+  };
+
   LA.app = {
     lineCfg, hiddenNumber, skala, hopsTo, jumpData, fits,      // für Tests
     tool,
     bigError, BIG,
-    modes: { nachbarng, frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher }
+    modes: { nachbarng, frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher },
+    explanations
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -42,5 +42,17 @@
   "c9.tip.B_NULLEN_FALSCH": "10 mit Exponent {k} ist eine 1 mit {k} Nullen.",
   "c9.tip.BERECHNEN": "Rechne Schritt für Schritt: {a} · {a} …, {k} Faktoren.",
   "c9.tip.VERGLEICHEN": "Rechne beide Potenzen aus, bevor du vergleichst.",
-  "c9.tip.RICHTIG": "Rechne nach. {tipp}"
+  "c9.tip.RICHTIG": "Rechne nach. {tipp}",
+  "erk.po.1": "Eine Potenz ist ein Produkt aus lauter gleichen Faktoren: 4² ist 4 mal die 4.",
+  "erk.po.2": "Am Punktequadrat siehst du es: 5 mal 5 Punkte sind 25 Punkte. 5² = 25.",
+  "erk.po.3": "Der Exponent zählt die Faktoren: 3⁴ hat 4 Faktoren, alle 3.",
+  "erk.po.4": "Rechne Schritt für Schritt: 3 · 3 = 9, 9 · 3 = 27, 27 · 3 = 81. Also 3⁴ = 81.",
+  "erk.po.5": "Achtung: 3⁴ ist nicht 3 · 4! Basis und Exponent darfst du nicht multiplizieren.",
+  "erk.po.q5": "Was ist 3⁴?",
+  "erk.po.o1": "12",
+  "erk.po.o2": "81",
+  "erk.po.o3": "4³",
+  "erk.po.y5": "Genau: 3⁴ = 3 · 3 · 3 · 3 = 81.",
+  "erk.po.n5": "Nicht ganz: Der Exponent 4 zählt die Faktoren, er wird nicht multipliziert: 3⁴ = 81.",
+  "erk.po.6": "Merke: a^k = a · a · … · a (k Faktoren). Die Basis a wird k-mal multipliziert, der Exponent k zählt mit."
 }

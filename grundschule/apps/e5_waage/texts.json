@@ -74,5 +74,16 @@
   "to.h2.klein": "{dec} {big} = {n} {small}.",
   "to.h2.gross": "{n} {small} = {dec} {big}.",
   "to.ok": "Richtig. {dec} {big} = {n} {small}.",
-  "res.tonne.3": "Stark! Tonnen, Kilogramm und Gramm sitzen."
+  "res.tonne.3": "Stark! Tonnen, Kilogramm und Gramm sitzen.",
+  "erk.gg.1": "Die Waage kippt immer zur schwereren Seite. Links liegen 20 g, rechts nichts.",
+  "erk.gg.2": "Links 20 g, rechts 10 g: 20 ist mehr als 10, deshalb kippt die Waage nach links.",
+  "erk.gg.3": "Rechts liegen 10 g + 10 g = 20 g. Beide Seiten wiegen gleich viel: Die Waage steht waagerecht – Gleichgewicht.",
+  "erk.gg.q3": "Wann ist die Waage im Gleichgewicht?",
+  "erk.gg.o1": "wenn links mehr Teile liegen",
+  "erk.gg.o2": "wenn beide Seiten gleich viel wiegen",
+  "erk.gg.o3": "immer",
+  "erk.gg.y3": "Genau: Gleich viel Gewicht auf beiden Seiten.",
+  "erk.gg.n3": "Nicht ganz: Es zählt das Gewicht, nicht die Anzahl der Teile – beide Seiten müssen gleich viel wiegen.",
+  "erk.gg.4": "Umwandeln hilft: 1 kg = 1000 g. 500 g + 500 g = 1000 g = 1 kg – wieder Gleichgewicht.",
+  "erk.gg.5": "Merke: Gleichgewicht heißt linke Seite = rechte Seite. Rechne vorher in dieselbe Einheit um (g oder kg)."
 }

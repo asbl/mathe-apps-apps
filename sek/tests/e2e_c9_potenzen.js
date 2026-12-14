@@ -88,6 +88,33 @@ async function run(browser, name) {
   eq(await page.evaluate(() => { const o = document.querySelector('.np-ok').getBoundingClientRect(); return o.bottom <= innerHeight && o.width > 0; }), true, 'Handy: OK-Taste im Bild');
   await page.goto(URL0 + '?modus=quadrat&stufe=2&lock=1&embed=1&seed=4');
   eq(await page.evaluate(() => { const s = document.querySelector('.c9-square').getBoundingClientRect(); return s.width > 250 && s.height > 150; }), true, 'Handy: Quadrat gut sichtbar');
+  section('Erklärungen');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'potenz', i: 0, n: 6, step: 'start' }, '„Potenz“ direkt geöffnet (eine Erklärung), Schritt 1 von 6');
+  eq(await page.locator('.erk .c9-square').count(), 1, 'Schritt 1: Punktequadrat im Material');
+  await page.locator('.erk-dot').nth(3).click();
+  eq([(await view()).step, await page.locator('.erk .c9-term').textContent()], ['schritte', '3⁴ = 81'], 'Schritt 4: Rechenweg mit Ergebnis');
+  await page.locator('.erk-next').click();
+  await page.locator('.erk-opt', { hasText: '81' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'Schritt 5: richtige Antwort „81“');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=potenz&schritt=6');
+  await page.waitForSelector('.erk');
+  eq((await view()).step, 'merke', 'per URL: letzter Schritt (Merke)');
+  await page.locator('.erk-close').click();
+  t = await seek(page, '?embed=1&profil=S&leise=1&modus=berechnen&stufe=1', x => x.data.a * x.data.k <= 999);
+  await type(page, t.data.a * t.data.k);
+  const why = page.locator('.bubble-row .erk-why', { hasText: 'Erklärung ansehen' });
+  eq(await why.count(), 1, 'Fehler BASIS_MAL_EXPONENT: Knopf „Erklärung ansehen“ in der Rückmeldung');
+  await why.click();
+  await page.waitForSelector('.erk');
+  eq((await view()).step, 'fehler', 'Fehler-Hook öffnet den Schritt „Typische Fehler“');
+  await page.locator('.erk-close').click();
+
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 }
