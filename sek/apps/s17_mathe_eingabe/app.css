@@ -1,0 +1,13 @@
+/* S17 Mathe-Eingabe – Anzeige und MathField */
+.s17-mat .s17-formel {
+  font-size: 1.7em;
+  padding: .4em .7em;
+  background: #fff;
+  border: 2px solid var(--line, #c9c2b4);
+  border-radius: .5em;
+  width: fit-content;
+  margin-bottom: .4em;
+}
+.s17-mat .s17-formel .ML__mathlive { font-size: 1em; }
+.s17-sol { margin-top: .5em; font-size: 1.3em; font-weight: 700; color: var(--ok, #1c7a3d); }
+.mf-box .mf-field.fb-ok, .s17-mat.fb-ok .mf-field { border-color: var(--ok, #1c7a3d); }

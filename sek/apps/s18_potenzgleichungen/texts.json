@@ -1,0 +1,46 @@
+{
+  "s18.input.label": "Deine Lösung, z. B. x = 3 oder ±4",
+  "s18.keineLoesung": "keine Lösung",
+  "s18.und": "und",
+  "s18.anzahl.0": "keine",
+  "s18.anzahl.1": "genau eine",
+  "s18.anzahl.2": "zwei",
+  "s18.tip.SYNTAX": "Das habe ich nicht verstanden. Gib z. B. „x = 3“, „±4“ oder „-4; 4“ ein.",
+  "s18.tip.WRONG": "Rechne die Wurzel nochmal nach. Richtig ist: {loesung}.",
+  "s18.tip.ONE_MISSING": "Bei geradem Exponenten und positiver rechter Seite gibt es zwei Lösungen (±). Richtig ist: {loesung}.",
+  "s18.tip.NONE_EXPECTED": "Eine gerade Potenz ist nie negativ – diese Gleichung hat keine reelle Lösung.",
+
+  "pu.p": "Löse die Potenzgleichung: {gleichung}",
+  "pu.h1": "Ungerader Exponent: Du darfst auf beiden Seiten die n-te Wurzel ziehen – das Vorzeichen bleibt erhalten.",
+  "pu.h2": "So geht es: {gleichung}  →  {solutionText}",
+  "pu.ok": "Richtig. {loesung}.",
+  "res.potenz_ungerade.3": "Stark! Ungerade Potenzgleichungen sind kein Problem.",
+
+  "pg.p": "Löse die Potenzgleichung: {gleichung}",
+  "pg.h1": "Gerader Exponent: positive rechte Seite → zwei Lösungen (±). Denk an beide Vorzeichen!",
+  "pg.h2": "So geht es: {gleichung}  →  {solutionText}",
+  "pg.ok": "Richtig. {loesung}.",
+  "res.potenz_gerade.3": "Stark! Du beachtest beide Vorzeichen bei geraden Exponenten.",
+
+  "an.p": "Wie viele reelle Lösungen hat {gleichung}?",
+  "an.h1": "Überlege: Ist der Exponent gerade oder ungerade? Ist die rechte Seite positiv oder negativ?",
+  "an.h2": "{gleichung} hat {anz} reelle Lösung(en).",
+  "an.ok": "Richtig! {gleichung} hat {anz} reelle Lösung(en).",
+  "an.tip.WRONG": "Zähle nach: {gleichung} hat {anz} reelle Lösung(en).",
+  "res.anzahl.3": "Stark! Du bestimmst die Lösungsanzahl sicher.",
+
+  "su.p": "Löse mit Substitution z = x²: {gleichung}",
+  "su.h1": "Setze z = x². Dann wird aus der x⁴-Gleichung eine quadratische Gleichung in z.",
+  "su.h2": "So geht es: {gleichung}  →  {solutionText}",
+  "su.ok": "Richtig. {loesung}.",
+  "res.substitution.3": "Stark! Substitution bei x⁴-Gleichungen klappt.",
+
+  "erk.pg.s0": "Bei einer Potenzgleichung xⁿ = a ziehst du die n-te Wurzel. Beispiel: x² = 16.",
+  "erk.pg.s1": "n gerade (2, 4, 6 …): x² = 16 hat zwei Lösungen, denn (−4)² = 16 ebenso wie 4². Also x = ±4.",
+  "erk.pg.s2": "n ungerade (3, 5 …): x³ = 8 hat genau eine Lösung, denn nur 2³ = 8. Das Vorzeichen bleibt: x³ = −27 → x = −3.",
+  "erk.pg.s3": "Achtung: n gerade und rechte Seite negativ, z. B. x² = −4: keine reelle Lösung, denn eine Quadratzahl ist nie negativ.",
+
+  "erk.su.s0": "Manche Gleichungen haben x⁴ und x² – Beispiel: x⁴ − 5x² + 4 = 0.",
+  "erk.su.s1": "Substitution: Setze z = x². Dann steht da z² − 5z + 4 = 0 – eine quadratische Gleichung in z.",
+  "erk.su.s2": "Löse z² − 5z + 4 = 0 (z. B. pq-Formel): z = 1 oder z = 4. Rücksubstitution: x² = 1 → x = ±1; x² = 4 → x = ±2."
+}
