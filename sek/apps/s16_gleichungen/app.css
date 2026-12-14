@@ -32,3 +32,9 @@
 }
 .s16-input.fb-ok .s16-field { border-color: var(--ok, #1c7a3d); }
 .s16-input.fb-again .s16-field { border-color: var(--again, #c0392b); }
+
+/* S16: Umformungskette (schrittfolge) */
+.s16-chain { display: flex; flex-direction: column; gap: .5em; align-items: flex-start; }
+.s16-opts { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+.s16-opt.fb-again { border-color: var(--again, #c0392b); }
+.s16-chain-msg { font-size: 1.05em; color: var(--muted, #555); }

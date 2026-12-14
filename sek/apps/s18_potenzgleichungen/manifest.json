@@ -1,0 +1,98 @@
+{
+ "id": "s18",
+ "file": "s18_potenzgleichungen.html",
+ "title": "Potenzgleichungen",
+ "subtitle": "xⁿ = a lösen: gerade/ungerade Exponenten, Lösungsanzahl, Substitution z = x² – Prüfung mit der Compute Engine (Modul algebra)",
+ "klassen": [10],
+ "leitidee": "Muster und Strukturen",
+ "regal": "rechnen",
+ "layout": "side",
+ "components": ["algebra"],
+ "related": ["s16", "c9"],
+ "modes": [
+  {
+   "id": "potenz_ungerade",
+   "title": "Ungerader Exponent (x³, x⁵)",
+   "phase": 1,
+   "ab": "II",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "potenz_gerade",
+   "title": "Gerader Exponent (x², x⁴, x⁶) – zwei Lösungen",
+   "phase": 2,
+   "ab": "II",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "anzahl",
+   "title": "Wie viele Lösungen?",
+   "phase": 2,
+   "ab": "II",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "substitution",
+   "title": "Substitution z = x² (x⁴-Gleichungen)",
+   "phase": 3,
+   "ab": "II",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  }
+ ],
+ "levels": [
+  { "id": 1, "title": "x² bzw. x³ mit positiven Zahlen", "zr": 1000 },
+  { "id": 2, "title": "auch negative rechte Seite, x⁴", "zr": 1000 },
+  { "id": 3, "title": "x⁵, x⁶ und mit Faktor davor", "zr": 1000 }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "SYNTAX": "Eingabe nicht verstanden – z. B. „x = 3“, „±4“ oder „-4; 4“",
+  "WRONG": "Das Ergebnis stimmt nicht",
+  "ONE_MISSING": "Es fehlt eine Lösung – bei geradem Exponenten gibt es meist zwei (±)",
+  "NONE_EXPECTED": "Diese Gleichung hat keine reelle Lösung"
+ },
+ "erklaerungen": [
+  {
+   "id": "potenzgleichung",
+   "title": "Potenzgleichungen xⁿ = a: gerade vs. ungerade",
+   "modes": ["potenz_ungerade", "potenz_gerade", "anzahl"],
+   "errorCodes": { "WRONG": "gerade", "ONE_MISSING": "gerade", "NONE_EXPECTED": "keine" }
+  },
+  {
+   "id": "substitution",
+   "title": "Substitution z = x² bei x⁴-Gleichungen",
+   "modes": ["substitution"],
+   "errorCodes": { "WRONG": "mitte" }
+  }
+ ],
+ "competences": [
+  {
+   "id": "potenz_ungerade",
+   "title": "Potenzgleichungen mit ungeradem Exponenten lösen",
+   "modes": ["potenz_ungerade"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "potenz_gerade",
+   "title": "Potenzgleichungen mit geradem Exponenten lösen (±)",
+   "modes": ["potenz_gerade"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "anzahl",
+   "title": "Lösungsanzahl einer Potenzgleichung bestimmen",
+   "modes": ["anzahl"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "substitution",
+   "title": "x⁴-Gleichungen mit Substitution z = x² lösen",
+   "modes": ["substitution"],
+   "hefte": { "standard": [], "F": [] }
+  }
+ ]
+}
