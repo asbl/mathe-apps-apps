@@ -1,10 +1,20 @@
-# Handbuch S16 – Gleichungen lösen
+## Kern
+Gleichungen lösen heißt: die Gleichung Schritt für Schritt in eine äquivalente Form umformen, bis x allein steht. Jeder Umformschritt muss auf beiden Seiten derselbe Operation sein – die Lösungsmenge bleibt gleich. Prüfung der Umformungen und Lösungen mit der Compute Engine (Modul algebra), nicht per Textvergleich.
 
-**Für wen:** Klasse 9/10. **leitidee:** Muster und Strukturen.
+## Unterricht
+Einsatz in Klasse 9/10 nach der Einführung linearer Gleichungen, parallel zur quadratischen Gleichung. Die atomaren Einheiten (ein Umformschritt, eine Schrittfolge) eignen sich für Förderunterricht und zur Diagnose: Man sieht genau, welcher Umformschritt noch nicht sitzt.
 
-**Ablauf:** Kind wählt Stufe, löst Gleichungen durch Umformen. Eingabe über ein Textfeld
-(z. B. „x = 3“ oder „3“); die Compute Engine parst die Eingabe, löst die Gleichung und prüft
-das Ergebnis, bei quadratischen Gleichungen beide Lösungen. Hilfe Stufe 1: typischer
-Umformschritt; Stufe 2: Lösung mit Weg.
+## Übung: umformen
+Eine Gleichung ist gegeben, dazu mehrere Umformungen als Auswahl – genau eine ist äquivalent (von der Compute Engine geprüft). Typischer Fehler: nur eine Seite umgeformt.
 
-**Modi:** linear (4 Stufen), quadratisch (3 Stufen), aequivalent (Auswahl).
+## Übung: schrittfolge
+Mehrere Umformungen nacheinander (jeweils eine Wahl pro Schritt), zum Schluss x eingeben. Fördert das planvolle, schriftliche Umformen.
+
+## Übung: linear
+Lineare Gleichungen lösen (ax+b=c, negatives a, Klammern, Brüche). Eingabe als Text (z. B. „x = 3“); die Compute Engine parst und prüft.
+
+## Übung: quadratisch
+Quadratische Gleichungen lösen – zwei Lösungen angeben (z. B. „x = 2 und x = -5“ oder „±3“). Fehlercode ONE_MISSING, wenn eine Lösung fehlt.
+
+## Übung: aequivalent
+Welche der angebotenen Gleichungen ist äquivalent zur gegebenen? Auswahl, mit der Compute Engine auf Äquivalenz geprüft.
