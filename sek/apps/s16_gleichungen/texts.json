@@ -1,0 +1,36 @@
+{
+  "s16.input.label": "Deine Lösung, z. B. x = 3",
+  "s16.keineLoesung": "keine Lösung",
+  "s16.tip.SYNTAX": "Das habe ich nicht verstanden. Gib z. B. „x = 3“ oder nur „3“ ein.",
+  "s16.tip.WRONG": "Rechne noch einmal nach – prüfe jeden Umformschritt. Die Lösung ist {x}.",
+  "s16.tip.VORZEICHEN": "Achte auf das Vorzeichen. Die Lösung ist {x}.",
+  "s16.tip.WRONG_QU": "Vergleiche deine Lösungen mit der p-q-Formel. Richtig ist: {loesung}.",
+  "s16.tip.VORZEICHEN_QU": "Achte auf die Vorzeichen bei p und q. Richtig ist: {loesung}.",
+  "s16.tip.ONE_MISSING": "Eine quadratische Gleichung hat meist zwei Lösungen. Richtig ist: {loesung}.",
+
+  "li.p": "Löse die Gleichung: {latex}",
+  "li.h1.axbc": "Bringe die Zahl ohne x auf die andere Seite – rechne auf beiden Seiten das Gegenteil.",
+  "li.h1.klammer": "Löse zuerst die Klammer auf, dann wie gewohnt weiter.",
+  "li.h1.beideseiten": "Bringe alle x auf eine Seite, die Zahlen auf die andere.",
+  "li.h1.bruch": "Multipliziere beide Seiten mit dem Nenner des Bruchs.",
+  "li.h1.xdurch": "Multipliziere beide Seiten mit der Zahl unter dem Bruch.",
+  "li.h2": "So geht es: {latex}  →  {solutionText}",
+  "li.ok": "Richtig. x = {x}.",
+  "res.linear.3": "Stark! Du löst lineare Gleichungen sicher.",
+
+  "qu.p": "Löse die quadratische Gleichung: {latex}",
+  "qu.h1.x2=c": "Ziehe auf beiden Seiten die Wurzel – denk an beide Vorzeichen.",
+  "qu.h1.pq": "Bringe die Gleichung in die Form x² + px + q = 0 und wende die p-q-Formel an.",
+  "qu.h1.faktored": "Ein Produkt ist null, wenn einer der Faktoren null ist.",
+  "qu.h1.klammerquad": "Klammer auflösen, dann Wurzel ziehen – denk an beide Vorzeichen.",
+  "qu.h2": "So geht es: {latex}  →  {solutionText}",
+  "qu.ok": "Richtig. {loesung}.",
+  "res.quadratisch.3": "Stark! Quadratische Gleichungen sind kein Problem für dich.",
+
+  "ae.p": "Welche Gleichung ist äquivalent zu {gleichung}?",
+  "ae.h1": "Äquivalent heißt: gleiche Lösungsmenge. Forme um, ohne die Lösung zu ändern.",
+  "ae.h2": "Äquivalent ist: {loesung}",
+  "ae.ok": "Richtig. {loesung} hat dieselbe Lösungsmenge.",
+  "ae.tip.WRONG": "Diese Gleichung hat eine andere Lösung. Äquivalent ist: {loesung}.",
+  "res.aequivalent.3": "Stark! Du erkennst äquivalente Gleichungen."
+}

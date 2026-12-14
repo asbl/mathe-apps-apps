@@ -1,0 +1,71 @@
+{
+ "id": "s16",
+ "file": "s16_gleichungen.html",
+ "title": "Gleichungen lösen",
+ "subtitle": "Lineare und quadratische Gleichungen – Eingabe und Prüfung mit der Compute Engine (Modul algebra)",
+ "klassen": [9, 10],
+ "leitidee": "Muster und Strukturen",
+ "regal": "rechnen",
+ "layout": "side",
+ "components": ["algebra"],
+ "related": ["s17"],
+ "modes": [
+  {
+   "id": "linear",
+   "title": "Lineare Gleichungen lösen",
+   "phase": 1,
+   "ab": "I",
+   "levels": [1, 2, 3, 4],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "quadratisch",
+   "title": "Quadratische Gleichungen lösen",
+   "phase": 2,
+   "ab": "II",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "aequivalent",
+   "title": "Äquivalente Gleichung erkennen",
+   "phase": 2,
+   "ab": "II",
+   "levels": [1, 2],
+   "profiles": ["F", "S", "Fuchs"]
+  }
+ ],
+ "levels": [
+  { "id": 1, "title": "ax + b = c mit positiven Zahlen", "zr": 100 },
+  { "id": 2, "title": "auch mit negativen Zahlen", "zr": 100 },
+  { "id": 3, "title": "mit Klammern und auf beiden Seiten x", "zr": 100 },
+  { "id": 4, "title": "mit Brüchen", "zr": 100 }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "SYNTAX": "Eingabe nicht verstanden – z. B. „x = 3“ oder nur „3“ eingeben",
+  "WRONG": "Das Ergebnis stimmt nicht",
+  "ONE_MISSING": "Es fehlt eine Lösung – quadratische Gleichungen haben meist zwei Lösungen",
+  "NO_SOLUTION": "Diese Gleichung hat keine Lösung"
+ },
+ "competences": [
+  {
+   "id": "linear",
+   "title": "Lineare Gleichungen lösen",
+   "modes": ["linear"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "quadratisch",
+   "title": "Quadratische Gleichungen lösen (pq-Formel)",
+   "modes": ["quadratisch"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "aequivalent",
+   "title": "Äquivalente Gleichungen erkennen",
+   "modes": ["aequivalent"],
+   "hefte": { "standard": [], "F": [] }
+  }
+ ]
+}

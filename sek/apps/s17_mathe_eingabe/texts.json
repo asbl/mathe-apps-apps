@@ -1,0 +1,18 @@
+{
+  "s17.tip.SYNTAX": "Das kann ich nicht lesen. Tippe z. B. „x = 3“ oder „2x+5“.",
+  "s17.tip.WRONG": "Vergleiche noch einmal genau: Es soll {display} heißen.",
+  "s17.tip.VORZEICHEN": "Achte auf das Vorzeichen. Die Lösung ist {x}.",
+
+  "ab.p": "Tippe die Formel ab.",
+  "ab.h1": "Schau dir die Formel genau an und tippe sie Zeichen für Zeichen.",
+  "ab.h2": "Die Formel lautet: {display}",
+  "ab.ok": "Richtig abgetippt: {display}.",
+  "res.abschreiben.3": "Stark! Du gibst Formeln sicher ein.",
+
+  "lo.p": "Löse die Gleichung und gib die Lösung ein: {gleichung}",
+  "lo.h1.axbc": "Bringe die Zahl ohne x auf die andere Seite.",
+  "lo.h1.klammer": "Löse zuerst die Klammer auf.",
+  "lo.h2": "So geht es: {gleichung}  →  {solutionText}",
+  "lo.ok": "Richtig. x = {x}.",
+  "res.loesen.3": "Stark! Gleichungen lösen und eingeben klappt."
+}

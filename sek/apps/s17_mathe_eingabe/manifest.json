@@ -1,0 +1,54 @@
+{
+ "id": "s17",
+ "file": "s17_mathe_eingabe.html",
+ "title": "Mathe-Eingabe (MathLive)",
+ "subtitle": "Formeln und Lösungen im MathField eingeben – Prototyp für das Modul mathfield (MathLive, vendoriert)",
+ "klassen": [9, 10],
+ "leitidee": "Muster und Strukturen",
+ "regal": "rechnen",
+ "layout": "side",
+ "components": ["mathfield"],
+ "related": ["s16"],
+ "modes": [
+  {
+   "id": "abschreiben",
+   "title": "Formel abtippen",
+   "phase": 1,
+   "ab": "I",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  },
+  {
+   "id": "loesen",
+   "title": "Gleichung lösen (Eingabe im MathField)",
+   "phase": 2,
+   "ab": "I",
+   "levels": [1, 2, 3],
+   "profiles": ["F", "S", "Fuchs"]
+  }
+ ],
+ "levels": [
+  { "id": 1, "title": "einfache Rechenausdrücke und ax + b", "zr": 100 },
+  { "id": 2, "title": "Terme mit Klammern und Potenzen", "zr": 100 },
+  { "id": 3, "title": "Gleichungen und Brüche", "zr": 100 }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "SYNTAX": "Die Eingabe enthält etwas Unbekanntes",
+  "WRONG": "Das stimmt so nicht – vergleiche Zeichen für Zeichen"
+ },
+ "competences": [
+  {
+   "id": "abschreiben",
+   "title": "Mathematische Formeln korrekt eingeben",
+   "modes": ["abschreiben"],
+   "hefte": { "standard": [], "F": [] }
+  },
+  {
+   "id": "loesen",
+   "title": "Lösung einer linearen Gleichung eingeben",
+   "modes": ["loesen"],
+   "hefte": { "standard": [], "F": [] }
+  }
+ ]
+}
