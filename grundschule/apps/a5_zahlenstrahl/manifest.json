@@ -6,6 +6,12 @@
   "klassen": [1, 2, 3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "components": ["cover", "numberline", "zahlbilder"],
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "ablesen", "title": "Zahlen am Strahl ablesen: Skala, Nachbarn, Richtung",
+     "modes": ["ablesen", "setzen", "nachbarn", "ordnen", "schritte", "springen", "schaetzen"],
+     "errorCodes": {"SKALA": "skala", "SKALA_GROSS": "skala", "STELLE_FEHLT": "skala", "NACHBAR_RICHTUNG": "nachbarn", "Z±1": "nachbarn", "GROESSER_KLEINER": "richtung"}}
+  ],
   "related": ["a7", "a3", "b3"],
   "modes": [
     {"id": "frei", "title": "Zahlenstrahl erkunden", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},

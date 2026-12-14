@@ -244,5 +244,39 @@
     resultText: resultText('richtig')
   };
 
-  LA.app = { modes: { quadrat, schreiben, berechnen, vergleichen, richtig }, sup, pot, potenz, potCode, aussage };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Punktequadrat und Faktorkarten als Material.
+     Schritt-Felder: art {square:n, label?} / {cards:[a,k]}, term (Text), lines (Rechenweg).
+     ===================================================================================================== */
+  const explanations = {
+    potenz: {
+      steps: () => [
+        { id: 'start', text: T('erk.po.1'), art: { square: 4 }, term: '4² = 4 · 4' },
+        { id: 'quadrat', text: T('erk.po.2'), art: { square: 5, label: true }, term: '5² = 5 · 5 = 25' },
+        { id: 'produkt', text: T('erk.po.3'), art: { cards: [3, 4] }, term: '3⁴ = 3 · 3 · 3 · 3' },
+        { id: 'schritte', text: T('erk.po.4'), art: { cards: [3, 4] }, term: '3⁴ = 81', lines: steps(3, 4) },
+        { id: 'fehler', text: T('erk.po.5'), term: '3 · 4 = 12 ✗',
+          ask: { q: T('erk.po.q5'), options: [{ label: T('erk.po.o1') }, { label: T('erk.po.o2'), ok: true }, { label: T('erk.po.o3') }], yes: T('erk.po.y5'), no: T('erk.po.n5') } },
+        { id: 'merke', text: T('erk.po.6'), art: { cards: [2, 3] }, term: 'a^k = a · a · … · a (k Faktoren)' }
+      ],
+      mount(stage) {
+        const wrap = h('div', { class: 'c9-mat c9-explain' });
+        const term = h('div', { class: 'c9-term' });
+        wrap.append(term);
+        stage.append(wrap);
+        return {
+          show(step) {
+            term.textContent = step.term || '';
+            const kids = [];
+            if (step.art && step.art.square) kids.push(square(step.art.square, step.art.label));
+            if (step.art && step.art.cards) kids.push(cards(step.art.cards[0], step.art.cards[1], true));
+            if (step.lines) kids.push(h('div', { class: 'c9-steps', text: step.lines }));
+            wrap.replaceChildren(term, ...kids);
+          }
+        };
+      }
+    }
+  };
+
+  LA.app = { modes: { quadrat, schreiben, berechnen, vergleichen, richtig }, explanations, sup, pot, potenz, potCode, aussage };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -203,6 +203,23 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'lehrkraft');
   await closeTeacher(page);
   eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erklärungen');
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'gleichgewicht', i: 0, n: 5, step: 'start' }, '„Gleichgewicht“ direkt geöffnet (eine Erklärung), Schritt 1 von 5');
+  eq(await page.locator('.erk .bl').count(), 1, 'Schritt 1: Waage im Material');
+  await page.locator('.erk-dot').nth(2).click();
+  eq([(await view()).step, await page.locator('.erk-opt').allTextContents().then(a => a.length)], ['gleich', 3], 'Schritt 3: Frage zum Gleichgewicht');
+  await page.locator('.erk-opt', { hasText: 'gleich viel wiegen' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort bestätigt');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=gleichgewicht&schritt=5');
+  await page.waitForSelector('.erk');
+  eq((await view()).step, 'merke', 'per URL: letzter Schritt (Merke)');
+  await page.locator('.erk-close').click();
+
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
   await browser.close();

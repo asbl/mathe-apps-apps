@@ -301,5 +301,33 @@
     resultText: resultText('tonne')
   };
 
-  LA.app = { modes: { schwerer, gleichgewicht, bestimmen, einheit, ergaenzen, raetsel: { free: raetsel }, forscher, tonne }, OBJ, THINGS };
+  /* =====================================================================================================
+     Erklärungen (core/erweiterungen/erklaerung.js) – Balkenwaage als Material (LA.Balance).
+     Schritt-Felder: left/right = [{g, name}] (Gewichtsteile auf den Seiten).
+     ===================================================================================================== */
+  const piece = g => ({ g, name: B.fmt(g), size: 2 });
+  const explanations = {
+    gleichgewicht: {
+      steps: () => [
+        { id: 'start', text: T('erk.gg.1'), left: [piece(20)], right: [] },
+        { id: 'leichter', text: T('erk.gg.2'), left: [piece(20)], right: [piece(10)] },
+        { id: 'gleich', text: T('erk.gg.3'), left: [piece(20)], right: [piece(10), piece(10)],
+          ask: { q: T('erk.gg.q3'), options: [{ label: T('erk.gg.o1') }, { label: T('erk.gg.o2'), ok: true }, { label: T('erk.gg.o3') }], yes: T('erk.gg.y3'), no: T('erk.gg.n3') } },
+        { id: 'umwandlung', text: T('erk.gg.4'), left: [piece(1000)], right: [piece(500), piece(500)] },
+        { id: 'merke', text: T('erk.gg.5'), left: [piece(50)], right: [piece(20), piece(30)] }
+      ],
+      mount(stage) {
+        const holder = h('div', { class: 'e5-mat' });
+        stage.append(holder);
+        const b = new B(holder, { left: [], right: [], interactive: false, max: 8 });
+        return {
+          show(step) {
+            b.setState({ left: step.left || [], right: step.right || [] });
+          }
+        };
+      }
+    }
+  };
+
+  LA.app = { modes: { schwerer, gleichgewicht, bestimmen, einheit, ergaenzen, raetsel: { free: raetsel }, forscher, tonne }, explanations, OBJ, THINGS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

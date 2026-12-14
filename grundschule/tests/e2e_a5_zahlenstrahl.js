@@ -442,6 +442,25 @@ async function run(browser, name) {
   await page.locator('.mode-tile', { hasText: 'Schritte zählen' }).click(); await page.locator('.btn-go').click();
   ok(await page.locator('.nl-figure svg').count() === 0, 'Einstellung „Figur aus“ bleibt nach Neuladen erhalten');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erklärungen');
+  const view = () => page.evaluate(() => { const v = LA.erklaerung.view; return v && { id: v.id, i: v.i, n: v.n, step: v.step && v.step.id }; });
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1');
+  await page.locator('.erk-home').click();
+  await page.waitForSelector('.erk');
+  eq(await view(), { id: 'ablesen', i: 0, n: 5, step: 'start' }, '„Ablesen“ direkt geöffnet (eine Erklärung), Schritt 1 von 5');
+  eq(await page.locator('.erk .nl-box').count(), 1, 'Schritt 1: Zahlenstrahl im Material');
+  await page.locator('.erk-dot').nth(1).click();
+  eq([(await view()).step, await page.locator('.erk .nl-pointer').count()], ['skala', 1], 'Schritt 2: Pfeil „Welche Zahl?“ am Strahl');
+  await page.locator('.erk-dot').nth(3).click();
+  eq([(await view()).step, await page.locator('.erk-opt').allTextContents()], ['richtung', ['12 > 13', '13 > 12', '12 = 13']], 'Schritt 4: Frage zur Richtung');
+  await page.locator('.erk-opt', { hasText: '13 > 12' }).click();
+  eq(await page.locator('.erk-fb.is-ok').count(), 1, 'richtige Antwort: „Genau“');
+  await page.locator('.erk-close').click();
+  await page.goto(URL0 + '?embed=1&profil=S&leise=1&erklaerung=ablesen&schritt=5');
+  await page.waitForSelector('.erk');
+  eq((await view()).step, 'merke', 'per URL: letzter Schritt (Merke)');
+  await page.locator('.erk-close').click();
+
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
   await browser.close();
