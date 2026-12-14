@@ -4,7 +4,7 @@
 .f6-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
 .f6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
-.f6-scene .gp{ --gp-s:5.2rem; }
+.f6-scene .gp{ --gp-s:4.7rem; }   /* etwas kleiner: Szene passt auch mit Fallback-Schrift (CI) in den Arbeitsbereich */
 .f6-scene .gp-item{ font-size:1rem; }
 .f6-two .gp{ --gp-s:3rem; }
 .f6-story{ max-width:32rem; padding:.4rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.15rem; line-height:1.4; }
