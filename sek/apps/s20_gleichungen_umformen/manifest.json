@@ -5,7 +5,7 @@
  "subject": "mathematik",
  "topic_id": "gleichungen",
  "subtopic": "gleichungen-umformen",
- "subtitle": "Terme mit dem Finger über das Gleichheitszeichen ziehen, Klammern auflösen, x allein stellen",
+ "subtitle": "Waage, Probe, Terme ziehen, Rechenwege prüfen und Gleichungen zu Texten aufstellen",
  "klassen": [
   7,
   8
@@ -26,6 +26,38 @@
   "s16"
  ],
  "modes": [
+  {
+   "id": "waage",
+   "title": "Waage: Was ist im Paket?",
+   "phase": 1,
+   "ab": "I",
+   "levels": [
+    1,
+    3
+   ],
+   "profiles": [
+    "F",
+    "S",
+    "Fuchs"
+   ]
+  },
+  {
+   "id": "probe",
+   "title": "Probe: Passt die Zahl?",
+   "phase": 1,
+   "ab": "I",
+   "levels": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "profiles": [
+    "F",
+    "S",
+    "Fuchs"
+   ]
+  },
   {
    "id": "entdecken",
    "title": "Umformen entdecken",
@@ -57,6 +89,41 @@
     4,
     5,
     6
+   ],
+   "profiles": [
+    "F",
+    "S",
+    "Fuchs"
+   ]
+  },
+  {
+   "id": "fehler",
+   "title": "Fehler im Rechenweg finden",
+   "phase": 3,
+   "ab": "II",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "profiles": [
+    "F",
+    "S",
+    "Fuchs"
+   ]
+  },
+  {
+   "id": "aufstellen",
+   "title": "Gleichungen aufstellen",
+   "phase": 3,
+   "ab": "II",
+   "levels": [
+    1,
+    2,
+    3,
+    4
    ],
    "profiles": [
     "F",
@@ -127,7 +194,20 @@
   "KLAMMER_NUR_ERSTER": "beim Auflösen der Klammer nur einen Summanden malgenommen",
   "KLAMMER_VORZEICHEN": "beim Auflösen der Klammer das Vorzeichen falsch gesetzt",
   "SONDERFALL": "keine Lösung, jede Zahl und x = 0 verwechselt",
-  "RECHENFEHLER": "anderer Rechenfehler"
+  "RECHENFEHLER": "anderer Rechenfehler",
+  "TEILEN_VERGESSEN": "Inhalt aller Pakete statt eines Pakets angegeben",
+  "KUGELN_VERGESSEN": "einzelne Kugeln auf der Waage nicht weggenommen",
+  "PAKETE_VERGESSEN": "Pakete auf der anderen Seite nicht beachtet",
+  "EINSETZEN_ZIFFER": "Zahl als Ziffer angehängt statt malgenommen (3x mit x = 4 als 34)",
+  "STRICH_VOR_PUNKT": "plus oder minus vor mal gerechnet",
+  "PROBE_GEDEUTET": "Ergebnis der Probe falsch gedeutet",
+  "ZEILE_STIMMT": "richtige Zeile für falsch gehalten",
+  "FOLGEFEHLER": "Folgezeile statt der ersten falschen Zeile gewählt",
+  "FEHLER_UEBERSEHEN": "Fehler im Rechenweg übersehen",
+  "GROESSEN_VERTAUSCHT": "festen Betrag und Betrag je Stück vertauscht",
+  "ZEICHEN_FALSCH": "Rechenzeichen passt nicht zum Text",
+  "KLAMMER_FALSCH": "Klammer unnötig gesetzt oder vergessen",
+  "UMFANG_HALB": "beim Umfang Seiten vergessen"
  },
  "laufzeit": {
   "nutzt": {
@@ -140,7 +220,8 @@
    "title": "Warum ändert sich das Vorzeichen?",
    "modes": [
     "entdecken",
-    "ueben"
+    "ueben",
+    "fehler"
    ],
    "errorCodes": {
     "VORZEICHEN_SEITENWECHSEL": "beide"
@@ -151,14 +232,17 @@
    "title": "x allein: teilen oder malnehmen",
    "modes": [
     "entdecken",
-    "ueben"
+    "ueben",
+    "fehler",
+    "waage"
    ],
    "errorCodes": {
     "STRICH_STATT_PUNKT": "faktor",
     "MAL_STATT_TEILEN": "faktor",
     "VORZEICHEN_TEILEN": "negativ",
     "VORZEICHEN_ERGEBNIS": "negativ",
-    "TEILEN_STATT_MAL": "bruch"
+    "TEILEN_STATT_MAL": "bruch",
+    "TEILEN_VERGESSEN": "faktor"
    }
   },
   {
@@ -166,7 +250,9 @@
    "title": "Klammern auflösen",
    "modes": [
     "entdecken",
-    "ueben"
+    "ueben",
+    "fehler",
+    "probe"
    ],
    "errorCodes": {
     "KLAMMER_NUR_ERSTER": "beide",
@@ -183,6 +269,31 @@
    "errorCodes": {
     "SONDERFALL": "start"
    }
+  },
+  {
+   "id": "loesung",
+   "title": "Was ist eine Lösung?",
+   "modes": [
+    "probe"
+   ],
+   "errorCodes": {
+    "EINSETZEN_ZIFFER": "einsetzen",
+    "STRICH_VOR_PUNKT": "einsetzen",
+    "PROBE_GEDEUTET": "vergleich"
+   }
+  },
+  {
+   "id": "aufstellen",
+   "title": "Vom Text zur Gleichung",
+   "modes": [
+    "aufstellen"
+   ],
+   "errorCodes": {
+    "GROESSEN_VERTAUSCHT": "teile",
+    "ZEICHEN_FALSCH": "teile",
+    "KLAMMER_FALSCH": "klammer",
+    "UMFANG_HALB": "start"
+   }
   }
  ],
  "competences": [
@@ -192,6 +303,40 @@
    "modes": [
     "entdecken",
     "ueben"
+   ],
+   "hefte": {
+    "standard": [],
+    "F": []
+   }
+  },
+  {
+   "id": "verstehen",
+   "title": "Verstehen, was eine Gleichung und ihre Lösung bedeuten",
+   "modes": [
+    "waage",
+    "probe"
+   ],
+   "hefte": {
+    "standard": [],
+    "F": []
+   }
+  },
+  {
+   "id": "fehlerfinden",
+   "title": "Fehler in Rechenwegen finden und verbessern",
+   "modes": [
+    "fehler"
+   ],
+   "hefte": {
+    "standard": [],
+    "F": []
+   }
+  },
+  {
+   "id": "aufstellen",
+   "title": "Gleichungen zu Texten aufstellen und lösen",
+   "modes": [
+    "aufstellen"
    ],
    "hefte": {
     "standard": [],

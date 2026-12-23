@@ -63,3 +63,28 @@
   .gu-dazu.is-weg,.gu-term.is-weg{ animation:gu-weg .5s .7s ease-in both; } @keyframes gu-weg{ from{ opacity:1; text-decoration-color:transparent; } to{ opacity:.4; } }
 }
 @media (min-width:601px){ .gu-tasten{ grid-template-columns:repeat(6,1fr); } .gu-tasten.is-rechnung{ grid-template-columns:repeat(7,1fr); } }
+/* Fragenfolge: probe, fehler, aufstellen */
+.gu-folge{ overflow-y:auto; }
+.gu-material{ flex:none; width:100%; margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.gu-eq-fest{ display:block; margin:0; text-align:center; }
+.gu-zahl{ font-size:1.5rem; font-weight:700; text-align:center; }
+.gu-geschichte{ max-width:32rem; padding:.7rem 1rem; border:.14rem solid var(--line); border-left:.5rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.15rem; }
+.gu-gesucht{ font-weight:700; text-align:center; }
+.gu-log{ flex:none; width:100%; display:flex; flex-direction:column; align-items:center; gap:.25rem; }
+.gu-schritt{ padding:.15rem .8rem; border-radius:.6rem; background:var(--accent-soft); font-weight:700; text-align:center; }
+.gu-rechnung{ flex:none; }
+.gu-rechnung li{ font-size:1.25rem; color:var(--ink); }
+.gu-zeilenknopf{ width:100%; min-height:48px; padding:.2rem .6rem; font-size:1.25rem; text-align:right; justify-content:flex-end; }
+.gu-rechnung li.is-fehler > :first-child{ color:var(--hint-ink); background:var(--hintbg); border-radius:.5rem; padding:0 .4rem; text-decoration:line-through; }
+/* Waage */
+.gu-waage{ justify-content:safe center; }
+.gu-schalen{ width:100%; max-width:34rem; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:.6rem; }
+.gu-schale{ display:flex; flex-direction:column; justify-content:flex-end; }
+.gu-last{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:.3rem; min-height:7rem; align-content:flex-end; }
+.gu-teller{ height:.5rem; border-radius:0 0 1rem 1rem; background:var(--accent); }
+.gu-stuetze{ width:.5rem; height:9rem; border-radius:.3rem; background:var(--accent); }
+.gu-paket{ width:3rem; height:3rem; min-width:48px; min-height:48px; padding:0; border:.14rem solid #8a4b0d; border-radius:.4rem; background:#f2d0a4; font-size:1.4rem; font-weight:700; }
+.gu-kugeln{ display:grid; grid-template-columns:repeat(6,auto); gap:.18rem; justify-content:center; min-width:48px; min-height:48px; align-content:center; padding:.3rem; border:.12rem dashed var(--line); border-radius:.6rem; background:#fff; }
+.gu-kugel{ width:.85rem; height:.85rem; border-radius:50%; background:var(--tok-blue); }
+.gu-neu{ min-height:48px; }
+@media (max-width:600px){ .gu-kugeln{ grid-template-columns:repeat(4,auto); } .gu-stuetze{ height:6rem; } .gu-last{ min-height:5rem; } .gu-geschichte{ font-size:1.05rem; padding:.5rem .7rem; } .gu-rechnung li{ grid-template-columns:minmax(0,1fr) 7.6rem; gap:.4rem; padding:.12rem 0; } .gu-rechnung li,.gu-zeilenknopf{ font-size:1.05rem; } }
