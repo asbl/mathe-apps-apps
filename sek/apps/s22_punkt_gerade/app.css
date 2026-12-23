@@ -41,3 +41,34 @@
   .s22-kopf:has(.raum-vek) + .raum-box .raum-svg{ height:13.5vh; }
   .s22-ein:has(.raum-gl) .s22-luecke{ width:3.4rem; }
 }
+/* Handy quer: Aufgabe über die ganze Breite und flachere Tasten, sonst verdeckt die Eingabe die Frage */
+@media (orientation:landscape) and (max-height:500px) and (min-width:761px){
+  .layout-side .round:has(.s22-mat):not(.pa){ grid-template-columns:minmax(0,1fr) 16rem; grid-template-rows:auto auto minmax(0,1fr) auto; grid-template-areas:"p p" "q q" "s e" "c e"; gap:.25rem 1rem; }
+  .layout-side .round[data-side="left"]:has(.s22-mat):not(.pa){ grid-template-columns:16rem minmax(0,1fr); grid-template-areas:"p p" "q q" "e s" "e c"; }
+  .layout-side .round:has(.s22-mat):not(.pa):has(.s22-ein .raum-gl){ grid-template-columns:minmax(0,1fr) 22rem; }
+  .layout-side .round[data-side="left"]:has(.s22-mat):has(.s22-ein .raum-gl):not(.pa){ grid-template-columns:22rem minmax(0,1fr); }
+  .layout-side .round:has(.s22-mat):not(.pa) .prompt-row{ padding:.2rem .6rem .2rem .8rem; }
+  .layout-side .round:has(.s22-mat):not(.pa) .prompt{ font-size:.9rem; }
+  .round:has(.s22-mat):not(.pa) .stage{ padding:.2rem; min-height:0; overflow-y:auto; }
+  .round:has(.s22-mat):not(.pa) .coach .mascot{ display:none; }
+  .round:has(.s22-mat):not(.pa) .mt-key{ height:40px; min-height:40px; }
+  .round:has(.s22-mat):not(.pa) .mt-keys{ gap:.2rem; }
+  .round:has(.s22-mat):not(.pa) .s22-ein{ gap:.15rem; padding:0; font-size:1rem; }
+  .round:has(.s22-mat):not(.pa) .s22-luecke{ height:32px; min-height:32px; width:2.6rem; font-size:1rem; }
+  .round:not(.pa) .s22-mat{ gap:.1rem; }
+  .round:not(.pa) .s22-mat .raum-svg{ height:30vh; }
+  .s22-kopf{ font-size:.95rem; }
+  .s22-schritt{ display:none; }
+  .round:has(.s22-mat):not(.pa) .s22-ein .raum-gl .s22-luecke{ width:2.2rem; }
+  .round:has(.s22-mat):not(.pa) .s22-ein .raum-vek{ grid-auto-flow:column; }
+  .round:has(.s22-mat):not(.pa) .s22-zeilen{ gap:.1rem; }
+  .round:has(.s22-mat):not(.pa) .s22-urteil{ min-height:40px; }
+  /* hohe Eingaben: Lücken und Auswahl neben die Tastatur */
+  .layout-side .round:has(.s22-mat):has(.s22-probe):not(.pa){ grid-template-columns:minmax(0,1fr) 27rem; }
+  .layout-side .round[data-side="left"]:has(.s22-mat):has(.s22-probe):not(.pa){ grid-template-columns:27rem minmax(0,1fr); }
+  .round:has(.s22-probe):not(.pa) .entry{ display:flex; flex-direction:row; align-items:flex-end; gap:.6rem; }
+  .round:has(.s22-probe):not(.pa) .entry .s22-ein{ flex:1 1 0; min-width:0; }
+  .round:has(.s22-probe):not(.pa) .entry .mathtasten{ flex:0 0 12rem; }
+  .round:has(.s22-mat):not(.pa) .s22-probe{ flex-direction:column; gap:.2rem; }
+  .round:has(.s22-mat):not(.pa) .s22-wahl{ flex:0 0 auto; gap:.2rem; }
+}
