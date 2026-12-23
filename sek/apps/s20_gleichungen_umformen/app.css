@@ -1,4 +1,4 @@
-/* S19 Gleichungen umformen – Layout „side“ */
+/* S20 Gleichungen umformen – Layout „side“ */
 .gu{ width:100%; height:100%; min-height:0; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
 .gu-weg{ flex:0 1 auto; min-height:1.8rem; max-height:40%; overflow-y:auto; width:100%; max-width:26rem; margin:0; padding:0; list-style:none; color:var(--mute); }
 .gu-weg.is-voll{ max-height:none; flex:1 1 auto; }

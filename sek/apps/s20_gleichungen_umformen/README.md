@@ -1,6 +1,6 @@
-# S19 Gleichungen umformen
+# S20 Gleichungen umformen
 
-Datei: `dist/s19_gleichungen_umformen.html` · Klasse 7–8 · Komponenten: keine
+Datei: `dist/s20_gleichungen_umformen.html` · Klasse 7–8 · Komponenten: keine
 
 Lineare Gleichungen direkt anfassen: Terme über das Gleichheitszeichen ziehen, gleichartige Terme aufeinander ziehen,
 den Faktor auf die Klammer ziehen, x allein stellen. Alles geht auch durch Antippen und mit der Tastatur.

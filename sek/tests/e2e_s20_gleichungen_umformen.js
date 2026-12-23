@@ -1,10 +1,10 @@
-/* E2E-Test für S19 Gleichungen umformen: node tests/e2e_s19_gleichungen_umformen.js [--shots]
+/* E2E-Test für S20 Gleichungen umformen: node tests/e2e_s20_gleichungen_umformen.js [--shots]
    Prüft Ziehen (Maus und Finger), Antippen, Tastatur, Rechnung auf beiden Seiten, falsche Entscheidungen, Klammern, Brüche,
    besondere Fälle, Hilfe, Rückgängig, eigene Gleichungen samt Link und das Handy-Layout. */
 'use strict';
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, shotAll, main } = require('./e2e_lib.js');
-const URL0 = 'file://' + path.join(ROOT, 'dist', 's19_gleichungen_umformen.html');
+const URL0 = 'file://' + path.join(ROOT, 'dist', 's20_gleichungen_umformen.html');
 const Q = '?embed=1&profil=S&leise=1&lock=1';
 
 const glatt = s => s.replace(/\u00a0/g, ' ');
@@ -223,7 +223,7 @@ async function run(browser) {
   eq([await page.locator('.gu-qr svg').count(), await page.locator('.gu-text').inputValue()], [1, 'x/2=5\n2x+6=2(x+3)'], 'QR-Code, Eingabe bleibt erhalten');
   await shotAll(page, 'eigene_link');
   const url = await page.locator('.gu-url').inputValue();
-  ok(url.startsWith('https://asbl.github.io/mathe-apps-sek/s19_gleichungen_umformen.html?'), 'Link zur Fassung im Netz: ' + url.slice(0, 80));
+  ok(url.startsWith('https://asbl.github.io/mathe-apps-sek/s20_gleichungen_umformen.html?'), 'Link zur Fassung im Netz: ' + url.slice(0, 80));
   await page.goto(URL0 + url.slice(url.indexOf('?')) + '&leise=1');
   await page.getByText('Gast', { exact: true }).click(); await page.waitForSelector('.gu-term');
   eq([await gl(page), await page.evaluate(() => [LA.shell.round.modeId, LA.shell.round.size])], ['x/2 = 5', ['ueben', 3]], 'Link startet mit der ersten Gleichung');
@@ -243,7 +243,7 @@ async function run(browser) {
   section('Handy: mit dem Finger ziehen');
   ctx = await newContext(browser, { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
   page = await newPage(ctx);
-  const bild = async n => { if (process.argv.includes('--shots')) await page.screenshot({ path: path.join(__dirname, 'screenshots', 's19_gleichungen_umformen', 'handy_' + n + '.png') }); };
+  const bild = async n => { if (process.argv.includes('--shots')) await page.screenshot({ path: path.join(__dirname, 'screenshots', 's20_gleichungen_umformen', 'handy_' + n + '.png') }); };
   const imBild = wahl => page.evaluate(w => [...document.querySelectorAll(w)].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }) && document.documentElement.scrollWidth <= innerWidth, wahl);
   await start(page, Q + '&modus=ueben&stufe=3&seed=1');
   await stelle(page, '-9x-20=-8x-19');
@@ -266,4 +266,4 @@ async function run(browser) {
   await ctx.close();
 }
 
-main('s19_gleichungen_umformen', run);
+main('s20_gleichungen_umformen', run);

@@ -1,4 +1,4 @@
-/* Regelkern-, Generator- und Prüftests für S19 Gleichungen umformen: node apps/s19_gleichungen_umformen/tasks.test.js */
+/* Regelkern-, Generator- und Prüftests für S20 Gleichungen umformen: node apps/s20_gleichungen_umformen/tasks.test.js */
 'use strict';
 const assert = require('assert');
 const path = require('path');
@@ -16,7 +16,7 @@ const wert = (ts, x) => ts.reduce((s, t) => s + t.k * (t.in ? wert(t.in, x) : t.
 const diff = (eq, x) => wert(eq.l, x) - wert(eq.r, x), nah = (a, b) => Math.abs(a - b) < 1e-6;
 /** Hat eq genau die Lösungsmenge von e = { x } | { fall }? Lineare Funktion: zwei Stellen genügen. */
 const passt = (eq, e) => (e.fall === 'alle' ? nah(diff(eq, 0), 0) && nah(diff(eq, 7), 0) : e.fall === 'keine' ? nah(diff(eq, 0), diff(eq, 7)) && !nah(diff(eq, 0), 0) : nah(diff(eq, e.x), 0) && !nah(diff(eq, e.x + 1), 0));
-const sauber = s => assert.ok(typeof s === 'string' && s && !/[{}]|undefined|NaN|null|--|\+ −|− −|\+ −|s19\./.test(s), 'Text: ' + s);
+const sauber = s => assert.ok(typeof s === 'string' && s && !/[{}]|undefined|NaN|null|--|\+ −|− −|\+ −|s20\./.test(s), 'Text: ' + s);
 const RUNDEN = manifest.modes.filter(m => !m.free);
 const alle = (fn, je) => { for (const m of RUNDEN) for (const level of m.levels) for (const lp of ['F', 'S', 'Fuchs']) { const rng = LA.rng.mulberry32(level * 13 + lp.length); for (let i = 0; i < (je || 400); i++) fn(M[m.id].generate(level, lp, rng), m.id, level, lp, rng); } };
 /** alle erlaubten Schritte einer Gleichung */
@@ -135,7 +135,7 @@ test('Einzelfälle: Schreibweise, Klammern, Brüche, Aufheben', () => {
 test('Eigene Gleichungen: Lesen, Ablehnen, Lösen', () => {
   for (const [s, x] of [['3x + 5 = 14', 3], ['2·(x − 3) = 10', 8], ['x/4+2=5', 12], ['-x=4', -4], ['7 = 3x - 2', 3], ['2X = 8', 4], ['x:2 = 5', 10], ['-(x+1)=3', -4], ['4x=0', 0]]) { const r = K.lies(s); assert.ok(r.eq, s + ' ' + r.fehler); assert.deepStrictEqual(K.loese(r.eq), { x }, s); assert.ok(passt(r.eq, { x })); }
   assert.deepStrictEqual(K.loese(K.lies('2(x+3)=2x+6').eq), { fall: 'alle' });
-  for (const [s, f] of [['3x+5', 'gleich'], ['=3', 'gleich'], ['1=2=x', 'gleich'], ['x^2=4', 'form'], ['3y=6', 'form'], ['1,5x=3', 'form'], ['2(x+1=4', 'form'], ['3x 5=1', 'form'], ['5=5', 'ohnex'], ['x=3', 'fertig'], ['3x=10', 'bruch'], ['x/0=1', 'form'], ['0x=1', 'form'], ['(x+1)(x+2)=0', 'form'], ['3/4x=6', 'form'], ['1000x=1', 'form'], ['<b>=x', 'form']]) assert.strictEqual(K.lies(s).fehler, 's19.lies.' + f, s);
+  for (const [s, f] of [['3x+5', 'gleich'], ['=3', 'gleich'], ['1=2=x', 'gleich'], ['x^2=4', 'form'], ['3y=6', 'form'], ['1,5x=3', 'form'], ['2(x+1=4', 'form'], ['3x 5=1', 'form'], ['5=5', 'ohnex'], ['x=3', 'fertig'], ['3x=10', 'bruch'], ['x/0=1', 'form'], ['0x=1', 'form'], ['(x+1)(x+2)=0', 'form'], ['3/4x=6', 'form'], ['1000x=1', 'form'], ['<b>=x', 'form']]) assert.strictEqual(K.lies(s).fehler, 's20.lies.' + f, s);
   assert.deepStrictEqual(K.liste(' 3x=6 ;\n\n2x=4;'), ['3x=6', '2x=4']);
 });
 
@@ -147,4 +147,4 @@ test('Erklärungen: Manifest und App-Inhalt passen zusammen', () => {
     steps.filter(s => s.ask).forEach(s => assert.strictEqual(s.ask.options.filter(o => o.ok).length, 1));
   }
 });
-console.log('  ' + n + ' Tests bestanden (S19 Gleichungen umformen).');
+console.log('  ' + n + ' Tests bestanden (S20 Gleichungen umformen).');

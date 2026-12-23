@@ -1,4 +1,4 @@
-/* S19 Gleichungen umformen – Klasse 7/8. Terme einer linearen Gleichung direkt anfassen: über das Gleichheitszeichen
+/* S20 Gleichungen umformen – Klasse 7/8. Terme einer linearen Gleichung direkt anfassen: über das Gleichheitszeichen
    ziehen, gleichartige Terme aufeinander ziehen, Faktoren auf die Klammer ziehen, beide Seiten teilen oder malnehmen.
    Alles geht auch durch Antippen und mit der Tastatur.
    Modi: entdecken (die App rechnet jeden Schritt aus) · ueben (das Kind wählt die Rechnung und gibt das Ergebnis ein) ·
@@ -112,8 +112,8 @@
   const anwenden = (eq, z) => (z.art === 'wechsel' ? wechsel(eq, z.a.id) : z.art === 'fassen' ? fassen(eq, z.a.id, z.b.id) : z.art === 'klammer' ? aufloesen(eq, z.a.id) : skalieren(eq, z.op, z.n));
   const geordnet = (eq, z) => { const ts = eq[wo(eq, z.a.id)]; return [z.a, z.b].sort((a, b) => ts.indexOf(a) - ts.indexOf(b)); };
   const summeText = (eq, z) => { const p = geordnet(eq, z); return allein(p[0]) + ' ' + mitZeichen(p[1]); };
-  const opText = z => (z.art === 'wechsel' ? mitZeichen(gegen(z.a)) : z.art === 'skala' ? z.op + NB + klammer(z.n) : T('s19.weg.' + z.art));
-  const ergebnis = e => (e.fall ? T('s19.fall.' + e.fall) : 'x = ' + zahl(e.x));
+  const opText = z => (z.art === 'wechsel' ? mitZeichen(gegen(z.a)) : z.art === 'skala' ? z.op + NB + klammer(z.n) : T('s20.weg.' + z.art));
+  const ergebnis = e => (e.fall ? T('s20.fall.' + e.fall) : 'x = ' + zahl(e.x));
   /** Musterweg: [{ text, op }]; in der letzten Zeile steht das Ergebnis */
   function weg(eq) {
     const out = [];
@@ -141,7 +141,7 @@
   function lies(eingabe) {
     const s = String(eingabe).toLowerCase().replace(/[−–—]/g, '-').replace(/[·∙×]/g, '*').replace(/:/g, '/').replace(/\s+/g, '');
     const seiten = s.split('=');
-    if (seiten.length !== 2 || !seiten[0] || !seiten[1]) return { fehler: 's19.lies.gleich' };
+    if (seiten.length !== 2 || !seiten[0] || !seiten[1]) return { fehler: 's20.lies.gleich' };
     let id = 1;
     const terme = (str, innen) => {
       const out = [];
@@ -159,11 +159,11 @@
       return out.length <= 4 ? out : null;
     };
     const l = terme(seiten[0]), r = terme(seiten[1]);
-    if (!l || !r) return { fehler: 's19.lies.form' };
+    if (!l || !r) return { fehler: 's20.lies.form' };
     const eq = { l, r }, e = loese(eq);
-    if (!l.concat(r).some(t => t.x || t.in)) return { fehler: 's19.lies.ohnex' };
-    if (fertig(eq)) return { fehler: 's19.lies.fertig' };
-    if (!e.fall && !Number.isInteger(e.x)) return { fehler: 's19.lies.bruch' };
+    if (!l.concat(r).some(t => t.x || t.in)) return { fehler: 's20.lies.ohnex' };
+    if (fertig(eq)) return { fehler: 's20.lies.fertig' };
+    if (!e.fall && !Number.isInteger(e.x)) return { fehler: 's20.lies.bruch' };
     return { eq };
   }
   const MAX_EIGENE = 10;
@@ -173,15 +173,15 @@
      Eine Frage: { frage, optionen: [{ label, code }] } oder { frage, tasten, pruefe(eingabe) → { ok } | { code } | null }.
      code fehlt genau bei der richtigen Antwort; tip(code) liefert den Hinweis zum Fehler. */
   const mischbar = () => { const out = []; return { out, nimm: (wert, label, code) => { if (!out.some(o => o.wert === wert || o.label === label)) out.push({ wert, label, code }); } }; };
-  const tipp = v => code => T('s19.tip.' + code, v);
+  const tipp = v => code => T('s20.tip.' + code, v);
 
   function frageWechsel(eq, z) {
     const t = z.a, plus = t.k > 0 ? t : gegen(t), v = { term: mitZeichen(t), op: mitZeichen(gegen(t)) };
-    return { frage: T('s19.frage.wechsel', v), tip: tipp(v), optionen: [plus, gegen(plus)].map(u => ({ label: mitZeichen(u), code: u.k === t.k ? 'VORZEICHEN_SEITENWECHSEL' : null })) };
+    return { frage: T('s20.frage.wechsel', v), tip: tipp(v), optionen: [plus, gegen(plus)].map(u => ({ label: mitZeichen(u), code: u.k === t.k ? 'VORZEICHEN_SEITENWECHSEL' : null })) };
   }
   function frageFassen(eq, z, tippen) {
     const [a, b] = geordnet(eq, z), x = a.x, D = den(a) * den(b), p = a.k * den(b), q = b.k * den(a), summe = summeText(eq, z);
-    const zeig = k => (k === 0 ? '0' : x ? allein(bruch(0, k, D)) : zahl(k)), basis = { frage: T('s19.frage.fassen', { summe }), tip: tipp({ summe }) };
+    const zeig = k => (k === 0 ? '0' : x ? allein(bruch(0, k, D)) : zahl(k)), basis = { frage: T('s20.frage.fassen', { summe }), tip: tipp({ summe }) };
     const falsch = [Math.abs(p) + Math.abs(q), p - q, -p - q];
     if (tippen && D === 1) return Object.assign(basis, { tasten: ['−', 'x'], pruefe: s => {
       const m = /^(−?)(\d*)(x?)$/.exec(s);
@@ -205,13 +205,13 @@
     m.nimm('nur a', zeig(a.k * t.k, b.k), 'KLAMMER_NUR_ERSTER');
     m.nimm('vz', zeig(a.k * t.k, -b.k * t.k), 'KLAMMER_VORZEICHEN');
     if (Math.abs(t.k) > 1) m.nimm('nur b', zeig(a.k, b.k * t.k), 'KLAMMER_NUR_ERSTER');
-    return { frage: T('s19.frage.klammer', v), tip: tipp(v), optionen: m.out, mischen: true };
+    return { frage: T('s20.frage.klammer', v), tip: tipp(v), optionen: m.out, mischen: true };
   }
   /** Welche Rechnung macht x (oder die Klammer) frei? pruefe liefert zusätzlich op und n für den Schritt. */
   function frageRechnung(eq, tippen) {
     const q = skala(eq), t = q.t, k = t.k, istBruch = den(t) > 1, ziel = t.in ? '(' + seite(t.in) + ')' : 'x', op = q.op + NB + klammer(q.n);
     const v = { term: allein(t), ziel, op, n: klammer(q.n), betrag: Math.abs(k),
-      grund: istBruch ? T('s19.grund.bruch', { term: allein(t), oben: allein({ k, x: true }), d: t.d }) : T('s19.grund.mal', { term: allein(t), n: zahl(k), ziel }) };
+      grund: istBruch ? T('s20.grund.bruch', { term: allein(t), oben: allein({ k, x: true }), d: t.d }) : T('s20.grund.mal', { term: allein(t), n: zahl(k), ziel }) };
     const pruefe = s => {
       const m = /^([+−·:])(−?)(\d+)$/.exec(s);
       if (!m) return null;
@@ -221,7 +221,7 @@
       if (o !== q.op) return { code: istBruch ? 'TEILEN_STATT_MAL' : 'MAL_STATT_TEILEN' };
       return { code: !istBruch && n === -k ? 'VORZEICHEN_TEILEN' : 'RECHENFEHLER' };
     };
-    const basis = { frage: T(istBruch ? 's19.frage.nenner' : 's19.frage.faktor', v), tip: c => T('s19.tip.' + (c === 'RECHENFEHLER' ? 'ZAHL' : c), v), pruefe, rechnung: true };
+    const basis = { frage: T(istBruch ? 's20.frage.nenner' : 's20.frage.faktor', v), tip: c => T('s20.tip.' + (c === 'RECHENFEHLER' ? 'ZAHL' : c), v), pruefe, rechnung: true };
     if (tippen) return Object.assign(basis, { tasten: ['+', '−', '·', ':'] });
     const m = mischbar(), dazu = s => { const r = pruefe(s); m.nimm(s, s[0] + NB + klammer(Number(s.slice(1).replace('−', '-'))), r.code || null); };
     [q.op + zahl(q.n), k < 0 && !istBruch ? ':' + -k : null, k < 0 ? '+' + (istBruch ? t.d : -k) : '−' + q.n, (istBruch ? ':' : '·') + zahl(q.n)].filter(Boolean)
@@ -230,7 +230,7 @@
   }
   function frageWert(eq, z) {
     const c = skala(eq).c, w = z.op === ':' ? c / z.n : c * z.n, rechnung = zahl(c) + ' ' + z.op + ' ' + klammer(z.n);
-    return { frage: T('s19.frage.fassen', { summe: rechnung }), tip: tipp({ summe: rechnung, n: klammer(z.n), betrag: Math.abs(z.n), term: rechnung }), tasten: ['−'], wert: w, pruefe: s => {
+    return { frage: T('s20.frage.fassen', { summe: rechnung }), tip: tipp({ summe: rechnung, n: klammer(z.n), betrag: Math.abs(z.n), term: rechnung }), tasten: ['−'], wert: w, pruefe: s => {
       if (!/^−?\d+$/.test(s)) return null;
       const e = Number(s.replace('−', '-'));
       return e === w ? { ok: true } : { code: e === -w ? 'VORZEICHEN_ERGEBNIS' : 'RECHENFEHLER' };
@@ -238,8 +238,8 @@
   }
   function frageFall(eq) {
     const e = fertig(eq).fall, v = { gleichung: text(eq) };
-    return { frage: T('s19.frage.fall', v), fall: true, tip: () => T('s19.tip.SONDERFALL.' + e, v),
-      optionen: ['keine', 'alle'].map(f => ({ label: T('s19.fall.' + f), code: f === e ? null : 'SONDERFALL' })).concat({ label: 'x = 0', code: 'SONDERFALL' }) };
+    return { frage: T('s20.frage.fall', v), fall: true, tip: () => T('s20.tip.SONDERFALL.' + e, v),
+      optionen: ['keine', 'alle'].map(f => ({ label: T('s20.fall.' + f), code: f === e ? null : 'SONDERFALL' })).concat({ label: 'x = 0', code: 'SONDERFALL' }) };
   }
   /** Fragen zu einem Schritt; tippen: Ergebnisse eingeben statt auswählen */
   const frageZu = (eq, z, tippen) => ({ wechsel: frageWechsel, fassen: frageFassen, klammer: frageKlammer, skala: () => frageRechnung(eq, tippen) })[z.art](eq, z, tippen);
@@ -286,8 +286,8 @@
   }).join(' ') || '0';
   function aufgabe(id, eq, ab) {
     const e = loese(eq), start = text(eq);
-    return { key: start, prompt: T('s19.p.' + id), data: Object.assign({ eq, start, probe: e.fall ? '' : werte(eq.l, e.x) + ' = ' + werte(eq.r, e.x) }, e), answerType: 'component', solution: e,
-      hints: [hint(1, 's19.h1'), hint(2, 's19.h2', { ergebnis: ergebnis(e) })], meta: { ab, competence: 'umformen' } };
+    return { key: start, prompt: T('s20.p.' + id), data: Object.assign({ eq, start, probe: e.fall ? '' : werte(eq.l, e.x) + ' = ' + werte(eq.r, e.x) }, e), answerType: 'component', solution: e,
+      hints: [hint(1, 's20.h1'), hint(2, 's20.h2', { ergebnis: ergebnis(e) })], meta: { ab, competence: 'umformen' } };
   }
   function eigene() {
     const P = LA.profiles, app = P && P.root && P.settings.app;      // ohne Profile (Node-Tests) gibt es keine Einstellungen
@@ -307,7 +307,7 @@
     if (ans && (d.fall ? ans.fall === d.fall : ans.x === d.x)) return { ok: true };
     return ans && ans.code ? { ok: false, errorCode: ans.code, tip: ans.tip } : { ok: false };
   };
-  const lob = task => (task.data.fall ? T('s19.ok.' + task.data.fall) : T('s19.ok', { x: zahl(task.data.x), probe: task.data.probe }));
+  const lob = task => (task.data.fall ? T('s20.ok.' + task.data.fall) : T('s20.ok', { x: zahl(task.data.x), probe: task.data.probe }));
 
   /* ---------- Oberfläche ---------- */
   let cur = null;
@@ -318,7 +318,7 @@
   class Tafel {
     constructor(stage, task, selbst, tippen) {
       Object.assign(this, { task, selbst, tippen, eq: task.data.eq, zeilen: [], frueher: [], sel: null, tipp: [], frage: null, info: '', warnung: false, neu: null, submit: null, zu: false, zwischen: null });
-      this.weg = h('ol', { class: 'gu-weg', 'aria-label': T('s19.weg'), tabindex: '0' });
+      this.weg = h('ol', { class: 'gu-weg', 'aria-label': T('s20.weg'), tabindex: '0' });
       this.gl = h('div', { class: 'gu-eq', role: 'group' });
       this.meldung = h('p', { class: 'gu-info', role: 'status' });
       this.unten = h('div', { class: 'gu-feld-inhalt' });
@@ -336,7 +336,7 @@
       this.weg.replaceChildren(...this.zeilen.map(z => this.zeile(z)));
       this.weg.hidden = !this.zeilen.length;
       this.weg.scrollTop = this.weg.scrollHeight;
-      this.gl.setAttribute('aria-label', T('s19.gleichung', { gleichung: text(this.eq) }));
+      this.gl.setAttribute('aria-label', T('s20.gleichung', { gleichung: text(this.eq) }));
       this.gl.replaceChildren(this.seite('l'), h('span', { class: 'gu-gleich', text: '=' }), this.seite('r'));
       this.meldung.replaceChildren(...satz(this.info));
       this.meldung.classList.toggle('is-warnung', this.warnung);
@@ -362,7 +362,7 @@
       // Klammer: Faktor und Klammer sind einzeln greifbar, der Faktor lässt sich auf die Klammer ziehen
       const kl = '(' + seite(t.in) + ')', ganz = imTerm(t, i), vorn = ganz.slice(0, ganz.length - kl.length).trim();
       const box = h('span', { class: 'gu-gruppe' }), B = teil(kl, ' gu-klammer');
-      if (vorn) { const f = teil(vorn, ' gu-faktor'); f.setAttribute('aria-label', T('s19.faktor', { n: vorn, term: kl })); this.ziehbar(f, t, f); box.append(f); }
+      if (vorn) { const f = teil(vorn, ' gu-faktor'); f.setAttribute('aria-label', T('s20.faktor', { n: vorn, term: kl })); this.ziehbar(f, t, f); box.append(f); }
       this.ziehbar(B, t, box);
       box.append(B);
       return box;
@@ -373,28 +373,28 @@
       if (!this.offen) return [];
       const f = this.frage, p = s => h('p', { class: 'gu-frage' }, satz(s));
       if (f) {
-        const zurueck = f.fall ? null : knopf(T('s19.akt.abbrechen'), () => this.abbrechen(), 'gu-ab');
+        const zurueck = f.fall ? null : knopf(T('s20.akt.abbrechen'), () => this.abbrechen(), 'gu-ab');
         if (f.tasten) return [p(f.frage), this.tastatur(f), zurueck];
         return [p(f.frage), h('div', { class: 'gu-knoepfe' }, f.optionen.map(o => knopf(o.label, () => this.antwort(o.eingabe ? f.pruefe(o.eingabe) : o, o.label), 'gu-option'))), zurueck].filter(Boolean);
       }
       if (this.sel != null) {
         const t = finde(this.eq, this.sel), q = skala(this.eq), meins = q && q.t === t, k = [];
-        if (t.in) k.push(knopf(T('s19.akt.klammer'), () => this.schritt({ art: 'klammer', a: t })));
+        if (t.in) k.push(knopf(T('s20.akt.klammer'), () => this.schritt({ art: 'klammer', a: t })));
         if (this.selbst) {                            // ohne Wink: der Knopf ist immer da und nennt die Rechnung nicht
-          if ((t.x || t.in) && (t.k !== 1 || den(t) > 1)) k.push(knopf(T(t.in ? 's19.akt.faktorweg' : 's19.akt.xallein'), () => this.freistellen(t, meins)));
-        } else if (meins) k.unshift(knopf(T(q.op === ':' ? 's19.akt.teilen' : 's19.akt.mal', { n: klammer(q.n) }), () => this.schritt({ art: 'skala', a: t, op: q.op, n: q.n }), 'btn-primary'));
-        for (const u of this.eq[wo(this.eq, t.id)]) if (gleichartig(t, u)) k.push(knopf(T('s19.akt.fassen', { term: mitZeichen(u) }), () => this.schritt({ art: 'fassen', a: t, b: u })));
-        k.push(knopf(T('s19.akt.wechsel'), () => this.schritt({ art: 'wechsel', a: t })));
-        return [p(T('s19.wahl', { term: allein(t) })), h('div', { class: 'gu-knoepfe' }, k)];
+          if ((t.x || t.in) && (t.k !== 1 || den(t) > 1)) k.push(knopf(T(t.in ? 's20.akt.faktorweg' : 's20.akt.xallein'), () => this.freistellen(t, meins)));
+        } else if (meins) k.unshift(knopf(T(q.op === ':' ? 's20.akt.teilen' : 's20.akt.mal', { n: klammer(q.n) }), () => this.schritt({ art: 'skala', a: t, op: q.op, n: q.n }), 'btn-primary'));
+        for (const u of this.eq[wo(this.eq, t.id)]) if (gleichartig(t, u)) k.push(knopf(T('s20.akt.fassen', { term: mitZeichen(u) }), () => this.schritt({ art: 'fassen', a: t, b: u })));
+        k.push(knopf(T('s20.akt.wechsel'), () => this.schritt({ art: 'wechsel', a: t })));
+        return [p(T('s20.wahl', { term: allein(t) })), h('div', { class: 'gu-knoepfe' }, k)];
       }
-      if (this.selbst) return [p(T('s19.idle.selbst'))];
+      if (this.selbst) return [p(T('s20.idle.selbst'))];
       const q = skala(this.eq), kl = this.eq.l.concat(this.eq.r).some(t => t.in);
-      return [p(kl ? T('s19.idle.klammer') : q ? T('s19.idle.skala', { term: allein(q.t) }) : T(paar(this.eq, 'l') || paar(this.eq, 'r') ? 's19.idle.gleich' : 's19.idle'))];
+      return [p(kl ? T('s20.idle.klammer') : q ? T('s20.idle.skala', { term: allein(q.t) }) : T(paar(this.eq, 'l') || paar(this.eq, 'r') ? 's20.idle.gleich' : 's20.idle'))];
     }
     /** Kleine Tastatur für Rechnungen und Ergebnisse; nimmt auch Tasten der echten Tastatur an. */
     tastatur(f) {
       let s = '';
-      const zeig = h('div', { class: 'gu-anzeige', tabindex: '0', role: 'textbox', 'aria-readonly': 'true', 'aria-label': T(f.rechnung ? 's19.eingabe.rechnung' : 's19.eingabe.wert') });
+      const zeig = h('div', { class: 'gu-anzeige', tabindex: '0', role: 'textbox', 'aria-readonly': 'true', 'aria-label': T(f.rechnung ? 's20.eingabe.rechnung' : 's20.eingabe.wert') });
       const male = () => { zeig.textContent = s ? (f.rechnung ? s.replace(/^(.)(−?)(\d*)$/, (_, o, m, n) => o + NB + (m ? '(−' + n + (n ? ')' : '') : n)) : s) : NB; };
       const druck = c => {
         if (c === '⌫') s = s.slice(0, -1);
@@ -404,11 +404,11 @@
         else s = s.startsWith('−') ? s.slice(1) : '−' + s;
         male();
       };
-      const los = () => { const r = f.pruefe(s); if (r) return this.antwort(r, s); this.melde(T(f.rechnung ? 's19.eingabe.fehlt.rechnung' : 's19.eingabe.fehlt.wert'), true); this.meldung.textContent = this.info; this.meldung.classList.add('is-warnung'); };
+      const los = () => { const r = f.pruefe(s); if (r) return this.antwort(r, s); this.melde(T(f.rechnung ? 's20.eingabe.fehlt.rechnung' : 's20.eingabe.fehlt.wert'), true); this.meldung.textContent = this.info; this.meldung.classList.add('is-warnung'); };
       const taste = (c, cls, label) => h('button', { type: 'button', class: 'btn gu-taste' + (cls || ''), 'data-taste': c, 'aria-label': label || null, text: c, onclick: () => druck(c) });
-      const ok = h('button', { type: 'button', class: 'btn btn-primary gu-ok', onclick: los, text: T('s19.eingabe.ok') });
-      const box = h('div', { class: 'gu-tastatur' }, h('div', { class: 'gu-zeile-ein' }, zeig, taste('⌫', '', T('s19.eingabe.loeschen')), ok),
-        h('div', { class: 'gu-tasten' + (f.rechnung ? ' is-rechnung' : '') }, f.tasten.map(c => taste(c, ' is-extra', T('s19.taste.' + ({ '+': 'plus', '−': 'minus', '·': 'mal', ':': 'geteilt', x: 'x' })[c]))), '1234567890'.split('').map(c => taste(c))));
+      const ok = h('button', { type: 'button', class: 'btn btn-primary gu-ok', onclick: los, text: T('s20.eingabe.ok') });
+      const box = h('div', { class: 'gu-tastatur' }, h('div', { class: 'gu-zeile-ein' }, zeig, taste('⌫', '', T('s20.eingabe.loeschen')), ok),
+        h('div', { class: 'gu-tasten' + (f.rechnung ? ' is-rechnung' : '') }, f.tasten.map(c => taste(c, ' is-extra', T('s20.taste.' + ({ '+': 'plus', '−': 'minus', '·': 'mal', ':': 'geteilt', x: 'x' })[c]))), '1234567890'.split('').map(c => taste(c))));
       box.addEventListener('keydown', e => {
         const c = TASTE[e.key] || e.key;
         if (e.key === 'Enter' && e.target === zeig) { e.preventDefault(); los(); }
@@ -430,7 +430,7 @@
     freistellen(t, bereit) {
       if (bereit) return this.schritt({ art: 'skala', a: t });
       this.sel = null;
-      this.melde(T(t.in && this.eq[wo(this.eq, t.id)].length === 1 ? 's19.info.nichtglatt' : 's19.info.nichtallein', { term: allein(t), n: klammer(t.k) }), true);
+      this.melde(T(t.in && this.eq[wo(this.eq, t.id)].length === 1 ? 's20.info.nichtglatt' : 's20.info.nichtallein', { term: allein(t), n: klammer(t.k) }), true);
       this.zeichne();
       this.fokus('[data-id="' + t.id + '"]');
     }
@@ -454,7 +454,7 @@
       const f = this.frage, z = f.z;
       if (r.code) {
         if (r.code === 'RECHENFEHLER' && f.tasten && !f.fehler++) {      // ein Rechen- oder Tippfehler ist frei
-          this.melde(T('s19.info.nachrechnen'), true);
+          this.melde(T('s20.info.nachrechnen'), true);
           this.zeichne();
           return this.fokus('.gu-anzeige');
         }
@@ -478,7 +478,7 @@
       if (z.art !== 'wechsel' && z.art !== 'skala') return this.fertigstellen(z);
       const weiter = () => { if (!this.zwischen) return; clearTimeout(this.zwischen.uhr); this.zwischen = null; if (!this.zu) this.fertigstellen(z); };
       this.zwischen = { z, weiter };                  // die Uhr startet erst nach dem laufenden Klick, sonst kürzt er selbst ab
-      this.melde(T('s19.info.beide', { op: opText(z) }));
+      this.melde(T('s20.info.beide', { op: opText(z) }));
       this.zeichne();
       this.zwischen.weiter = () => {};
       setTimeout(() => { if (this.zwischen) this.zwischen.weiter = weiter; }, 60);
@@ -491,7 +491,7 @@
       this.eq = neu;
       const da = [z.a, z.b].map(t => t && neu.l.concat(neu.r).find(u => u.id === t.id)).find(Boolean);
       this.neu = da ? da.id : null;
-      this.melde(z.art === 'fassen' ? T('s19.info.fassen', { summe: summeText(alt, z), wert: da ? allein(da) : '0' }) : z.art === 'klammer' ? T('s19.info.klammer') : T('s19.info.beide', { op: opText(z) }));
+      this.melde(z.art === 'fassen' ? T('s20.info.fassen', { summe: summeText(alt, z), wert: da ? allein(da) : '0' }) : z.art === 'klammer' ? T('s20.info.klammer') : T('s20.info.beide', { op: opText(z) }));
       const f = fertig(neu);
       this.zeichne();
       this.neu = null;
@@ -548,7 +548,7 @@
         if (!z || !this.offen) return;
         this.sel = null;
         if (z.z) return this.schritt(z.z);
-        this.melde(t.in || z.ungleich.in ? T('s19.info.erstklammer') : T('s19.info.ungleich', { a: allein(t), b: allein(z.ungleich) }), true);
+        this.melde(t.in || z.ungleich.in ? T('s20.info.erstklammer') : T('s20.info.ungleich', { a: allein(t), b: allein(z.ungleich) }), true);
         this.zeichne();
       });
       b.addEventListener('pointercancel', () => { ende(); this.gezogen = false; });
@@ -562,7 +562,7 @@
       const z = naechster(this.eq);
       if (!z || this.zu) return;
       Object.assign(this, { frage: null, sel: null, tipp: [z.a.id].concat(z.b ? z.b.id : []) });
-      this.melde(T('s19.naechst.' + (z.art === 'skala' && z.op === '·' ? 'mal' : z.art), { term: allein(z.a), n: klammer(z.n || 1), summe: z.b ? summeText(this.eq, z) : '' }));
+      this.melde(T('s20.naechst.' + (z.art === 'skala' && z.op === '·' ? 'mal' : z.art), { term: allein(z.a), n: klammer(z.n || 1), summe: z.b ? summeText(this.eq, z) : '' }));
       this.zeichne();
     }
     loesung() {
@@ -584,7 +584,7 @@
     /** Eingabe freigeben: submit bekommt Fehler { code, tip, kurz } und das Ergebnis { x } oder { fall } */
     start(entry, submit) {
       this.submit = submit;
-      this.undo = knopf(T('s19.akt.zurueck'), () => this.zurueck(), 'gu-undo');
+      this.undo = knopf(T('s20.akt.zurueck'), () => this.zurueck(), 'gu-undo');
       entry.append(this.undo);
       this.zeichne();
     }
@@ -611,42 +611,42 @@
   let entwurf = '3x + 5 = 14\n2(x - 3) = 10\nx/4 + 2 = 5';      // bleibt beim Wechsel zwischen Eingabe und Gleichung stehen
   function frei(box) {
     const start = () => {
-      const feld = h('textarea', { class: 'gu-text', rows: '4', spellcheck: 'false', autocapitalize: 'off', 'aria-label': T('s19.eigen.label') });
+      const feld = h('textarea', { class: 'gu-text', rows: '4', spellcheck: 'false', autocapitalize: 'off', 'aria-label': T('s20.eigen.label') });
       const pruef = h('ul', { class: 'gu-pruef', role: 'status' }), teilen = h('div', { class: 'gu-teilen', hidden: true });
       feld.value = entwurf;
       let gut = [], schlecht = 0;
-      const knoepfe = [['entdecken', 's19.eigen.entdecken'], ['ueben', 's19.eigen.ueben']].map(([id, k]) => knopf(T(k), () => spiele(gut, id === 'ueben', 0), id === 'ueben' ? 'btn-primary' : ''));
-      const link = knopf(T('s19.eigen.link'), () => { teilen.hidden = !teilen.hidden; zeigLink(); }, 'gu-link');
-      const wahl = h('select', { 'aria-label': T('s19.eigen.uebung'), onchange: () => zeigLink() }, LA.data.manifest.modes.filter(m => !m.free).map(m => h('option', { value: m.id, text: m.title })));
+      const knoepfe = [['entdecken', 's20.eigen.entdecken'], ['ueben', 's20.eigen.ueben']].map(([id, k]) => knopf(T(k), () => spiele(gut, id === 'ueben', 0), id === 'ueben' ? 'btn-primary' : ''));
+      const link = knopf(T('s20.eigen.link'), () => { teilen.hidden = !teilen.hidden; zeigLink(); }, 'gu-link');
+      const wahl = h('select', { 'aria-label': T('s20.eigen.uebung'), onchange: () => zeigLink() }, LA.data.manifest.modes.filter(m => !m.free).map(m => h('option', { value: m.id, text: m.title })));
       wahl.value = 'ueben';
-      const url = h('input', { type: 'text', readonly: true, class: 'gu-url', 'aria-label': T('s19.eigen.url'), onfocus: e => e.target.select() }), qr = h('div', { class: 'gu-qr' });
-      teilen.append(h('div', {}, h('label', { class: 'gu-wahl' }, T('s19.eigen.uebung') + ' ', wahl), url, h('p', { text: T(LA.link.online() ? 's19.eigen.hinweis' : 's19.eigen.offline') })), qr);
-      const zeigLink = () => { if (teilen.hidden || !gut.length) return; url.value = adresse(gut.map(z => z.roh), wahl.value); qr.innerHTML = LA.qr.svg(url.value, { label: T('s19.eigen.qr') }); };
+      const url = h('input', { type: 'text', readonly: true, class: 'gu-url', 'aria-label': T('s20.eigen.url'), onfocus: e => e.target.select() }), qr = h('div', { class: 'gu-qr' });
+      teilen.append(h('div', {}, h('label', { class: 'gu-wahl' }, T('s20.eigen.uebung') + ' ', wahl), url, h('p', { text: T(LA.link.online() ? 's20.eigen.hinweis' : 's20.eigen.offline') })), qr);
+      const zeigLink = () => { if (teilen.hidden || !gut.length) return; url.value = adresse(gut.map(z => z.roh), wahl.value); qr.innerHTML = LA.qr.svg(url.value, { label: T('s20.eigen.qr') }); };
       const lesen = () => {
         entwurf = feld.value;
         const alle = String(entwurf).split(/[;\n]/).map(z => z.trim()).filter(Boolean), zeilen = alle.slice(0, MAX_EIGENE).map(roh => Object.assign({ roh }, lies(roh)));
         gut = zeilen.filter(z => z.eq); schlecht = zeilen.length - gut.length;
         pruef.replaceChildren(...zeilen.map(z => h('li', { class: z.eq ? 'is-ok' : 'is-falsch' }, z.eq ? satz(text(z.eq)) : z.roh + ' – ' + T(z.fehler))));
-        if (alle.length > MAX_EIGENE) pruef.append(h('li', { class: 'is-falsch', text: T('s19.eigen.zuviel', { n: MAX_EIGENE }) }));
+        if (alle.length > MAX_EIGENE) pruef.append(h('li', { class: 'is-falsch', text: T('s20.eigen.zuviel', { n: MAX_EIGENE }) }));
         for (const b of knoepfe.concat(link)) b.disabled = !gut.length || schlecht > 0;
         if (link.disabled) teilen.hidden = true;
         zeigLink();
       };
       feld.addEventListener('input', lesen);
-      box.replaceChildren(h('div', { class: 'gu-eigen' }, h('p', { text: T('s19.eigen.p') }), feld, pruef, h('div', { class: 'gu-knoepfe' }, knoepfe, link), teilen));
+      box.replaceChildren(h('div', { class: 'gu-eigen' }, h('p', { text: T('s20.eigen.p') }), feld, pruef, h('div', { class: 'gu-knoepfe' }, knoepfe, link), teilen));
       lesen();
     };
     const spiele = (gut, selbst, i) => {
       const task = aufgabe(selbst ? 'ueben' : 'entdecken', gut[i].eq, 'II'), stage = h('div', { class: 'gu-buehne' }), unten = h('div', { class: 'gu-knoepfe' }), antwort = h('p', { class: 'gu-lob', role: 'status', hidden: true });
       box.replaceChildren(h('div', { class: 'gu-eigen is-spiel' }, stage, antwort, unten));
       const tafel = new Tafel(stage, task, selbst, true);
-      const zurueck = knopf(T('s19.eigen.zurueck'), () => { tafel.halt(); start(); }, 'gu-liste');
+      const zurueck = knopf(T('s20.eigen.zurueck'), () => { tafel.halt(); start(); }, 'gu-liste');
       tafel.start(unten, ans => {
         const r = check(task, ans);
         if (!r.ok) { tafel.melde(r.tip, true); return tafel.zeichne(); }
         tafel.sperren();
         antwort.hidden = false; antwort.textContent = lob(task);
-        if (i + 1 < gut.length) { const w = knopf(T('s19.eigen.weiter'), () => spiele(gut, selbst, i + 1), 'btn-primary gu-weiter'); unten.append(w); w.focus({ preventScroll: true }); }
+        if (i + 1 < gut.length) { const w = knopf(T('s20.eigen.weiter'), () => spiele(gut, selbst, i + 1), 'btn-primary gu-weiter'); unten.append(w); w.focus({ preventScroll: true }); }
       });
       unten.prepend(zurueck);
     };
@@ -675,8 +675,8 @@
       { id: 'merke', text: T('erk.kl.4'), lines: ['3(x + 2) = 3x + 6'] }] },
     sonderfall: { mount, steps: () => [
       { id: 'start', text: T('erk.so.1'), lines: ['3x + 5 = 3x + 8', '5 = 8'] },
-      { id: 'keine', text: T('erk.so.2'), lines: ['5 = 8', T('s19.fall.keine')] },
-      { id: 'alle', text: T('erk.so.3'), lines: ['2(x + 3) = 2x + 6', '6 = 6', T('s19.fall.alle')] },
+      { id: 'keine', text: T('erk.so.2'), lines: ['5 = 8', T('s20.fall.keine')] },
+      { id: 'alle', text: T('erk.so.3'), lines: ['2(x + 3) = 2x + 6', '6 = 6', T('s20.fall.alle')] },
       { id: 'null', text: T('erk.so.4'), lines: ['4x + 5 = 2x + 5', '2x = 0', 'x = 0'] }] }
   };
 
