@@ -8,7 +8,7 @@ if (!require('fs').existsSync(path.join(root, 'core', 'texts.json'))) root = pro
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
 ['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'inputs.js'].forEach(f => require(path.join(root, 'core', f)));
-require(path.join(root, 'core', 'components', 'mathtasten.js'));
+for (const c of manifest.components) require(path.join(root, 'core', 'components', c + '.js'));
 require('./app.js');
 const LA = globalThis.LA, M = LA.app.modes, { lies, num } = LA.app._test;
 let n = 0;

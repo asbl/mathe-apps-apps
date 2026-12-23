@@ -1,0 +1,39 @@
+/* S26 Ebenen im Raum */
+.s26-mat{ display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; }
+.s26-kopf{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.3rem 1.4rem; font-size:1.2rem; }
+.s26-pt,.s26-e{ font-weight:700; white-space:nowrap; }
+.s26-notiz{ display:flex; flex-wrap:wrap; justify-content:center; gap:.1rem 1.2rem; }
+/* Eingabe */
+.s26-ein{ font-size:1.15rem; flex-direction:column; align-items:center; gap:.3rem; }
+.s26-zeile{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem .35rem; }
+.s26-links{ display:flex; gap:.35rem; }
+.s26-achsen{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.s26-gruppe,.s26-koord{ display:flex; align-items:center; gap:.25rem; white-space:nowrap; }
+.s26-luecke{ width:3.3rem; height:48px; min-height:48px; font-size:1.1rem; }
+.s26-wahl{ align-self:stretch; display:flex; flex-direction:column; gap:.3rem; border-radius:.7rem; }
+.s26-urteil{ min-height:48px; padding:.1rem .4rem; }
+.s26-urteil.is-sel{ background:var(--accent-soft); border-color:var(--accent-d); opacity:1; }
+.s26-nudge{ outline:.2rem solid var(--star); }
+.s26-feld{ display:contents; }
+.s26-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s26-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s26-ein){ flex-wrap:wrap; }
+  .round .entry .s26-ein{ flex:1 1 100%; }
+  .s26-zeile{ flex-wrap:nowrap; }
+  .s26-achsen{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.3rem 1.2rem; }
+  .s26-wahl{ flex-direction:row; justify-content:center; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s26-kopf{ font-size:1rem; }
+  .s26-mat{ gap:.15rem; }
+  .s26-schritt{ display:none; }
+  .round .s26-ein{ padding:0; }
+  .s26-luecke{ width:2.7rem; }
+  .s26-links,.s26-zeile,.s26-gruppe{ gap:.15rem; }
+  .s26-achsen{ gap:.3rem .9rem; }
+  .s26-urteil{ flex:1 1 0; font-size:.9rem; line-height:1.15; padding:.1rem .2rem; }
+  .s26-urteil:nth-child(2){ flex-grow:1.5; }
+  .s26-kopf:has(.raum-vek) + .raum-box .raum-svg{ height:13.5vh; }
+  .round:has(.s26-wahl) .s26-mat .raum-box .raum-svg{ height:9.5vh; }
+}

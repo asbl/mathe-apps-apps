@@ -12,7 +12,7 @@ entwickelt, keine Übernahme aus dem Aufgabenpool der Länder.
 | `aufgabe` | Gleichung, Punktprobe und Spurpunkt an einer Geraden | nacheinander |
 
 - Jede richtige Geradengleichung gilt, auch mit anderem Stützpunkt oder Vielfachem des Richtungsvektors.
-- Material: drehbare 3D-Ansicht (Ziehen oder Pfeiltasten), selbst gezeichnet, keine Bibliothek.
-- Nur das Modul `mathtasten`.
+- Material: drehbare 3D-Ansicht (Ziehen oder Pfeiltasten), Engine-Komponente `raum` (selbst gezeichnet, keine Bibliothek).
+- Komponenten: `mathtasten`, `raum`.
 - `tasks.test.js` prüft durch Einsetzen und sucht den nächsten Punkt auf g durch Probieren.
-- `lot` geht über den Grundkurs hinaus; Lagebeziehungen zweier Geraden und Ebenen sind nicht enthalten.
+- `lot` geht über den Grundkurs hinaus; Lagebeziehungen zweier Geraden sind nicht enthalten, Ebenen übt S26.

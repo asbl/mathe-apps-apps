@@ -1,5 +1,5 @@
 /* node apps/s23_pruefung_teil_a/tasks.test.js – Aufbau des Bogens, Bewertung, Texte je App, Wiederherstellung aus der Startzahl.
-   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24 und S25. */
+   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24, S25 und S26. */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -47,7 +47,7 @@ for (const kurs of [1, 2]) test(`Kurs ${kurs}: Aufbau, je 5 BE, Musterlösungen,
     }
   }
   assert.ok(kennungen.size > 145, 'verschiedene Bögen');
-  for (const g of ['analysis', 'stochastik']) for (let s = 0; s < 40; s++) {
+  for (const g of ['analysis', 'geometrie', 'stochastik']) for (let s = 0; s < 40; s++) {
     const apps = bogen(kurs, s).filter(a => a.gebiet === g).map(a => a.teile[0].app);
     for (let i = 1; i < apps.length; i++) assert.notStrictEqual(apps[i], apps[i - 1], g + ': Themen wechseln sich ab');
   }
@@ -67,6 +67,8 @@ test('Antworten lesbar', () => {
   const s24 = (modus, art, a) => anzeige({ app: 's24_binomialverteilung', modus, task: { data: { art } } }, a);
   assert.strictEqual(s24('kterm', 'genau', ['10', '3', '0,4', '3', '0,6', '7']).formel, '\\binom{10}{3}\\cdot 0{,}4^{3}\\cdot 0{,}6^{7}'); assert.strictEqual(s24('kenn', 'pn', ['0,2', '25']), 'p = 0,2 und n = 25'); assert.strictEqual(s24('ablesen', 'intervall', ['0,34']), 'P ≈ 0,34');
   assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'stamm' }, 'F(x)=x^2+c').formel, 'F(x)=x^2+c'); assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'deuten' }, '-5/2'), '-5/2');
+  const s26 = (art, a, modus) => anzeige({ app: 's26_ebenen', modus, task: { data: { art } } }, a);
+  assert.strictEqual(s26('drei', ['−1', '0', '3/2', '4']), '−x + (3/2)z = 4'); assert.strictEqual(s26('normal', ['0', '1', '−2', '0']), 'y − 2z = 0'); assert.strictEqual(s26('koord', ['5']), 'a = 5'); assert.strictEqual(s26('spiegel', ['1', '2', '3']), 'P′(1 | 2 | 3)');
   assert.strictEqual(z('punkt', ['1', '−2', '0']), 'Q(1 | −2 | 0)'); assert.strictEqual(z('rechnen', undefined), 'keine Antwort');
 });
 console.log(n + ' Tests bestanden (S23 Probeprüfung Teil A).');

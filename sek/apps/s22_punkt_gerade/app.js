@@ -7,71 +7,20 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v) => LA.t(k, v), h = (...a) => LA.h(...a);
-  const M = '−', ACHSEN = ['x', 'y', 'z'], EBENEN = ['yz', 'xz', 'xy'];
+  const ACHSEN = ['x', 'y', 'z'], EBENEN = ['yz', 'xz', 'xy'];
   const near = (a, b) => Math.abs(a - b) < 1e-9;
   const fail = (code, key) => ({ ok: false, errorCode: code, tip: T('tip.' + (key || code)) });
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
 
   /* ---------- Vektoren und Zahlen ---------- */
-  const plus = (a, b) => a.map((x, i) => x + b[i]), minus = (a, b) => a.map((x, i) => x - b[i]), mal = (k, a) => a.map(x => k * x);
-  const skalar = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0), gleich = (a, b) => a.every((x, i) => near(x, b[i]));
-  const kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const null3 = a => a.every(x => near(x, 0)), parallel = (a, b) => null3(kreuz(a, b));
-  const num = n => { const a = Math.abs(n), v = n < 0 && !near(n, 0) ? M : ''; return v + (near(a, Math.round(a)) ? Math.round(a) : near(a * 2, Math.round(a * 2)) ? Math.round(a * 2) + '/2' : String(Math.round(a * 100) / 100).replace('.', ',')); };
+  const { plus, minus, mal, skalar, gleich, null3, parallel, num, gleichung } = LA.raum, pkt = LA.raum.punkt;      // Engine-Komponente raum
   const kl = n => (n < 0 ? '(' + num(n) + ')' : num(n));
-  const pkt = (n, p) => n + '(' + p.map(num).join('\u00a0|\u00a0') + ')';
   const vek = a => '(' + a.map(num).join('; ') + ')';                       // nur für Texte (Hilfe, Lehrkraftansicht)
   const gText = (d, n) => (n || 'g') + ': x = ' + vek(d.A) + ' + r · ' + vek(d.u);
   const lies = s => LA.inputs.luecken.lies(s);
 
   /* ---------- Darstellung ---------- */
   let cur = null;
-  const spalte = zellen => h('span', { class: 's22-vek' }, zellen.map(z => (typeof z === 'number' ? h('span', { text: num(z) }) : z)));
-  const xPfeil = () => h('span', { class: 's22-pfeil', text: 'x' });
-  const gleichung = (name, a, u, par) => h('div', { class: 's22-gl' }, h('span', { text: name + ':' }), xPfeil(), h('span', { text: '=' }), spalte(a), h('span', { text: '+ ' + (par || 'r') + ' ·' }), spalte(u));
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const sv = (tag, a, text) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); if (text != null) el.textContent = text; return el; };
-  /** Drehbare 3D-Ansicht. szene() → { punkte: [{ p, name, cls }], geraden: [{ A, u, name, cls }], strecken: [{ a, b, cls }] } */
-  function raum(szene) {
-    let theta = 0.5, phi = 0.35;
-    const box = h('div', { class: 's22-raum', role: 'img', tabindex: '0', 'aria-label': T('raum') });
-    function zeichne() {
-      const s = szene(), R = Math.max(4, ...s.punkte.map(q => Math.hypot(...q.p))) * 1.12, k = 132 / R;
-      const [ct, st, cp, sp] = [Math.cos(theta), Math.sin(theta), Math.cos(phi), Math.sin(phi)];
-      const ab = p => [k * (p[1] * ct - p[0] * st), -k * (p[2] * cp - (p[0] * ct + p[1] * st) * sp)];      // Schulbuchlage: x nach vorn, y nach rechts, z nach oben
-      const svg = sv('svg', { viewBox: '-160 -145 320 290', class: 's22-svg' });
-      const linie = (a, b, cls) => { const [p, q] = [ab(a), ab(b)]; svg.append(sv('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: cls })); };
-      const schritt = R > 14 ? 5 : R > 7 ? 2 : 1, n = Math.floor(R / schritt) * schritt;
-      for (let i = -n; i <= n; i += schritt) { linie([i, -n, 0], [i, n, 0], 's22-gitter'); linie([-n, i, 0], [n, i, 0], 's22-gitter'); }
-      ACHSEN.forEach((name, i) => {
-        const e = [0, 0, 0]; e[i] = R;
-        linie(mal(-0.6, e), e, 's22-achse');
-        const q = ab(mal(1.08, e)); svg.append(sv('text', { x: q[0], y: q[1] + 5, class: 's22-achsname' }, name));
-        for (const w of [schritt, 2 * schritt]) { const m = [0, 0, 0]; m[i] = w; const c = ab(m); svg.append(sv('circle', { cx: c[0], cy: c[1], r: 1.8, class: 's22-strich' }), sv('text', { x: c[0] - 5, y: c[1] - 4, class: 's22-skala' }, String(w))); }
-      });
-      for (const { A, u, name, cls } of s.geraden) {
-        // Teil der Geraden innerhalb der Kugel mit Radius R
-        const a = skalar(u, u), b = skalar(A, u), c = skalar(A, A) - R * R, w = Math.sqrt(Math.max(0, b * b - a * c)), r1 = (-b - w) / a, r2 = (-b + w) / a, E = plus(A, mal(r2, u));
-        linie(plus(A, mal(r1, u)), E, 's22-gerade ' + (cls || ''));
-        const q = ab(E); svg.append(sv('text', { x: q[0] + 5, y: q[1] - 4, class: 's22-name ' + (cls || '') }, name));
-      }
-      for (const { a, b, cls } of s.strecken || []) linie(a, b, cls);
-      for (const { p, name, cls } of s.punkte) {
-        linie(p, [p[0], p[1], 0], 's22-lotlinie');
-        const q = ab(p); svg.append(sv('circle', { cx: q[0], cy: q[1], r: 4.5, class: 's22-punkt ' + (cls || '') }), sv('text', { x: q[0] + 7, y: q[1] + 13, class: 's22-name ' + (cls || '') }, name));
-      }
-      box.replaceChildren(svg);
-    }
-    let von = null;
-    const drehe = (dx, dy) => { theta -= dx * 0.01; phi = Math.max(-0.2, Math.min(1.5, phi + dy * 0.01)); zeichne(); };
-    box.addEventListener('pointerdown', e => { von = [e.clientX, e.clientY]; box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove', e => { if (von) { drehe(e.clientX - von[0], e.clientY - von[1]); von = [e.clientX, e.clientY]; } });
-    for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, () => { von = null; });
-    box.addEventListener('keydown', e => { const s = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (s) { drehe(...s); e.preventDefault(); } });
-    zeichne();
-    return { box, zeichne };
-  }
 
   /** Material: Kopf (Gleichungen, Punkte als Text), 3D-Ansicht, Platz für Notizen */
   function mount(stage, d, kopf, szene, pruefung) {
@@ -79,7 +28,7 @@
     stage.append(wrap);
     cur = { wrap, d, loesung: false, kopf: h('div', { class: 's22-kopf' }, kopf), notiz: h('div', { class: 's22-notiz' }) };
     const c = cur;
-    cur.raum = raum(() => szene(c));
+    cur.raum = LA.raum.ansicht(() => szene(c), T('raum'));
     wrap.append(cur.kopf, ...(pruefung ? [] : [cur.raum.box]), cur.notiz);      // Prüfung: Das drehbare Bild würde die Punktprobe verraten
   }
   const loese = () => { cur.loesung = true; cur.raum.zeichne(); };
@@ -267,7 +216,7 @@
     kopf: d => [gleichung('g', d.A, d.u), punktText('P', d.P)], extra: regler,
     szene: c => {
       const X = c.loesung ? c.d.Q : plus(c.d.A, mal(c.r || 0, c.d.u));
-      return { punkte: [{ p: c.d.P, name: 'P', cls: 'is-p' }, { p: X, name: c.loesung ? 'F' : 'X', cls: 'is-q' }], geraden: [G(c.d)], strecken: [{ a: c.d.P, b: X, cls: 's22-strecke' }] };
+      return { punkte: [{ p: c.d.P, name: 'P', cls: 'is-p' }, { p: X, name: c.loesung ? 'F' : 'X', cls: 'is-q' }], geraden: [G(c.d)], strecken: [{ a: c.d.P, b: X, cls: 'raum-strecke' }] };
     }
   });
 
@@ -356,7 +305,7 @@
           let i = 0;
           mount(stage, {}, [punktText('A', A), punktText('B', B)], () => ({
             punkte: [{ p: A, name: 'A' }, { p: B, name: 'B' }].concat(i === 3 ? [{ p: P, name: 'P', cls: 'is-p' }] : i === 4 ? [{ p: S, name: 'S', cls: 'is-q' }] : []),
-            geraden: i >= 2 ? [{ A, u, name: 'g' }] : [], strecken: i === 1 ? [{ a: A, b: B, cls: 's22-strecke' }] : [] }));
+            geraden: i >= 2 ? [{ A, u, name: 'g' }] : [], strecken: i === 1 ? [{ a: A, b: B, cls: 'raum-strecke' }] : [] }));
           const eigen = cur; cur = vorher;               // die laufende Aufgabe behält ihr Material
           return { show(step, n) { i = n; eigen.kopf.replaceChildren(...(n >= 2 ? [gleichung('g', A, u)] : [punktText('A', A), punktText('B', B)])); eigen.raum.zeichne(); } };
         }

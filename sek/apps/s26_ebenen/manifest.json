@@ -1,0 +1,258 @@
+{
+  "id": "s26",
+  "file": "s26_ebenen.html",
+  "title": "Ebenen im Raum",
+  "subject": "mathematik",
+  "topic_id": "analytische-geometrie",
+  "subtopic": "ebenen",
+  "topic": "Analytische Geometrie",
+  "subtitle": "Ebenengleichung, Schnitt mit Achsen und Geraden, Lage, Abstand und Spiegelpunkt – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    12,
+    13
+  ],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "layout": "side",
+  "components": [
+    "mathtasten",
+    "raum"
+  ],
+  "related": [
+    "s22",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "gleichung",
+      "title": "Ebenengleichung aufstellen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "punkte",
+      "title": "Punkte in der Ebene",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "schnitt",
+      "title": "Gerade und Ebene schneiden",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "lage",
+      "title": "Lage von Gerade und Ebene",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "abstand",
+      "title": "Abstand und Spiegelpunkt",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Grundaufgaben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Mit mehr Schritten",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "mathtasten": 2,
+      "raum": 1
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "NULLVEKTOR": "alle Koeffizienten 0",
+    "RECHTS": "rechte Seite der Ebenengleichung falsch",
+    "VORZEICHEN_D": "Vorzeichen der rechten Seite falsch",
+    "RICHTUNG": "Richtungsvektor statt Normalenvektor",
+    "ORTSVEKTOR": "Ortsvektor statt Normalenvektor",
+    "VORZEICHEN_N": "Vorzeichenfehler im Normalenvektor",
+    "NORMALE": "Normalenvektor falsch",
+    "VORZEICHEN": "Vorzeichenfehler",
+    "KOEFFIZIENT": "Koeffizienten statt Achsenschnittpunkte",
+    "NICHT_GETEILT": "nicht durch Koeffizient oder Länge des Normalenvektors geteilt",
+    "STUETZ_FEHLT": "Stützvektor nicht addiert",
+    "NICHT_IN_E": "Punkt auf g, aber nicht in E",
+    "NICHT_AUF_G": "Punkt liegt nicht auf der Geraden",
+    "SKALAR": "Skalarprodukt falsch",
+    "URTEIL": "Skalarprodukt richtig, aber falsch gedeutet",
+    "PUNKTPROBE": "echt parallel und enthalten verwechselt",
+    "NEGATIV": "negativer Abstand",
+    "WURZEL": "durch das Quadrat der Länge geteilt",
+    "OHNE_D": "rechte Seite beim Abstand vergessen",
+    "LOTFUSS": "Lotfußpunkt statt Spiegelpunkt",
+    "AUSGANGSPUNKT": "gegebenen Punkt statt Spiegelpunkt angegeben",
+    "FALSCHE_SEITE": "von der Ebene weg gespiegelt",
+    "NICHT_SENKRECHT": "Verbindung zum Spiegelpunkt nicht senkrecht zur Ebene"
+  },
+  "erklaerungen": [
+    {
+      "id": "ebene",
+      "title": "Ebenen: Gleichung, Achsen, Schnitt mit einer Geraden, Abstand",
+      "modes": [
+        "gleichung",
+        "punkte",
+        "schnitt",
+        "abstand",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "RICHTUNG": "normale",
+        "ORTSVEKTOR": "gleichung",
+        "NORMALE": "normale",
+        "RECHTS": "gleichung",
+        "VORZEICHEN_D": "gleichung",
+        "KOEFFIZIENT": "achsen",
+        "NICHT_IN_E": "schnitt",
+        "STUETZ_FEHLT": "schnitt",
+        "OHNE_D": "abstand",
+        "WURZEL": "abstand"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "gleichung",
+      "title": "Koordinatengleichungen von Ebenen aufstellen",
+      "modes": [
+        "gleichung"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "punkte",
+      "title": "Achsenschnittpunkte und fehlende Koordinaten bestimmen",
+      "modes": [
+        "punkte"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "schnitt",
+      "title": "Den Schnittpunkt einer Geraden mit einer Ebene bestimmen",
+      "modes": [
+        "schnitt"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "lage",
+      "title": "Die Lage einer Geraden zu einer Ebene untersuchen",
+      "modes": [
+        "lage"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "abstand",
+      "title": "Abstand eines Punkts von einer Ebene und Spiegelpunkt bestimmen",
+      "modes": [
+        "abstand"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zu Ebenen lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

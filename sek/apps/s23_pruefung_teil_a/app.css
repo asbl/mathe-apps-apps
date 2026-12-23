@@ -43,9 +43,10 @@
 .screen.pa-result,.screen.pa-seite1{ display:block; height:100%; overflow-y:auto; }
 /* Der Kopf ist höher als in den Übungen: Graph und Bild etwas kleiner */
 .pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg,.pa .s24-svg{ max-height:36vh; }
-.pa-ansicht .s22-svg{ height:36vh; }
-@media (orientation:landscape){ .layout-side .round.pa .prompt{ line-height:1.2; } .layout-side .round.pa .prompt-row{ padding-top:.25rem; padding-bottom:.25rem; } }
-@media (orientation:portrait){ .pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg,.pa .s24-svg{ max-height:20vh; } .pa-ansicht .s22-svg{ height:20vh; } .pa-coach:has(.pa-stand:empty){ display:none; } }
+.pa-ansicht .raum-svg{ height:36vh; }
+@media (orientation:landscape){ .layout-side .round.pa .prompt{ line-height:1.2; } .layout-side .round.pa .prompt-row{ padding-top:.25rem; padding-bottom:.25rem; }
+  .pa .s26-wahl{ flex-direction:row; flex-wrap:wrap; } .pa .s26-urteil{ flex:1 1 40%; } .pa .s26-urteil:nth-child(2){ order:1; } }
+@media (orientation:portrait){ .pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg,.pa .s24-svg{ max-height:20vh; } .pa-ansicht .raum-svg{ height:20vh; } .pa-coach:has(.pa-stand:empty){ display:none; } }
 @media (max-width:599px){      /* Handy: Nummern in einer Zeile, darunter Teilaufgaben, Uhr und Abgeben */
   .pa-kopf{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.25rem .15rem; padding:0; }
   .pa-zeile1,.pa-aufgabe{ display:contents; }
