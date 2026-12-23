@@ -2,6 +2,10 @@
   "id": "f3",
   "file": "f3_geobrett.html",
   "title": "Geobrett",
+  "subject": "mathematik",
+  "topic_id": "geometrie",
+  "subtopic": "geobrett",
+  "topic": "Geometrie",
   "subtitle": "Figuren spannen, nachspannen, spiegeln und Flächen vergleichen",
   "klassen": [
     1,

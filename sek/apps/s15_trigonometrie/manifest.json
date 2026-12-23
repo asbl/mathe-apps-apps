@@ -1,0 +1,43 @@
+{
+  "id": "s15",
+  "file": "s15_trigonometrie.html",
+  "title": "Trigonometrie: sin, cos und tan",
+  "subject": "mathematik",
+  "topic_id": "raum-und-form",
+  "subtopic": "trigonometrie",
+  "topic": "Raum und Form",
+  "subtitle": "Winkel und Seiten im rechtwinkligen Dreieck berechnen",
+  "klassen": [9, 10],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "vorschau": {"modus": "seite", "stufe": 2, "seed": 3},
+  "layout": "side",
+  "components": [],
+  "related": ["c8", "f7"],
+  "modes": [
+    {"id": "verhaeltnis", "title": "Welches Verhältnis?", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wert", "title": "Wert von sin, cos, tan", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "seite", "title": "Seite berechnen", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "winkel", "title": "Winkel berechnen", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Winkel 30°, 45°, 60°, ganzzahlige Seiten", "zr": 1000},
+    {"id": 2, "title": "Beliebige Winkel, Ergebnisse auf 1 Nachkommastelle", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "SIN_COS_VERWECHSELT": "sin und cos vertauscht (Gegenkathete und Ankathete verwechselt)",
+    "GK_AK_VERWECHSELT": "Gegenkathete und Ankathete vertauscht (tan falsch gebildet)",
+    "HYP_VERGESSEN": "Hypotenuse statt Kathete verwendet",
+    "WERT_VERWECHSELT": "Wert einer anderen Winkelfunktion abgelesen",
+    "RUNDUNG_FALSCH": "falsch gerundet",
+    "WINKEL_VERWECHSELT": "Gegenwinkel (90° − α) statt α berechnet",
+    "GRAD_VERGESSEN": "Ergebnis im Bogenmaß statt in Grad"
+  },
+  "competences": [
+    {"id": "verhaeltnis", "title": "sin, cos und tan als Seitenverhältnisse erkennen", "modes": ["verhaeltnis"], "hefte": {"standard": [], "F": []}},
+    {"id": "wert", "title": "Werte von sin, cos und tan an den Winkeln 30°, 45°, 60°", "modes": ["wert"], "hefte": {"standard": [], "F": []}},
+    {"id": "seite", "title": "Seiten im rechtwinkligen Dreieck mit sin, cos, tan berechnen", "modes": ["seite"], "hefte": {"standard": [], "F": []}},
+    {"id": "winkel", "title": "Winkel im rechtwinkligen Dreieck berechnen", "modes": ["winkel"], "hefte": {"standard": [], "F": []}}
+  ]
+}
