@@ -1,0 +1,60 @@
+{
+  "id": "s2",
+  "file": "s2_prozent.html",
+  "title": "Prozent und Anteile",
+  "subtitle": "Prozentwert, Prozentsatz, Grundwert und Anteile in Figuren",
+  "klassen": [6, 7, 8],
+  "leitidee": "Zahlen und Operationen",
+  "regal": "rechnen",
+  "vorschau": {"modus": "anteil", "stufe": 1, "seed": 3},
+  "topic": "Prozentrechnung",
+  "subject": "mathematik",
+  "topic_id": "prozentrechnung",
+  "subtopic": "prozent-und-anteile",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s1", "s3"],
+  "modes": [
+    {"id": "bruchteil", "title": "Bruchteile von Größen", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "anteil", "title": "Anteile in Figuren", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "prozentwert", "title": "Prozentwert und neuer Preis", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "prozentsatz", "title": "Prozentsatz", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "grundwert", "title": "Grundwert", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NUR_EIN_TEIL": "nur einen Teil berechnet",
+    "DURCH_ZAEHLER": "durch den Zähler geteilt",
+    "NICHT_GETEILT": "nicht durch den Zähler geteilt",
+    "TEIL_ZU_REST": "Teil mit dem Rest statt mit dem Ganzen verglichen",
+    "REST": "den anderen Teil angegeben",
+    "BRUCH_VERTAUSCHT": "Zähler und Nenner vertauscht",
+    "PROZENT_STATT_ANZAHL": "Prozentsatz als Anzahl angegeben",
+    "ANZAHL_STATT_PROZENT": "Anzahl als Prozentsatz angegeben",
+    "DURCH_PROZENT": "Grundwert durch den Prozentsatz geteilt",
+    "PROZENT_ABGEZOGEN": "Prozentsatz wie einen Euro-Betrag verrechnet",
+    "KOMMA": "um eine Zehnerpotenz verrechnet",
+    "NUR_PROZENTWERT": "nur die Änderung, nicht den neuen Preis angegeben",
+    "FALSCHE_RICHTUNG": "Erhöhung und Senkung verwechselt",
+    "PROZENTE_ADDIERT": "zwei Prozentsätze zusammengefasst",
+    "NUR_ERSTER_SCHRITT": "nur die erste von zwei Änderungen berechnet",
+    "EURO_STATT_PROZENT": "Unterschied in Euro statt in Prozent angegeben",
+    "NEUER_ANTEIL": "neuen Preis statt der Änderung verglichen",
+    "FALSCHER_GRUNDWERT": "mit dem falschen Preis verglichen",
+    "PROZENTWERT_BERECHNET": "Prozentwert statt Grundwert berechnet",
+    "MAL_STATT_DURCH": "mit dem Prozentsatz multipliziert statt dividiert",
+    "VOM_NEUEN_WERT": "Prozentsatz auf den neuen statt auf den alten Preis bezogen"
+  },
+  "competences": [
+    {"id": "bruchteil", "title": "Ich kann Bruchteile von Größen berechnen und vom Teil auf das Ganze schließen.", "modes": ["bruchteil"], "hefte": {"standard": [], "F": []}},
+    {"id": "anteil", "title": "Ich kann Anteile einer Figur als Bruch und in Prozent angeben.", "modes": ["anteil"], "hefte": {"standard": [], "F": []}},
+    {"id": "prozentwert", "title": "Ich kann den Prozentwert und einen veränderten Preis berechnen.", "modes": ["prozentwert"], "hefte": {"standard": [], "F": []}},
+    {"id": "prozentsatz", "title": "Ich kann den Prozentsatz berechnen und erkenne, welcher Wert 100 % ist.", "modes": ["prozentsatz"], "hefte": {"standard": [], "F": []}},
+    {"id": "grundwert", "title": "Ich kann den Grundwert berechnen, auch nach einer Preisänderung.", "modes": ["grundwert"], "hefte": {"standard": [], "F": []}}
+  ]
+}

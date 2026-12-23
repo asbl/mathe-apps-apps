@@ -1,0 +1,19 @@
+/* S5 Symmetrie erkennen */
+.ub-svg .sy-zug{ stroke:var(--ink); stroke-width:9; stroke-linecap:round; }
+.ub-svg .sy-kreis{ fill:none; stroke:var(--ink); stroke-width:3; }
+.ub-svg .sy-punkt{ fill:var(--ink); }
+.ub-svg .sy-achse{ stroke:#c23a00; stroke-width:2.6; stroke-dasharray:9 6; }
+.sy-gitter{ position:relative; display:grid; grid-template-columns:repeat(var(--n),3.6rem); width:max-content; border:.12rem solid var(--ink); border-radius:.2rem; }
+.sy-zelle{ width:3.6rem; height:3.6rem; padding:0; border:.05rem solid #8a9399; border-radius:0; background:#fff; }
+.sy-zelle.is-voll{ background:#5d6b73; opacity:1; }
+.sy-zelle.is-sel{ background:var(--accent-d); }
+.sy-zelle.is-tipp{ box-shadow:inset 0 0 0 .25rem var(--star); }
+.sy-zelle.is-loesung{ background:var(--hint); }
+.sy-gitter.fb-ok{ outline:.25rem solid var(--ok); outline-offset:.3rem; }
+.sy-gitter.fb-again{ outline:.25rem dashed var(--hint); outline-offset:.3rem; }
+.sy-gitter::after{ content:""; position:absolute; pointer-events:none; }
+.sy-senkrecht::after{ left:calc(50% - .1rem); top:-.8rem; bottom:-.8rem; border-left:.2rem dashed #c23a00; }
+.sy-waagrecht::after{ top:calc(50% - .1rem); left:-.8rem; right:-.8rem; border-top:.2rem dashed #c23a00; }
+.sy-diagonal::after{ left:-6%; top:50%; width:141.4%; border-top:.2rem dashed #c23a00; transform:translateX(-13.4%) rotate(45deg); transform-origin:center; }
+.sy-punkt::after{ left:calc(50% - .45rem); top:calc(50% - .45rem); width:.9rem; height:.9rem; border-radius:50%; background:#c23a00; }
+@media (max-width:600px){ .sy-gitter{ grid-template-columns:repeat(var(--n),2.5rem); } .sy-zelle{ width:2.5rem; height:2.5rem; } }

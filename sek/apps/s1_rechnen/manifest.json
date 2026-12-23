@@ -1,0 +1,60 @@
+{
+  "id": "s1",
+  "file": "s1_rechnen.html",
+  "title": "Rechnen ohne Taschenrechner",
+  "subtitle": "Dezimalzahlen, Brüche, negative Zahlen und Rechenregeln",
+  "klassen": [5, 6, 7, 8],
+  "leitidee": "Zahlen und Operationen",
+  "regal": "rechnen",
+  "vorschau": {"modus": "brueche", "stufe": 2, "seed": 1},
+  "topic": "Rationale Zahlen",
+  "subject": "mathematik",
+  "topic_id": "rationale-zahlen",
+  "subtopic": "rechnen-ohne-taschenrechner",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["c14", "c10"],
+  "modes": [
+    {"id": "dezimal", "title": "Dezimalzahlen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vorrang", "title": "Rechenregeln", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "negativ", "title": "Negative Zahlen", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "brueche", "title": "Brüche berechnen", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vergleich", "title": "Zahlen vergleichen", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "komma", "title": "Komma setzen", "phase": 2, "ab": "II", "klassen": [6, 7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "STELLENWERT": "Nachkommastellen wie eine eigene ganze Zahl verrechnet",
+    "KOMMA": "Ziffern richtig, Komma an der falschen Stelle",
+    "VON_LINKS": "Klammern oder Punkt-vor-Strich nicht beachtet",
+    "VORZEICHEN": "Betrag richtig, Vorzeichen falsch",
+    "BETRAEGE_ADDIERT": "bei verschiedenen Vorzeichen die Beträge addiert",
+    "RICHTUNG": "auf der Zahlengeraden in die falsche Richtung gerechnet",
+    "VORZEICHEN_PUNKT": "Vorzeichenregel beim Multiplizieren oder Dividieren verfehlt",
+    "MINUSKLAMMER": "Minus vor der Klammer nicht auf alle Summanden bezogen",
+    "MINUS_QUADRAT": "das Minus vor dem Quadrat mit quadriert",
+    "QUADRAT_VERDOPPELT": "beim Quadrieren verdoppelt",
+    "NENNER_VERRECHNET": "Nenner addiert, subtrahiert oder mit der ganzen Zahl multipliziert",
+    "NICHT_ERWEITERT": "Nenner angeglichen, Zähler nicht erweitert",
+    "KEHRWERT": "Kehrwert vergessen oder unnötig verwendet",
+    "FALSCHER_KEHRWERT": "Kehrwert des ersten statt des zweiten Bruchs gebildet",
+    "NICHT_GEKUERZT": "richtiger Wert, aber nicht vollständig gekürzt",
+    "NENNER_NULL": "Nenner 0 eingegeben",
+    "LAENGE_STATT_WERT": "Dezimalzahlen nach der Anzahl der Ziffern verglichen",
+    "BRUCH_VERGLEICH": "Brüche falsch verglichen",
+    "NEGATIV_VERGLEICH": "bei negativen Zahlen den größeren Betrag als größere Zahl gedeutet"
+  },
+  "competences": [
+    {"id": "dezimal", "title": "Ich kann mit Dezimalzahlen schriftlich oder im Kopf rechnen.", "modes": ["dezimal"], "hefte": {"standard": [], "F": []}},
+    {"id": "vorrang", "title": "Ich kann Klammern und Punkt-vor-Strich richtig anwenden.", "modes": ["vorrang"], "hefte": {"standard": [], "F": []}},
+    {"id": "negativ", "title": "Ich kann mit negativen Zahlen in allen Grundrechenarten rechnen.", "modes": ["negativ"], "hefte": {"standard": [], "F": []}},
+    {"id": "brueche", "title": "Ich kann Brüche addieren, subtrahieren, multiplizieren und dividieren.", "modes": ["brueche"], "hefte": {"standard": [], "F": []}},
+    {"id": "vergleich", "title": "Ich kann Brüche und Dezimalzahlen der Größe nach vergleichen.", "modes": ["vergleich"], "hefte": {"standard": [], "F": []}},
+    {"id": "komma", "title": "Ich kann aus einer bekannten Rechnung das Komma im Ergebnis bestimmen.", "modes": ["komma"], "hefte": {"standard": [], "F": []}}
+  ]
+}

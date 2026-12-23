@@ -1,0 +1,46 @@
+{
+  "id": "s11",
+  "file": "s11_dreiecke.html",
+  "title": "Dreiecke konstruieren",
+  "subtitle": "Planfigur, nächster Schritt und Konstruierbarkeit",
+  "klassen": [7, 8],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "vorschau": {"modus": "planfigur", "stufe": 2, "seed": 1},
+  "topic": "Geometrie",
+  "subject": "mathematik",
+  "topic_id": "geometrie",
+  "subtopic": "dreiecke-konstruieren",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s4"],
+  "modes": [
+    {"id": "planfigur", "title": "Planfigur finden", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schritt", "title": "Nächster Schritt", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "moeglich", "title": "Konstruierbar oder nicht?", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "WINKEL_FALSCHE_ECKE": "Winkel der falschen Ecke zugeordnet",
+    "SEITE_GEGENUEBER": "Seite nicht gegenüber der gleichnamigen Ecke gesehen",
+    "FALSCHE_ECKE": "Winkel an der falschen Ecke angetragen",
+    "FALSCHER_MITTELPUNKT": "Länge von der falschen Ecke aus abgetragen",
+    "ZU_FRUEH": "Schritt vor der Festlegung von C gewählt",
+    "UNNOETIG": "Schritt ohne Bezug zu den Angaben",
+    "WINKELSUMME": "Winkelsumme nicht geprüft",
+    "DREIECKSUNGLEICHUNG": "Dreiecksungleichung nicht geprüft",
+    "BASISWINKEL": "gleiche Winkel und gleiche Seiten nicht verbunden",
+    "DOCH_MOEGLICH": "mögliches Dreieck abgelehnt",
+    "FALSCHER_GRUND": "falsche Begründung gewählt"
+  },
+  "competences": [
+    {"id": "planfigur", "title": "Ich kann gegebene Seiten und Winkel in einer Planfigur zuordnen.", "modes": ["planfigur"], "hefte": {"standard": [], "F": []}},
+    {"id": "schritt", "title": "Ich kann eine Dreieckskonstruktion Schritt für Schritt planen.", "modes": ["schritt"], "hefte": {"standard": [], "F": []}},
+    {"id": "moeglich", "title": "Ich kann begründen, ob es ein Dreieck mit gegebenen Stücken gibt.", "modes": ["moeglich"], "hefte": {"standard": [], "F": []}}
+  ]
+}

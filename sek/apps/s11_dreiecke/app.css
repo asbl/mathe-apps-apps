@@ -1,0 +1,6 @@
+/* S11 Dreiecke konstruieren */
+.ub-svg .dr-geg{ stroke:#0d4f97; stroke-width:5; stroke-linecap:round; }
+.ub-svg .dr-hilf{ stroke:#6b7780; stroke-width:1.8; }
+.ub-svg .dr-bogen{ fill:none; stroke:#a43d00; stroke-width:2.4; }
+.ub-svg .dr-punkt{ fill:#a43d00; }
+.ub-svg .dr-name{ font-weight:400; fill:#4c565c; }

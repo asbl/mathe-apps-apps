@@ -5,6 +5,9 @@ Nur die Apps der Sammlung [mathe-apps-container](https://github.com/asbl/mathe-a
 - `grundschule/apps/` – Grundschul-Apps (Klasse 1–4), überwiegend aus dem Original
   [Bingenberger/mathe_lernapps](https://github.com/Bingenberger/mathe_lernapps) (Abgleich: `tools/original.py`, Stand in `grundschule/ORIGINAL`)
 - `sek/apps/` – eigene Apps Klasse 4–10 (Kennung `s<n>` bzw. `c<n>`)
+- `sek/apps/s1_…` bis `s11_…` – Übungen mit dem Engine-Baustein `uebung`, zugleich Training für den Mathewettbewerb. Tests: `sek/tests/uebung_test.js` und
+  `uebung_e2e.js`
+- `sek/apps/s12_probe` – gemischter Probe-Pflichtteil, bindet S1–S11 über das Manifest-Feld `teile` ein
 - `grundschule/tests/`, `sek/tests/` – Browser-Tests der Apps (`e2e_<app>.js`, Helfer `e2e_lib.js`)
 - `grundschule/vorschau/` – Vorschaubilder der Grundschul-Apps für die Übersichtsseite
 
