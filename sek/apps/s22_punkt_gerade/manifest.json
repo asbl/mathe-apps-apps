@@ -1,0 +1,219 @@
+{
+  "id": "s22",
+  "file": "s22_punkt_gerade.html",
+  "title": "Punkt und Gerade im Raum",
+  "subject": "mathematik",
+  "topic_id": "analytische-geometrie",
+  "subtopic": "punkt-und-gerade",
+  "topic": "Analytische Geometrie",
+  "subtitle": "Geradengleichung, Punktprobe, Schnitt mit Koordinatenebenen und Lotfußpunkt – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    11,
+    12,
+    13
+  ],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "layout": "side",
+  "components": [
+    "mathtasten"
+  ],
+  "related": [
+    "s19",
+    "s21"
+  ],
+  "modes": [
+    {
+      "id": "gerade",
+      "title": "Geradengleichung aufstellen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "Punktprobe",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "punkt",
+      "title": "Punkte auf der Geraden",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "lot",
+      "title": "Lotfußpunkt",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Grundaufgaben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Parallelen, Brüche, Koordinatenebenen",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "NULLVEKTOR": "Nullvektor als Richtungsvektor",
+    "ORTSVEKTOR": "Ortsvektor statt Verbindungsvektor als Richtung",
+    "SUMME": "Koordinaten addiert statt subtrahiert",
+    "VERTAUSCHT": "Stütz- und Richtungsvektor vertauscht",
+    "VORZEICHEN": "Vorzeichenfehler im Richtungsvektor oder beim Parameter",
+    "RICHTUNG": "Richtungsvektor falsch",
+    "STUETZ": "Stützvektor gehört nicht zur Geraden",
+    "NICHT_GETEILT": "bei der Punktprobe nicht durch den Koeffizienten geteilt",
+    "ZEILE": "mindestens eine Zeile der Punktprobe falsch gelöst",
+    "URTEIL": "Werte richtig, aber falsch entschieden",
+    "STUETZ_FEHLT": "Stützvektor nicht addiert",
+    "PARAMETER": "Punkt zu einem anderen Parameterwert",
+    "KOORDINATE": "Punkt auf g, aber ohne die verlangte Koordinate",
+    "NICHT_AUF_G": "Punkt liegt nicht auf der Geraden",
+    "AUSGANGSPUNKT": "gegebenen Punkt statt Lotfußpunkt angegeben",
+    "NICHT_SENKRECHT": "Punkt auf g, aber nicht der Lotfußpunkt"
+  },
+  "erklaerungen": [
+    {
+      "id": "gerade",
+      "title": "Geraden im Raum: Gleichung, Punktprobe, Schnitt mit einer Ebene",
+      "modes": [
+        "gerade",
+        "probe",
+        "punkt",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "ORTSVEKTOR": "richtung",
+        "SUMME": "richtung",
+        "RICHTUNG": "richtung",
+        "VERTAUSCHT": "parameter",
+        "STUETZ": "parameter",
+        "STUETZ_FEHLT": "parameter",
+        "URTEIL": "probe",
+        "NICHT_GETEILT": "probe",
+        "KOORDINATE": "ebene"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "gerade",
+      "title": "Geradengleichungen in Parameterform aufstellen",
+      "modes": [
+        "gerade"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "probe",
+      "title": "Untersuchen, ob ein Punkt auf einer Geraden liegt",
+      "modes": [
+        "probe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "punkt",
+      "title": "Punkte einer Geraden mit gegebener Eigenschaft bestimmen",
+      "modes": [
+        "punkt"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "lot",
+      "title": "Den Lotfußpunkt auf einer Geraden bestimmen",
+      "modes": [
+        "lot"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zu Punkt und Gerade lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}
