@@ -1,0 +1,237 @@
+{
+  "id": "s25",
+  "file": "s25_integrale.html",
+  "title": "Integrale",
+  "subject": "mathematik",
+  "topic_id": "integralrechnung",
+  "subtopic": "integrale-und-flaechen",
+  "topic": "Integralrechnung",
+  "subtitle": "Stammfunktion, Hauptsatz, Flächeninhalt und Bilanz – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    12,
+    13
+  ],
+  "leitidee": "Muster und Strukturen",
+  "regal": "rechnen",
+  "layout": "side",
+  "components": [
+    "plot",
+    "algebra",
+    "mathtasten",
+    "mathfield"
+  ],
+  "related": [
+    "s19",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "stamm",
+      "title": "Stammfunktion angeben",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "integral",
+      "title": "Integral berechnen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "flaeche",
+      "title": "Flächeninhalt berechnen",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "deuten",
+      "title": "Integral deuten",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Grundaufgaben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Mit mehr Schritten",
+      "zr": 100
+    },
+    {
+      "id": 3,
+      "title": "Anspruchsvoll",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "mathtasten": 2
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "ABLEITUNG": "abgeleitet statt integriert",
+    "FUNKTION": "f statt F angegeben",
+    "FAKTOR": "nicht durch den neuen Exponenten geteilt",
+    "KONSTANTE": "Zahl ohne x nicht integriert",
+    "INNERE": "bei der e-Funktion nicht durch den Faktor im Exponenten geteilt",
+    "C_FEHLT": "Konstante der Stammfunktion nicht bestimmt",
+    "GRENZEN": "Grenzen vertauscht",
+    "NUR_OBEN": "untere Grenze nicht eingesetzt",
+    "ADDIERT": "Werte an den Grenzen addiert",
+    "OHNE_STAMM": "in f statt in F eingesetzt",
+    "NEGATIV": "negativer Flächeninhalt",
+    "BILANZ": "Integral statt Flächeninhalt bei Vorzeichenwechsel",
+    "EIN_TEIL": "nur ein Flächenstück berücksichtigt",
+    "BETRAG": "Flächeninhalt statt Integral angegeben",
+    "VORZEICHEN": "Vorzeichen der Flächenstücke vertauscht",
+    "GERUNDET": "gerundet statt genau",
+    "BESTAND": "Integral als Bestand statt als Änderung gedeutet",
+    "RATE": "Integral als Funktionswert gedeutet",
+    "MITTEL": "Integral als Mittelwert gedeutet"
+  },
+  "erklaerungen": [
+    {
+      "id": "integral",
+      "title": "Integral und Flächeninhalt",
+      "modes": [
+        "integral",
+        "flaeche",
+        "deuten",
+        "stamm",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "FUNKTION": "stamm",
+        "ABLEITUNG": "stamm",
+        "OHNE_STAMM": "stamm",
+        "GRENZEN": "hauptsatz",
+        "NUR_OBEN": "hauptsatz",
+        "ADDIERT": "hauptsatz",
+        "NEGATIV": "vorzeichen",
+        "VORZEICHEN": "vorzeichen",
+        "BILANZ": "flaeche",
+        "EIN_TEIL": "flaeche",
+        "BETRAG": "deuten"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "stamm",
+      "title": "Stammfunktionen bestimmen",
+      "modes": [
+        "stamm"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "integral",
+      "title": "Integrale mit einer Stammfunktion berechnen",
+      "modes": [
+        "integral"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "flaeche",
+      "title": "Flächeninhalte mit Integralen berechnen",
+      "modes": [
+        "flaeche"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "deuten",
+      "title": "Integrale als Bilanz und im Sachzusammenhang deuten",
+      "modes": [
+        "deuten"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zu Integralen lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

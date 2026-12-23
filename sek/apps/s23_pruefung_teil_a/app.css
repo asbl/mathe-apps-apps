@@ -42,9 +42,10 @@
 .pa-tipp{ padding:.4rem .6rem; border-left:.3rem solid var(--hint); background:var(--hintbg); border-radius:.4rem; }
 .screen.pa-result,.screen.pa-seite1{ display:block; height:100%; overflow-y:auto; }
 /* Der Kopf ist höher als in den Übungen: Graph und Bild etwas kleiner */
-.pa .s19-graph .pl-svg,.pa .s24-svg{ max-height:36vh; }
+.pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg,.pa .s24-svg{ max-height:36vh; }
 .pa-ansicht .s22-svg{ height:36vh; }
-@media (orientation:portrait){ .pa .s19-graph .pl-svg,.pa .s24-svg{ max-height:20vh; } .pa-ansicht .s22-svg{ height:20vh; } .pa-coach:has(.pa-stand:empty){ display:none; } }
+@media (orientation:landscape){ .layout-side .round.pa .prompt{ line-height:1.2; } .layout-side .round.pa .prompt-row{ padding-top:.25rem; padding-bottom:.25rem; } }
+@media (orientation:portrait){ .pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg,.pa .s24-svg{ max-height:20vh; } .pa-ansicht .s22-svg{ height:20vh; } .pa-coach:has(.pa-stand:empty){ display:none; } }
 @media (max-width:599px){      /* Handy: Nummern in einer Zeile, darunter Teilaufgaben, Uhr und Abgeben */
   .pa-kopf{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.25rem .15rem; padding:0; }
   .pa-zeile1,.pa-aufgabe{ display:contents; }
@@ -56,7 +57,7 @@
   .pa-uhr,.pa-abgeben{ order:2; }
   .pa-abwahl{ order:3; }
   .pa-uhr,.pa-abgeben,.pa-teil,.pa-abwahl{ min-height:40px; min-width:0; padding:0 .25rem; font-size:.76rem; white-space:nowrap; }
-  .pa .s19-graph .pl-svg{ max-height:15vh; }
+  .pa .s19-graph .pl-svg,.pa .s25-bild .pl-svg{ max-height:15vh; }
   .pa .s24-svg{ max-height:18vh; }
   .pa-liste{ display:flex; flex-direction:column; }
   .pa-karte{ padding-left:.5rem; padding-right:.5rem; }

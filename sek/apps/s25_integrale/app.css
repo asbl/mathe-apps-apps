@@ -1,0 +1,30 @@
+/* S25 Integrale */
+.s25-mat{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem 1.4rem; width:100%; }
+.s25-formel{ font-size:1.45rem; max-width:100%; }      /* Hochzahlen (70 %) bleiben so über 20 px */
+.s25-formel.is-zweit{ color:var(--accent-d); }
+.s25-formel .ML__vlist-s{ visibility:hidden; }         /* unsichtbares Hilfszeichen von MathLive (1 px) */
+.s25-text{ margin:0; max-width:34rem; }
+.s25-bild{ flex:1 1 100%; display:flex; justify-content:center; }
+.s25-bild .pl-svg{ max-height:42vh; }
+.s25-notiz{ flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.4rem; }
+.s25-flaeche{ fill:#e08a2e; fill-opacity:.4; stroke:none; }
+.s25-flaeche.is-unten{ fill:#5b7fb5; }
+.s25-ftext{ font-size:15px; font-weight:700; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:4px; }
+.s25-luecke{ width:auto; min-width:5rem; padding:0 .5rem; }
+.s25-feld{ display:contents; }
+.slot-row:has(.s25-luecke) .slot-op{ white-space:nowrap; }
+.s25-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s25-bild .pl-svg{ max-height:22vh; }
+  .s25-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s25-feld){ flex-wrap:wrap; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s25-mat{ gap:.15rem .9rem; }
+  .s25-formel{ font-size:1.1rem; }
+  .s25-text{ font-size:.9rem; line-height:1.25; }
+  .s25-bild .pl-svg{ max-height:19vh; }
+  .s25-schritt{ display:none; }
+  .round .slot-row{ font-size:1.3rem; }
+  .s25-luecke{ min-width:4rem; font-size:1.2rem; }
+}

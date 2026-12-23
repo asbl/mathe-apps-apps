@@ -7,9 +7,10 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v, i) => LA.t(k, v, i), h = (...a) => LA.h(...a);
-  const GEBIET = { analysis: ['s19_tangenten'], geometrie: ['s22_punkt_gerade'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung'] };
+  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale'], geometrie: ['s22_punkt_gerade'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung'] };
   /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: Sachgebiete }.
-     Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. */
+     Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. Gibt es zu einem
+     Sachgebiet mehrere Apps, wechseln sich die Themen ab. */
   const KURSE = {
     1: { minuten: 100, gesamt: 80, bloecke: [
       { wahl: 0, niveau: 1, plaetze: ['analysis', 'geometrie', 'stochastik'] },
@@ -29,10 +30,11 @@
 
   /** Bogen zu Kurs und Startzahl: [{ nr, block, gebiet, teile: [{ app, modus, stufe, be, task }] }] */
   function bogen(kurs, seed) {
-    const rng = LA.rng.mulberry32(LA.rng.seedFrom('pruefung:' + kurs + ':' + seed)), vorrat = {}, out = [];
+    const rng = LA.rng.mulberry32(LA.rng.seedFrom('pruefung:' + kurs + ':' + seed)), vorrat = {}, zuletzt = {}, out = [];
     KURSE[kurs].bloecke.forEach((b, block) => b.plaetze.forEach(gebiet => {
       const v = vorrat[gebiet + b.niveau] = vorrat[gebiet + b.niveau] || rng.shuffle(GEBIET[gebiet].flatMap(app => LA.teile[app].app.pruefung[b.niveau].map(bau => ({ app, bau }))));
-      const { app, bau } = v.pop();
+      const i = v.findIndex(x => x.app !== zuletzt[gebiet]), { app, bau } = v.splice(Math.max(0, i), 1)[0];
+      zuletzt[gebiet] = app;
       out.push({ nr: out.length + 1, block, gebiet, teile: mitTexten(app, () => bau(rng)).map(t => Object.assign(t, { app })) });
     }));
     return out;
@@ -53,6 +55,7 @@
       if (t.modus === 'kenn') return { ms: 'μ = # und σ = #', pn: 'p = # und n = #', n: 'n = #', p: 'p = #' }[d.art].replace(/#/g, (_, i, s) => a[s.slice(0, i).split('#').length - 1]);
       return formel(d.art === 'genau' ? `\\binom{${z[0]}}{${z[1]}}\\cdot ${z[2]}^{${z[3]}}\\cdot ${z[4]}^{${z[5]}}` : (d.art === 'mind1' ? '1-' : '') + `${z[0]}^{${z[1]}}`);
     }
+    if (t.app === 's25_integrale' && t.modus === 'stamm') return formel('F(x)=' + String(a).replace(/^F(\(x\)|\\left\(x\\right\))?=/, ''));
     switch (t.modus) {
       case 'ableiten': return formel("f'(x)=" + a);
       case 'tangente': return formel(('y=' + zahlTex(a.m) + '\\cdot x+' + zahlTex(a.b)).replace('+-', '-'));

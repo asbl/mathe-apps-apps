@@ -7,7 +7,7 @@ const URL0 = 'file://' + path.join(ROOT, 'dist', 's23_pruefung_teil_a.html');
 groups.push(['.pa-kopf', '.prompt-row', '.entry'], ['.pa-leiste', '.pa-uhr', '.pa-abgeben'], ['.slots', '.mathtasten', '.prompt-row'], ['.mf-box', '.mathtasten', '.prompt-row']);
 const stand = page => page.evaluate(() => JSON.parse(JSON.stringify(LA.shell.session.pdata.pruefung || null)));
 const jetzt = page => page.evaluate(() => ({ typ: LA.shell.round.task.answerType, solution: JSON.parse(JSON.stringify(LA.shell.round.task.solution)) }));
-/** Antwort wie von der Eingabe geliefert abgeben (die Eingaben selbst prüfen die Tests von S17, S19, S21, S22 und S24) */
+/** Antwort wie von der Eingabe geliefert abgeben (die Eingaben selbst prüfen die Tests von S17, S19, S21, S22, S24 und S25) */
 const gib = (page, a) => page.evaluate(x => LA.shell.round.submit(x), a);
 const nr = (page, n) => page.locator('.pa-nr').nth(n - 1).click();
 const wahlKnopf = page => page.locator('.pa-waehlen .btn-go');
@@ -29,6 +29,7 @@ async function run(browser, name) {
     await nr(page, n); await page.locator('.pa-teil').nth(i).click();
     if (n > 3) eq(await page.locator('.mathtasten, .choice').count(), 0, 'Wahlaufgabe ' + n + ' erst nach der Wahl zu beantworten');
     eq(await page.locator('.s21-wert, .s22-raum, .s19-steigung').count(), 0, 'kein Material, das Lösungen verrät');
+    if (await page.evaluate(() => LA.shell.round.task.mode !== 'deuten' && !!document.querySelector('.s25-mat'))) eq(await page.locator('.s25-notiz').evaluateAll(l => l.map(x => x.textContent).join('')), '', 'keine Zwischenergebnisse der anderen Teilaufgabe');
     if (full && i) await shotAll(page, 'aufgabe_' + n);
   }
 
@@ -60,7 +61,7 @@ async function run(browser, name) {
   section('echte Eingabe');
   await nr(page, 6); await page.locator('.pa-teil').nth(0).click();
   const t = await jetzt(page);
-  if (Array.isArray(t.solution)) for (let i = 0; i < t.solution.length; i++) { await page.locator('.s21-luecke, .s24-luecke').nth(i).click(); await taste(page, t.solution[i]); } else await taste(page, t.solution);
+  if (Array.isArray(t.solution)) for (let i = 0; i < t.solution.length; i++) { await page.locator('.s21-luecke, .s24-luecke, .s25-luecke').nth(i).click(); await taste(page, t.solution[i]); } else await taste(page, t.solution);
   await page.locator('.mt-ok').click();
   ok((await stand(page)).ans['6.0'] !== undefined, 'Eingabe über die Tasten gespeichert');
 
