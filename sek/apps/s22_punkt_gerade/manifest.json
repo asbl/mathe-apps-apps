@@ -112,6 +112,9 @@
   ],
   "settings": {},
   "laufzeit": {
+    "braucht": {
+      "mathtasten": 2
+    },
     "nutzt": {
       "erklaerung": 1
     }

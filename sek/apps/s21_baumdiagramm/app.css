@@ -20,7 +20,6 @@
 
 .round .slot-op{ white-space:nowrap; }
 .s21-einzel{ width:auto; min-width:5rem; padding:0 .5rem; }
-.s21-nudge{ outline:.2rem solid var(--star); }
 .s21-feld{ display:contents; }
 .s21-schritt{ font-weight:700; color:var(--mute); }
 @media (orientation:portrait){

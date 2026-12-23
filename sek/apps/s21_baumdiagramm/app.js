@@ -16,13 +16,7 @@
   const proz = n => dez(n * 100);
   const ggt = (a, b) => (b ? ggt(b, a % b) : a);
   const bruch = (z, n) => { const k = ggt(z, n); return z === n ? '1' : z / k + '/' + n / k; };
-  /** „0,4“, „2/5“, „0,32/0,5“ → Zahl, sonst NaN */
-  function lies(s) {
-    const teile = String(s).split('/');
-    if (teile.length > 2 || !teile.every(t => /^−?\d+(,\d+)?$/.test(t))) return NaN;
-    const [z, n] = teile.map(t => Number(t.replace('−', '-').replace(',', '.')));
-    return teile.length === 2 ? (n ? z / n : NaN) : z;
-  }
+  const lies = s => LA.inputs.luecken.lies(s);            // „0,4“, „2/5“, „0,32/0,5“ → Zahl, sonst NaN
 
   /* ---------- Aufgaben: d = { sach, urne?, w: [6 Zweige], s: [6 Zweige als Text] } ---------- */
   const zweige = (a, c, d) => [a, 1 - a, c, 1 - c, d, 1 - d];
@@ -70,7 +64,7 @@
     const setz = (el, x, y) => { el.style.left = x + '%'; el.style.top = y + '%'; box.append(el); return el; };
     setz(h('span', { class: 's21-wurzel' }), X[0], 50);
     Y1.forEach((y, i) => { setz(h('span', { class: 's21-knoten', text: name(d, 0, i) }), X[1], y); [0, 1].forEach(j => setz(h('span', { class: 's21-knoten', text: name(d, 1, j) }), X[2], Y2[2 * i + j])); });
-    cur.zweige = ORT.map(([x, y], k) => setz(h(opts.luecken ? 'button' : 'span', Object.assign({ class: opts.luecken ? 'slot s21-luecke' : 's21-wert', text: opts.luecken ? '' : d.s[k] }, opts.luecken ? { type: 'button' } : {})), x, y));
+    cur.zweige = ORT.map(([x, y], k) => setz(h(opts.luecken ? 'button' : 'span', Object.assign({ class: opts.luecken ? 'slot s21-luecke' : 's21-wert', text: opts.luecken ? '' : d.s[k] }, opts.luecken ? { type: 'button', 'aria-label': T('luecke', { n: k + 1 }) } : {})), x, y));
     cur.blaetter = Y2.map(y => setz(h('span', { class: 's21-blatt' }), 93, y));
     return box;
   }
@@ -87,59 +81,15 @@
   /** Pfade hervorheben, die zum Ergebnis gehören */
   const markiere = nr => cur.blaetter.forEach((b, k) => b.classList.toggle('is-pfad', nr.includes(k)));
 
-  /* ---------- Eingabe: Lücken (im Baum oder darunter) mit gemeinsamer Tastatur ---------- */
-  function luecken(entry, felder, submit) {
-    const werte = felder.map(() => '');
-    let aktiv = 0, neu = false, zu = false;
-    const zeige = i => { felder[i].textContent = werte[i]; felder[i].setAttribute('aria-label', T('luecke', { n: i + 1 }) + (werte[i] ? ': ' + werte[i] : '')); };
-    const waehle = i => { if (zu) return; aktiv = i; neu = !!werte[i]; felder.forEach((f, k) => f.classList.toggle('is-active', k === i)); };
-    felder.forEach((f, i) => { zeige(i); f.onclick = () => waehle(i); });
-    const taste = n => {
-      if (zu) return;
-      let s = werte[aktiv];
-      if (neu && n !== 'del') s = '';
-      neu = false;
-      if (n === 'del') s = s.slice(0, -1);
-      else if (s.length < 9) {
-        if (n === 'bruch') { if (/\d$/.test(s) && !s.includes('/')) s += '/'; }
-        else if (n === 'komma') { if (/(^|\/)−?\d+$/.test(s)) s += ','; }
-        else if (n === 'minus') { if (!s) s = '−'; }
-        else s += n;
-      }
-      werte[aktiv] = s; zeige(aktiv);
-      felder[aktiv].classList.remove('is-falsch', 's21-nudge');
-    };
-    const pad = new LA.MathTasten(entry, { satz: 'zahl', ohne: ['pm'], dazu: ['bruch'], tastatur: true, onTaste: taste, onOk: () => {
-      const leer = werte.findIndex(w => isNaN(lies(w)));
-      if (leer >= 0) { waehle(leer); neu = false; const f = felder[leer]; f.classList.remove('s21-nudge'); void f.offsetWidth; f.classList.add('s21-nudge'); return; }
-      submit(werte.slice());
-    } });
-    // „/“ für Brüche; Enter in einer Lücke heißt OK (sonst löst es nur den Klick auf die Lücke aus)
-    const strich = e => {
-      if (e.ctrlKey || document.querySelector('.overlay')) return;
-      if (e.key === '/') { taste('bruch'); e.preventDefault(); } else if (e.key === 'Enter' && felder.includes(e.target)) { pad.submit(); e.preventDefault(); }
-    };
-    document.addEventListener('keydown', strich);
-    const zerstoere = pad.destroy.bind(pad);
-    pad.destroy = () => { document.removeEventListener('keydown', strich); zerstoere(); };
-    if (LA.shell.numpad) LA.shell.numpad.destroy();
-    LA.shell.numpad = pad;
-    waehle(0);
-    return {
-      werte,
-      retry: () => { neu = !!werte[aktiv]; },
-      setze: liste => liste.forEach((w, i) => { werte[i] = w; zeige(i); }),
-      lock: () => { zu = true; felder.forEach(f => { f.disabled = true; f.classList.remove('is-active'); }); }
-    };
-  }
+  /* ---------- Eingabe: Lücken im Baum oder „P = ▢“ (LA.inputs.luecken) ---------- */
   function eineLuecke(entry, submit) {
-    const f = h('button', { type: 'button', class: 'slot s21-einzel' }), box = h('div', { class: 'slots' }, h('div', { class: 'slot-row' }, h('span', { class: 'slot-op', text: 'P =' }), f));
+    const f = h('button', { type: 'button', class: 'slot s21-einzel', 'aria-label': 'P' }), box = h('div', { class: 'slots' }, h('div', { class: 'slot-row' }, h('span', { class: 'slot-op', text: 'P =' }), f));
     entry.append(box);
-    const api = luecken(entry, [f], w => submit(w[0]));
+    const api = LA.inputs.luecken(entry, [f], w => submit(w[0]));
     return Object.assign(api, { mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); }, solution: s => api.setze([s]) });
   }
   function baumLuecken(entry, submit) {
-    const box = cur.zweige[0].parentNode, d = cur.d, api = luecken(entry, cur.zweige, submit);
+    const box = cur.zweige[0].parentNode, d = cur.d, api = LA.inputs.luecken(entry, cur.zweige, submit, { onTippen: i => cur.zweige[i].classList.remove('is-falsch') });
     return Object.assign(api, { mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); }, solution: () => api.setze(d.s),
       zeigFehler: () => api.werte.forEach((w, i) => cur.zweige[i].classList.toggle('is-falsch', !!w && !near(lies(w), d.w[i]))) });
   }
