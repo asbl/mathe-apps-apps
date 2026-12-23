@@ -1,0 +1,240 @@
+{
+  "id": "s27",
+  "file": "s27_vierfeldertafel.html",
+  "title": "Vierfeldertafel",
+  "subject": "mathematik",
+  "topic_id": "daten-und-zufall",
+  "subtopic": "vierfeldertafel",
+  "topic": "Daten und Zufall",
+  "subtitle": "Ergänzen, bedingte Wahrscheinlichkeiten, Unabhängigkeit und Terme – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    11,
+    12,
+    13
+  ],
+  "leitidee": "Daten und Zufall",
+  "regal": "rechnen",
+  "layout": "side",
+  "components": [
+    "mathtasten"
+  ],
+  "related": [
+    "s21",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "ausfuellen",
+      "title": "Tafel ergänzen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "rechnen",
+      "title": "Aus der Tafel rechnen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "unabhaengig",
+      "title": "Unabhängigkeit",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "term",
+      "title": "Term deuten",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Anteile an allen gegeben",
+      "zr": 1000
+    },
+    {
+      "id": 2,
+      "title": "Bedingter Anteil gegeben",
+      "zr": 1000
+    },
+    {
+      "id": 3,
+      "title": "Anzahlen statt Anteile",
+      "zr": 1000
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "mathtasten": 2
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "PROZENT": "Prozentzahl statt Wahrscheinlichkeit",
+    "NEGATIV": "negativer Wert",
+    "ANTEIL": "Anteile statt Anzahlen eingetragen",
+    "SUMME": "Zeilen- oder Spaltensumme stimmt nicht",
+    "BEDINGT_ALS_SCHNITT": "bedingten Anteil ins innere Feld geschrieben",
+    "VERTAUSCHT": "Randwerte von A und B vertauscht",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "GERUNDET": "Ergebnis gerundet",
+    "RAND": "Randfeld statt inneres Feld",
+    "FALSCHE_ZELLE": "anderes inneres Feld",
+    "GEGENEREIGNIS": "Gegenereignis angegeben",
+    "ODER_ADDIERT": "Ränder addiert, Schnitt doppelt gezählt",
+    "GENAU": "„oder beides“ und „genau eines“ verwechselt",
+    "UND_ODER": "„und“ und „oder“ verwechselt",
+    "BEZUG_ALLE": "Schnitt statt bedingter Wahrscheinlichkeit",
+    "UMGEKEHRT": "Bedingung und Ereignis vertauscht",
+    "OHNE_BEDINGUNG": "Wahrscheinlichkeit ohne die Bedingung",
+    "NUR_BEDINGUNG": "Wahrscheinlichkeit der Bedingung",
+    "ADDIERT": "bei Unabhängigkeit addiert statt multipliziert",
+    "DISJUNKT": "unvereinbar mit unabhängig verwechselt",
+    "KLEINER": "kleinere Randwahrscheinlichkeit angegeben",
+    "DIFFERENZ": "subtrahiert statt multipliziert",
+    "FALSCHER_SCHLUSS": "richtige Rechnung, falscher Schluss",
+    "NICHT_NULL": "aus Schnitt ungleich 0 auf Abhängigkeit geschlossen",
+    "SUMME_STATT_PRODUKT": "mit der Summe statt dem Produkt verglichen",
+    "GEGEN": "Gegenereignis nicht beachtet",
+    "BEDINGUNG": "bedingte Wahrscheinlichkeit nicht erkannt"
+  },
+  "erklaerungen": [
+    {
+      "id": "tafel",
+      "title": "Rechnen mit der Vierfeldertafel",
+      "modes": [
+        "rechnen",
+        "ausfuellen",
+        "unabhaengig",
+        "term",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "SUMME": "ergaenzen",
+        "NEGATIV": "ergaenzen",
+        "BEDINGT_ALS_SCHNITT": "bedingt",
+        "BEZUG_ALLE": "bedingt",
+        "UMGEKEHRT": "bedingt",
+        "ADDIERT": "unabhaengig",
+        "DISJUNKT": "unabhaengig",
+        "NICHT_NULL": "unabhaengig"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "ausfuellen",
+      "title": "Einen Sachverhalt in der Vierfeldertafel darstellen",
+      "modes": [
+        "ausfuellen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "rechnen",
+      "title": "Ereignisse und bedingte Wahrscheinlichkeiten berechnen",
+      "modes": [
+        "rechnen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "unabhaengig",
+      "title": "Stochastische Unabhängigkeit prüfen und nutzen",
+      "modes": [
+        "unabhaengig"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "term",
+      "title": "Einen Term im Sachzusammenhang deuten",
+      "modes": [
+        "term"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zur Vierfeldertafel lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}
