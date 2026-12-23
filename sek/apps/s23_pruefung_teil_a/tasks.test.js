@@ -1,5 +1,5 @@
 /* node apps/s23_pruefung_teil_a/tasks.test.js – Aufbau des Bogens, Bewertung, Texte je App, Wiederherstellung aus der Startzahl.
-   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24, S25, S26 und S27. */
+   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24, S25, S26, S27 und S28. */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
