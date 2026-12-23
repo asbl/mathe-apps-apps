@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 's16_gleichungen.html');
-groups.push(['.round .coach', '.prompt-row'], ['.eq', '.s16-opts'], ['.s16-input', '.eq']);
+groups.push(['.round .coach', '.prompt-row'], ['.eq', '.s16-opts'], ['.slots', '.mathtasten', '.eq', '.prompt-row']);
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { solution: JSON.parse(JSON.stringify(t.solution)), data: JSON.parse(JSON.stringify(t.data)), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
@@ -15,7 +15,15 @@ const isOk = s => /^Richtig\b/.test(s);
 const choose = (page, t, value) => page.locator('.choice', { hasText: new RegExp('^' + esc(t.choices.find(c => c.value === value).label) + '$') }).first().click();
 const start = async (page, q) => { await page.goto(URL0 + q); if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click(); };
 const seek = async (page, q, pred) => { for (let seed = 1; seed <= 300; seed++) { await start(page, q + '&seed=' + seed); const t = await task(page); if (pred(t)) return t; } throw new Error('Aufgabe nicht gefunden'); };
-const typeAnswer = async (page, sel, text) => { await page.fill(sel + ' .s16-field', text); await page.locator(sel + ' .btn-go').click(); };
+const tippe = async (page, liste) => {      // Lösungen mit den Bildschirmtasten eingeben, z. B. [-3, 5]
+  const taste = n => page.locator('.mt-key[data-taste="' + n + '"]').click();
+  await page.locator('.mt-luecke').first().click();
+  for (let i = 0; i < liste.length; i++) {
+    if (i) await page.locator('.mt-mehr').click();
+    for (const z of String(liste[i])) await taste({ '-': 'minus', '±': 'pm' }[z] || z);
+  }
+  await page.locator('.mt-ok').click();
+};
 
 async function run(browser, name) {
   const full = name === 'Chromium';
@@ -39,31 +47,40 @@ async function run(browser, name) {
 
   section('2 schrittfolge: Kette durchklicken, dann x eingeben');
   t = await seek(page, '?embed=1&profil=S&modus=schrittfolge&stufe=1', x => x.data.chain.length >= 3);
-  for (let guard = 0; guard < 12 && !(await page.locator('.s16-opts .s16-field').count()); guard++) {
+  for (let guard = 0; guard < 12 && !(await page.locator('.mt-luecke').count()); guard++) {
     await page.locator('.s16-opt:not(.fb-again)').first().click();
     await page.waitForTimeout(120);
   }
-  eq(await page.locator('.s16-opts .s16-field').count(), 1, 'nach der Kette kommt das x-Feld');
-  await typeAnswer(page, '.s16-opts', 'x = ' + (t.data.x + 1));
+  eq(await page.locator('.mt-luecke').count(), 1, 'nach der Kette kommt das x-Feld');
+  await tippe(page, [t.data.x + 1]);
   eq(await errs(page), ['WRONG'], 'falsches x → WRONG');
-  await typeAnswer(page, '.s16-opts', 'x = ' + t.data.x);
+  await tippe(page, [t.data.x]);
   ok(isOk(await bubble(page)), 'richtiges x → richtig');
   if (full) await shotAll(page, 'schrittfolge');
 
   section('3 linear lösen');
   t = await seek(page, '?embed=1&profil=S&modus=linear&stufe=1', () => true);
-  await typeAnswer(page, '.s16-input', 'x = ' + (t.solution + 1));
+  await tippe(page, [t.solution + 1]);
   eq(await errs(page), ['WRONG'], 'falsche Lösung → WRONG');
-  await typeAnswer(page, '.s16-input', 'x = ' + t.solution);
+  await tippe(page, [t.solution]);
   ok(isOk(await bubble(page)), 'richtige Lösung → richtig');
 
   section('4 quadratisch: zwei Lösungen, ONE_MISSING');
   t = await seek(page, '?embed=1&profil=S&modus=quadratisch&stufe=1', x => Array.isArray(x.solution) && x.solution.length === 2);
   const roots = t.solution.slice().sort((a, b) => a - b);
-  await typeAnswer(page, '.s16-input', 'x = ' + roots[0]);
+  await tippe(page, [roots[0]]);
   eq(await errs(page), ['ONE_MISSING'], 'nur eine Lösung → ONE_MISSING');
-  await typeAnswer(page, '.s16-input', roots.map(r => 'x = ' + r).join(' und '));
+  eq(await page.locator('.mt-luecke').count(), 1, 'Eingabe verrät die Anzahl nicht');
+  await tippe(page, roots);
   ok(isOk(await bubble(page)), 'beide Lösungen → richtig');
+  if (full) await shotAll(page, 'quadratisch');
+  await start(page, '?embed=1&profil=S&modus=linear&stufe=2&seed=3');
+  t = await task(page);
+  await page.keyboard.type(String(t.solution));
+  await page.keyboard.press('Enter');
+  ok(isOk(await bubble(page)), 'Eingabe über die echte Tastatur');
+  await page.keyboard.press('Enter');
+  ok((await page.locator('.mt-luecke').textContent()) === '', 'Enter → nächste Aufgabe, Lücke leer');
 
   section('5 aequivalent: äquivalente Gleichung erkennen');
   t = await seek(page, '?embed=1&profil=S&modus=aequivalent&stufe=1', x => x.choices.length >= 3);

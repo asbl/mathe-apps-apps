@@ -7,7 +7,7 @@
  "leitidee": "Muster und Strukturen",
  "regal": "rechnen",
  "layout": "side",
- "components": ["algebra"],
+ "components": ["algebra", "mathtasten"],
  "related": ["s17", "s18"],
  "modes": [
   {

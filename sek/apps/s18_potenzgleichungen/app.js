@@ -4,7 +4,7 @@
    - potenz_gerade:   x² = a, x⁴ = a, x⁶ = a (zwei Lösungen ±)
    - anzahl:          Wie viele reelle Lösungen hat xⁿ = a? (Choice, mit CE bestimmt)
    - substitution:    x⁴ + p x² + q = 0 mit z = x² (vier Lösungen)
-   Eingabe: Textfeld; Lösen/Prüfen über LA.algebra.solve. Erklärungen via LA.app.explanations. */
+   Eingabe: Lücken „x = ▢“ mit Zahlentastatur (LA.inputs.loesungen); Lösen/Prüfen über LA.algebra.solve. Erklärungen via LA.app.explanations. */
 (function (g) {
   'use strict';
   const LA = g.LA;
@@ -43,8 +43,8 @@
   function extractNumbers(ans) {
     let s = String(ans == null ? '' : ans).replace(/\u2212/g, '-').replace(/\s+/g, '');
     const out = [];
-    for (const m of s.match(/[+\u00b1]-?\d+(?:[.,]\d+)?/g) || []) {
-      const v = parseFloat(m.replace(/[+±]/g, '').replace(',', '.'));
+    for (const m of s.match(/\u00b1-?\d+(?:[.,]\d+)?/g) || []) {
+      const v = parseFloat(m.replace('±', '').replace(',', '.'));
       out.push(-v, v);
       s = s.replace(m, ' ');
     }
@@ -71,21 +71,11 @@
   let cur = null;
   function mount(stage) { const wrap = h('div', { class: 's18-mat' }); stage.append(wrap); cur = { wrap }; return cur; }
 
-  function textInput(entry, submit, task) {
-    const box = h('div', { class: 's18-input' });
-    const inp = h('input', { type: 'text', class: 's18-field', autocomplete: 'off', spellcheck: 'false',
-      'aria-label': T('s18.input.label'), placeholder: task.data.placeholder });
-    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => submit(inp.value) });
-    LA.symLabel(btn, T('input.done'), 'check');
-    box.append(inp, btn);
-    entry.append(box);
-    inp.focus();
-    return {
-      mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); },
-      retry: () => inp.focus(),
-      solution: tk => { inp.value = tk.data.solutionText; },
-      lock: () => { btn.hidden = true; inp.disabled = true; }
-    };
+  /** „x = ▢“ mit Zahlentastatur (Modul mathtasten); weitere Lösung, ± und „keine Lösung“ sind immer wählbar */
+  function loesungInput(entry, submit) {
+    const api = LA.inputs.loesungen(entry, submit, { mehrere: true }), sol = api.solution;
+    api.solution = tk => sol(tk.solution);
+    return api;
   }
   const renderEq = (stage, task) => { mount(stage); cur.task = task; cur.wrap.append(h('div', { class: 'eq', html: eqHtml(task.data.latex) })); };
   const showSol = () => { if (cur && cur.task) cur.wrap.append(h('div', { class: 's18-sol', text: cur.task.data.solutionText })); };
@@ -94,6 +84,7 @@
   function checkRoots(modeId) {
     return (task, ans) => {
       const d = task.data;
+      if (ans === 'keine') return d.roots.length ? fail('WRONG', 's18.tip.KEINE') : { ok: true, praise: T(modeId + '.ok', { loesung: rootsText(d.roots) }) };
       const nums = extractNumbers(ans);
       if (!nums.length) return fail('SYNTAX', 's18.tip.SYNTAX');
       if (setEqual(d.roots, nums)) return { ok: true, praise: T(modeId + '.ok', { loesung: rootsText(d.roots) }) };
@@ -134,7 +125,7 @@
       const v = { gleichung: prettyEq(latex), solutionText: rootsText(roots) };
       return {
         key: 'pu' + latex.replace(/[^0-9a-zA-Z]/g, ''),
-        prompt: T('pu.p', v), data: { latex, roots, solutionText: rootsText(roots), placeholder: 'x = …' },
+        prompt: T('pu.p', v), data: { latex, roots, solutionText: rootsText(roots) },
         answerType: 'text', solution: roots,
         hints: [hint(1, 'pu.h1', v), hint(2, 'pu.h2', v, { show: true })],
         meta: { ab: 'II', competence: 'potenz_ungerade' }
@@ -145,7 +136,7 @@
     label: task => prettyEq(task.data.latex),
     praise: task => T('pu.ok', { loesung: rootsText(task.data.roots) }),
     render: renderEq,
-    input: (entry, task, submit) => textInput(entry, submit, task),
+    input: (entry, task, submit) => loesungInput(entry, submit),
     applyHint(hi, task) { if (hi.stage === 2 && cur) showSol(); },
     resultText: resultText('potenz_ungerade')
   };
@@ -176,7 +167,7 @@
       const v = { gleichung: prettyEq(latex), solutionText: rootsText(roots) };
       return {
         key: 'pg' + latex.replace(/[^0-9a-zA-Z]/g, ''),
-        prompt: T('pg.p', v), data: { latex, roots, solutionText: rootsText(roots), placeholder: 'x = … oder ±…' },
+        prompt: T('pg.p', v), data: { latex, roots, solutionText: rootsText(roots) },
         answerType: 'text', solution: roots,
         hints: [hint(1, 'pg.h1', v), hint(2, 'pg.h2', v, { show: true })],
         meta: { ab: 'II', competence: 'potenz_gerade' }
@@ -187,7 +178,7 @@
     label: task => prettyEq(task.data.latex),
     praise: task => T('pg.ok', { loesung: rootsText(task.data.roots) }),
     render: renderEq,
-    input: (entry, task, submit) => textInput(entry, submit, task),
+    input: (entry, task, submit) => loesungInput(entry, submit),
     applyHint(hi, task) { if (hi.stage === 2 && cur) showSol(); },
     resultText: resultText('potenz_gerade')
   };
@@ -256,7 +247,7 @@
       const v = { gleichung: prettyEq(latex), solutionText: rootsText(rs) };
       return {
         key: 'su' + latex.replace(/[^0-9a-zA-Z]/g, ''),
-        prompt: T('su.p', v), data: { latex, roots: rs, solutionText: rootsText(rs), placeholder: 'x = …' },
+        prompt: T('su.p', v), data: { latex, roots: rs, solutionText: rootsText(rs) },
         answerType: 'text', solution: rs,
         hints: [hint(1, 'su.h1', v), hint(2, 'su.h2', v, { show: true })],
         meta: { ab: 'II', competence: 'substitution' }
@@ -267,7 +258,7 @@
     label: task => prettyEq(task.data.latex),
     praise: task => T('su.ok', { loesung: rootsText(task.data.roots) }),
     render: renderEq,
-    input: (entry, task, submit) => textInput(entry, submit, task),
+    input: (entry, task, submit) => loesungInput(entry, submit),
     applyHint(hi, task) { if (hi.stage === 2 && cur) showSol(); },
     resultText: resultText('substitution')
   };

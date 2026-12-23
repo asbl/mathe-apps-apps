@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 's18_potenzgleichungen.html');
-groups.push(['.round .coach', '.prompt-row'], ['.eq', '.s18-input'], ['.eq', '.choices']);
+groups.push(['.round .coach', '.prompt-row'], ['.eq', '.slots', '.mathtasten', '.prompt-row'], ['.eq', '.choices']);
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { solution: JSON.parse(JSON.stringify(t.solution)), data: JSON.parse(JSON.stringify(t.data)), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
@@ -15,8 +15,15 @@ const isOk = s => /^Richtig\b/.test(s);
 const choose = (page, t, value) => page.locator('.choice', { hasText: new RegExp('^' + esc(t.choices.find(c => c.value === value).label) + '$') }).first().click();
 const start = async (page, q) => { await page.goto(URL0 + q); if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click(); };
 const seek = async (page, q, pred) => { for (let seed = 1; seed <= 300; seed++) { await start(page, q + '&seed=' + seed); const t = await task(page); if (pred(t)) return t; } throw new Error('Aufgabe nicht gefunden'); };
-const typeAnswer = async (page, text) => { await page.fill('.s18-field', text); await page.locator('.s18-input .btn-go').click(); };
-const rootsText = rs => rs.slice().sort((a, b) => a - b).map(r => 'x = ' + r).join(' und ');
+const tippe = async (page, liste) => {      // Lösungen mit den Bildschirmtasten eingeben, z. B. [-3, 5]
+  const taste = n => page.locator('.mt-key[data-taste="' + n + '"]').click();
+  await page.locator('.mt-luecke').first().click();
+  for (let i = 0; i < liste.length; i++) {
+    if (i) await page.locator('.mt-mehr').click();
+    for (const z of String(liste[i])) await taste({ '-': 'minus', '±': 'pm' }[z] || z);
+  }
+  await page.locator('.mt-ok').click();
+};
 
 async function run(browser, name) {
   const full = name === 'Chromium';
@@ -31,18 +38,25 @@ async function run(browser, name) {
 
   section('1 potenz_ungerade: genau eine Lösung');
   let t = await seek(page, '?embed=1&profil=S&modus=potenz_ungerade&stufe=1', x => Array.isArray(x.data.roots) && x.data.roots.length === 1);
-  await typeAnswer(page, 'x = ' + (t.data.roots[0] + 1));
+  await tippe(page, [t.data.roots[0] + 1]);
   eq(await errs(page), ['WRONG'], 'falsch → WRONG');
-  await typeAnswer(page, 'x = ' + t.data.roots[0]);
+  await tippe(page, [t.data.roots[0]]);
   ok(isOk(await bubble(page)), 'richtig');
   if (full) await shotAll(page, 'potenz_ungerade');
 
   section('2 potenz_gerade: zwei Lösungen ±, ONE_MISSING');
   t = await seek(page, '?embed=1&profil=S&modus=potenz_gerade&stufe=1', x => x.data.roots.length === 2);
-  await typeAnswer(page, 'x = ' + t.data.roots[0]);
+  await tippe(page, [t.data.roots[0]]);
   eq(await errs(page), ['ONE_MISSING'], 'nur eine der zwei Lösungen → ONE_MISSING');
-  await typeAnswer(page, rootsText(t.data.roots));
+  await tippe(page, t.data.roots);
   ok(isOk(await bubble(page)), 'beide Lösungen → richtig');
+  await start(page, '?embed=1&profil=S&modus=potenz_gerade&stufe=1&seed=4');
+  t = await task(page);
+  await page.locator('.mt-keine').click();
+  eq(await errs(page), ['WRONG'], '„keine Lösung“ → WRONG');
+  await tippe(page, ['±' + Math.abs(t.data.roots[0])]);
+  ok(isOk(await bubble(page)), '±-Schreibweise → richtig');
+  if (full) await shotAll(page, 'potenz_gerade');
 
   section('3 anzahl: Wie viele reelle Lösungen?');
   t = await seek(page, '?embed=1&profil=S&modus=anzahl&stufe=2', x => x.choices.length >= 2);
@@ -53,7 +67,7 @@ async function run(browser, name) {
 
   section('4 substitution: x⁴-Gleichung über z = x²');
   t = await seek(page, '?embed=1&profil=S&modus=substitution&stufe=1', x => x.data.roots.length >= 2);
-  await typeAnswer(page, rootsText(t.data.roots));
+  await tippe(page, t.data.roots);
   ok(isOk(await bubble(page)), 'alle Lösungen → richtig');
   if (full) await shotAll(page, 'substitution');
 

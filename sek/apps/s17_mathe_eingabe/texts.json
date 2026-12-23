@@ -1,7 +1,9 @@
 {
   "s17.tip.SYNTAX": "Das kann ich nicht lesen. Tippe z. B. „x = 3“ oder „2x+5“.",
   "s17.tip.WRONG": "Vergleiche noch einmal genau: Es soll {display} heißen.",
-  "s17.tip.VORZEICHEN": "Achte auf das Vorzeichen. Die Lösung ist {x}.",
+  "s17.tip.VORZEICHEN": "Fast: Achte auf das Vorzeichen.",
+  "s17.tip.LOESUNG": "Rechne noch einmal nach. Setze deine Zahl zur Probe ein.",
+  "s17.feld": "Deine Eingabe",
 
   "ab.p": "Tippe die Formel ab.",
   "ab.h1": "Schau dir die Formel genau an und tippe sie Zeichen für Zeichen.",

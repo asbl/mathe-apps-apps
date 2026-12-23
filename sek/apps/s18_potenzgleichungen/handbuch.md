@@ -8,7 +8,7 @@ Einsatz in Klasse 10 im Kapitel Potenzen/Potenzgleichungen. Die Fehlercodes ONE_
 x³ = a und x⁵ = a lösen, auch mit Faktor (k·x³ = a) – genau eine Lösung, auch für negatives a.
 
 ## Übung: potenz_gerade
-x² = a, x⁴ = a, x⁶ = a lösen – zwei Lösungen ± angeben (z. B. „±4“ oder „-4 und 4“). Eine Lösung allein gibt ONE_MISSING.
+x² = a, x⁴ = a, x⁶ = a lösen – zwei Lösungen angeben, mit der Taste „±“ oder über „+ weitere Lösung“. Die Eingabe beginnt mit einer Lücke und verrät die Anzahl nicht. Eine Lösung allein gibt ONE_MISSING.
 
 ## Übung: anzahl
 Wie viele reelle Lösungen hat die Gleichung? Auswahl (0/1/2), die Anzahl wird mit der Compute Engine bestimmt.

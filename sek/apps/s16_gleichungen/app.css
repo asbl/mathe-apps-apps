@@ -1,4 +1,4 @@
-/* S16 Gleichungen – Anzeige der Gleichung und Eingabe */
+/* S16 Gleichungen – Anzeige der Gleichung */
 .s16-mat .eq {
   font-size: 1.6em;
   display: flex;
@@ -21,17 +21,6 @@
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .15em; line-height: 1.05; }
 .frac span:first-child { border-bottom: 2px solid currentColor; padding: 0 .25em; }
 .frac span:last-child { padding: 0 .25em; }
-.s16-input { display: flex; gap: .5em; align-items: center; flex-wrap: wrap; margin-top: .6em; }
-.s16-field {
-  font-size: 1.3em;
-  padding: .3em .55em;
-  min-width: 9em;
-  border: 2px solid var(--line, #c9c2b4);
-  border-radius: .5em;
-  font-family: inherit;
-}
-.s16-input.fb-ok .s16-field { border-color: var(--ok, #1c7a3d); }
-.s16-input.fb-again .s16-field { border-color: var(--again, #c0392b); }
 
 /* S16: Umformungskette (schrittfolge) */
 .s16-chain { display: flex; flex-direction: column; gap: .5em; align-items: flex-start; }

@@ -1,13 +1,13 @@
 {
-  "s18.input.label": "Deine Lösung, z. B. x = 3 oder ±4",
   "s18.keineLoesung": "keine Lösung",
   "s18.und": "und",
   "s18.anzahl.0": "keine",
   "s18.anzahl.1": "genau eine",
   "s18.anzahl.2": "zwei",
   "s18.tip.SYNTAX": "Das habe ich nicht verstanden. Gib z. B. „x = 3“, „±4“ oder „-4; 4“ ein.",
-  "s18.tip.WRONG": "Rechne die Wurzel nochmal nach. Richtig ist: {loesung}.",
-  "s18.tip.ONE_MISSING": "Bei geradem Exponenten und positiver rechter Seite gibt es zwei Lösungen (±). Richtig ist: {loesung}.",
+  "s18.tip.WRONG": "Rechne noch einmal nach. Setze deine Zahl zur Probe ein.",
+  "s18.tip.KEINE": "Diese Gleichung hat eine Lösung. Achte auf den Exponenten und die rechte Seite.",
+  "s18.tip.ONE_MISSING": "Das sind noch nicht alle Lösungen. Welche Zahlen ergeben beim Potenzieren denselben Wert?",
   "s18.tip.NONE_EXPECTED": "Eine gerade Potenz ist nie negativ – diese Gleichung hat keine reelle Lösung.",
 
   "pu.p": "Löse die Potenzgleichung: {gleichung}",
@@ -26,7 +26,7 @@
   "an.h1": "Überlege: Ist der Exponent gerade oder ungerade? Ist die rechte Seite positiv oder negativ?",
   "an.h2": "{gleichung} hat {anz} reelle Lösung(en).",
   "an.ok": "Richtig! {gleichung} hat {anz} reelle Lösung(en).",
-  "an.tip.WRONG": "Zähle nach: {gleichung} hat {anz} reelle Lösung(en).",
+  "an.tip.WRONG": "Überlege: Ist der Exponent gerade oder ungerade? Ist die rechte Seite positiv oder negativ?",
   "res.anzahl.3": "Stark! Du bestimmst die Lösungsanzahl sicher.",
 
   "su.p": "Löse mit Substitution z = x²: {gleichung}",

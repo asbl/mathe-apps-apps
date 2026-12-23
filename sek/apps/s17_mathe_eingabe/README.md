@@ -8,20 +8,19 @@ Modul über `LA.mathfield` (statisches Rendern via `renderStatic`) und
 ## Modi
 
 - **abschreiben** – Formel wird per MathLive gerendert angezeigt, Kind tippt sie ab.
-  Prüfung über kanonisches LaTeX (AST-Roundtrip `latexToAST`/`astToLatex`).
-- **loesen** – lineare Gleichung lösen, Lösung im MathField eingeben; numerischer Vergleich.
+  Prüfung über einheitliches LaTeX (`LA.mathfield.canon`).
+- **loesen** – lineare Gleichung lösen, Lösung in die Lücke „x = ▢“ eingeben; numerischer Vergleich.
 
 ## Dateien
 
-- `manifest.json` – Kennung s17, Klassen 9/10, `components: ["mathfield"]`
+- `manifest.json` – Kennung s17, Klassen 9/10, `components: ["mathtasten", "mathfield"]`
 - `app.js` / `app.css` / `texts.json` – App
 - `tasks.test.js` – Generator-/Prüftests (`node apps/s17_mathe_eingabe/tasks.test.js`,
   außerhalb des Containers mit `LA_ENGINE=<pfad-zur-sek-engine>`)
 
 ## Bekannte Grenzen (Prototyp)
 
-- MathLive rendert mit Systemschrift: Die KaTeX-Woff2-Fonts werden nicht eingebettet
-  (Offline-Regel + 800-KB-Obergrenze); dafür ~793 KB App-Datei.
-- Töne sind abgeschaltet (Default in mathlive 0.50.3), virtuelles Keyboard auf Touch-Geräten an.
+- Die App-Datei ist rund 1,3 MB groß (MathLive 0.111.4 mit Schriften); das Modul bringt dafür ein Platzkontingent mit.
+- Wer „3/4x“ tippt, schreibt x in den Nenner, bis der Cursor mit → herausgeht. Das ist im Feld sofort zu sehen.
 - „Abschreiben“ vergleicht kanonisches LaTeX; äquivalente Umformungen (z. B. 5+2x vs. 2x+5)
   werden nur über explizite Varianten akzeptiert.

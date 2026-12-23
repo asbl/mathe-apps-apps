@@ -11,10 +11,10 @@ Eine Gleichung ist gegeben, dazu mehrere Umformungen als Auswahl – genau eine 
 Mehrere Umformungen nacheinander (jeweils eine Wahl pro Schritt), zum Schluss x eingeben. Fördert das planvolle, schriftliche Umformen.
 
 ## Übung: linear
-Lineare Gleichungen lösen (ax+b=c, negatives a, Klammern, Brüche). Eingabe als Text (z. B. „x = 3“); die Compute Engine parst und prüft.
+Lineare Gleichungen lösen (ax+b=c, negatives a, Klammern, Brüche). Eingabe in die Lücke „x = ▢“ mit Zahlentastatur.
 
 ## Übung: quadratisch
-Quadratische Gleichungen lösen – zwei Lösungen angeben (z. B. „x = 2 und x = -5“ oder „±3“). Fehlercode ONE_MISSING, wenn eine Lösung fehlt.
+Quadratische Gleichungen lösen – die Eingabe beginnt mit einer Lücke und verrät nicht, wie viele Lösungen es gibt. „+ weitere Lösung“, „±“ und „keine Lösung“ sind immer wählbar. Fehlercode ONE_MISSING, wenn eine Lösung fehlt.
 
 ## Übung: aequivalent
 Welche der angebotenen Gleichungen ist äquivalent zur gegebenen? Auswahl, mit der Compute Engine auf Äquivalenz geprüft.

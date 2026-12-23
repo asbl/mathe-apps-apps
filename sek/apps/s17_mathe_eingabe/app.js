@@ -1,7 +1,7 @@
 /* S17 Mathe-Eingabe (Klasse 9/10) – Prototyp für das Modul „mathfield“ (MathLive, vendoriert).
    Modi: abschreiben (Formel wird per renderStatic angezeigt, Kind tippt sie im MathField ab –
-   Prüfung über kanonisches LaTeX via latexToAST/astToLatex) · loesen (lineare Gleichung lösen,
-   Lösung im MathField eingeben, numerischer Vergleich).
+   Prüfung über einheitliches LaTeX, LA.mathfield.canon) · loesen (lineare Gleichung lösen,
+   Lösung in die Lücke „x = ▢“ eingeben, numerischer Vergleich).
    Anzeige und Eingabe laufen über LA.mathfield / LA.inputs.mathfield. */
 (function (g) {
   'use strict';
@@ -14,14 +14,10 @@
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
   const MINUS = '−';
 
-  const ML = () => LA.mathfield.ML;
-  /** kanonisches LaTeX (Leerzeichen raus, AST-Roundtrip) – null bei Parse-Fehler */
+  /** einheitliche Schreibweise zum Vergleichen; ein Malpunkt vor Variable oder Klammer darf stehen oder fehlen (2·x = 2x) */
   function canon(s) {
-    try {
-      const ast = ML().latexToAST(String(s == null ? '' : s));
-      if (!ast) return null;
-      return String(ML().astToLatex(ast)).replace(/\s+/g, '');
-    } catch (e) { return null; }
+    const c = LA.mathfield.canon(s);
+    return c && c.replace(/\\cdot ?(?=[a-z(])/g, '');
   }
 
   let cur = null;
@@ -66,7 +62,7 @@
       const d = genAbschreiben(level, rng);
       return {
         key: 'ab' + d.canon,
-        prompt: T('ab.p', {}), data: Object.assign({}, d, { placeholder: '…' }),
+        prompt: T('ab.p', {}), data: d,
         answerType: 'mathfield', solution: d.latex,
         hints: [hint(1, 'ab.h1', { display: d.display }), hint(2, 'ab.h2', { display: d.display }, { show: true })],
         meta: { ab: 'I', competence: 'abschreiben' }
@@ -83,7 +79,9 @@
     praise: task => T('ab.ok', { display: task.data.display }),
     render(stage, task) { mount(stage); cur.task = task; showFormula(task.data.latex); },
     input(entry, task, submit) {
-      return LA.inputs.mathfield(entry, latex => submit(latex), { markEl: cur.wrap, placeholder: task.data.placeholder });
+      const api = LA.inputs.mathfield(entry, submit, { label: T('s17.feld') }), sol = api.solution;
+      api.solution = tk => sol(tk.solution);
+      return api;
     },
     applyHint(hi, task) {
       if (hi.stage === 2 && cur) cur.wrap.append(h('div', { class: 's17-sol', text: T('ab.h2', { display: task.data.display }) }));
@@ -119,7 +117,7 @@
       return {
         key: 'lo' + d.latex.replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('lo.p', { gleichung: display }), data: Object.assign({}, d, {
-          display, solutionText: 'x = ' + fmtNum(d.x), placeholder: 'x = …'
+          display, solutionText: 'x = ' + fmtNum(d.x)
         }),
         answerType: 'mathfield', solution: d.x,
         hints: [hint(1, 'lo.h1.' + d.shape, { gleichung: display }), hint(2, 'lo.h2', { gleichung: display, solutionText: 'x = ' + fmtNum(d.x) }, { show: true })],
@@ -127,7 +125,8 @@
       };
     },
     check(task, ans) {
-      const s = String(ans == null ? '' : ans).replace(/\u2212/g, '-').replace(/\s+/g, '');
+      const s = String(ans == null ? '' : ans).replace(/\u2212/g, '-').replace(/\s+/g, '')
+        .replace(/\\frac\{?(\d+)\}?\{?(\d+)\}?/g, (_, p, q) => String(p / q));       // mit „/“ getippter Bruch
       const nums = [];
       const re = /-?\d+(?:[.,]\d+)?/g;
       let m;
@@ -135,15 +134,17 @@
       if (!nums.length) return fail('SYNTAX', 's17.tip.SYNTAX');
       const val = nums[nums.length - 1];      // bei „x = 7“ die Zahl rechts nehmen
       if (Math.abs(val - task.data.x) < 1e-9) return { ok: true, praise: T('lo.ok', { x: fmtNum(task.data.x) }) };
-      if (Math.abs(val + task.data.x) < 1e-9) return fail('WRONG', 's17.tip.VORZEICHEN', { x: fmtNum(task.data.x) });
-      return fail('WRONG', 's17.tip.WRONG', { x: fmtNum(task.data.x) });
+      if (Math.abs(val + task.data.x) < 1e-9) return fail('WRONG', 's17.tip.VORZEICHEN');
+      return fail('WRONG', 's17.tip.LOESUNG');
     },
     brief: ans => String(ans),
     label: task => task.data.display,
     praise: task => T('lo.ok', { x: fmtNum(task.data.x) }),
     render(stage, task) { mount(stage); cur.task = task; showFormula(task.data.latex); },
     input(entry, task, submit) {
-      return LA.inputs.mathfield(entry, latex => submit(latex), { markEl: cur.wrap, placeholder: task.data.placeholder });
+      const api = LA.inputs.mathfield(entry, w => submit('x=' + w.x), { vorlage: 'x=\\placeholder[x]{}', satz: 'zahl', ohne: ['pm'], label: T('s17.feld') }), sol = api.solution;
+      api.solution = tk => sol({ x: fmtNum(tk.solution) });
+      return api;
     },
     applyHint(hi, task) {
       if (hi.stage === 2 && cur) cur.wrap.append(h('div', { class: 's17-sol', text: task.data.solutionText }));

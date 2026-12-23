@@ -2,8 +2,8 @@
    Atomare Übungseinheiten:
    - umformen: eine einzelne Umformung wählen (mit CE auf Äquivalenz geprüft, genau eine richtige Option)
    - schrittfolge: mehrschrittige Umformungskette (jede Stufe eine Wahl), zum Schluss x eingeben
-   - linear: lineare Gleichung lösen (Textfeld-Eingabe, CE-Prüfung)
-   - quadratisch: quadratische Gleichung lösen (zwei Lösungen)
+   - linear: lineare Gleichung lösen (Lücke „x = ▢“ mit Zahlentastatur, CE-Prüfung)
+   - quadratisch: quadratische Gleichung lösen (weitere Lösung, ± und „keine Lösung“ wählbar)
    - aequivalent: äquivalente Gleichung erkennen (Choice)
    Erklärungen: LA.app.explanations („umformen“) laut Manifest „erklaerungen“. */
 (function (g) {
@@ -78,13 +78,13 @@
     const v = numOf(p.expr);
     return isNaN(v) ? NaN : v;
   }
-  /** alle Zahlen aus einer Antwort; „±4“ wird zu -4 und 4 erweitert */
+  /** alle Zahlen aus einer Antwort; „±4“ wird zu -4 und 4 erweitert („+4“ bleibt 4) */
   function extractNumbers(ans) {
     let s = String(ans == null ? '' : ans).replace(/\u2212/g, '-').replace(/\s+/g, '');
     const out = [];
-    const pm = s.match(/[+\u00b1]\s*(-?\d+(?:[.,]\d+)?)/g) || [];
+    const pm = s.match(/\u00b1\s*(-?\d+(?:[.,]\d+)?)/g) || [];
     for (const m of pm) {
-      const v = parseFloat(m.replace(/[+±\s]/g, '').replace(',', '.'));
+      const v = parseFloat(m.replace('±', '').replace(',', '.'));
       out.push(-v, v);
       s = s.replace(m, ' ');
     }
@@ -105,21 +105,11 @@
     if (cur && cur.task) cur.wrap.append(h('div', { class: 's16-sol', html: cur.task.data.solutionHtml }));
   }
 
-  function textInput(entry, submit, task) {
-    const box = h('div', { class: 's16-input' });
-    const inp = h('input', { type: 'text', class: 's16-field', autocomplete: 'off', spellcheck: 'false',
-      'aria-label': T('s16.input.label'), placeholder: task.data.placeholder });
-    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => submit(inp.value) });
-    LA.symLabel(btn, T('input.done'), 'check');
-    box.append(inp, btn);
-    entry.append(box);
-    inp.focus();
-    return {
-      mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); },
-      retry: () => inp.focus(),
-      solution: tk => { inp.value = tk.data.solutionText; },
-      lock: () => { btn.hidden = true; inp.disabled = true; }
-    };
+  /** „x = ▢“ mit Zahlentastatur (Modul mathtasten); mehrere: auch zwei Lösungen, ± und „keine Lösung“ */
+  function loesungInput(entry, submit, mehrere) {
+    const api = LA.inputs.loesungen(entry, submit, { mehrere }), sol = api.solution;
+    api.solution = tk => sol(tk.solution);
+    return api;
   }
 
   /* =====================================================================================================
@@ -166,7 +156,7 @@
       return {
         key: 'um' + d.orig.replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('um.p', { gleichung: prettyEq(d.orig) }),
-        data: { orig: d.orig, solution: d.solution, solutionText: prettyEq(d.solution), choices: d.choices, placeholder: '' },
+        data: { orig: d.orig, solution: d.solution, solutionText: prettyEq(d.solution), choices: d.choices },
         answerType: 'choice', choices: d.choices, solution: d.solution,
         hints: [hint(1, 'um.h1', { gleichung: prettyEq(d.orig) }), hint(2, 'um.h2', { loesung: prettyEq(d.solution) }, { show: true })],
         meta: { ab: 'I', competence: 'umformen' }
@@ -226,8 +216,7 @@
         key: 'sf' + d.chain[0].replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('sf.p', v),
         data: Object.assign({}, d, {
-          solutionText: 'x = ' + fmtNum(d.x), solutionHtml: 'x = ' + fmtNum(d.x),
-          placeholder: 'x = …'
+          solutionText: 'x = ' + fmtNum(d.x), solutionHtml: 'x = ' + fmtNum(d.x)
         }),
         answerType: 'text', solution: d.x,
         hints: [hint(1, 'sf.h1', v), hint(2, 'sf.h2', Object.assign({}, v, { kette: d.chain.map(prettyEq).join('  →  ') }), { show: true })],
@@ -253,7 +242,7 @@
       const msg = h('div', { class: 's16-chain-msg', role: 'status' });
       box.append(eqEl, optBox, msg);
       entry.append(box);
-      let step = 0, done = false, rng = LA.rng.mulberry32(task.key.length * 7 + step);
+      let step = 0, done = false, feld = null, rng = LA.rng.mulberry32(task.key.length * 7 + step);
       function renderStep() {
         eqEl.innerHTML = eqDisplay(d.chain[step]);
         optBox.replaceChildren();
@@ -279,19 +268,14 @@
         eqEl.innerHTML = eqDisplay(d.chain[d.chain.length - 1]);
         optBox.replaceChildren();
         msg.textContent = T('sf.jetzt_x');
-        const inp = h('input', { type: 'text', class: 's16-field', autocomplete: 'off', spellcheck: 'false',
-          'aria-label': T('s16.input.label'), placeholder: d.placeholder });
-        const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => submit(inp.value) });
-        LA.symLabel(btn, T('input.done'), 'check');
-        optBox.append(inp, btn);
-        inp.focus();
+        feld = loesungInput(entry, submit, false);
       }
       renderStep();
       return {
-        mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); },
-        retry: () => {},
-        solution: tk => { if (!done) { step = tk.data.chain.length - 1; } finish(); },
-        lock: () => { done = true; optBox.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
+        mark: k => { if (feld) feld.mark(k); },
+        retry: () => { if (feld) feld.retry(); },
+        solution: tk => { if (!done) finish(); feld.solution(tk); },
+        lock: () => { done = true; if (feld) feld.lock(); }
       };
     },
     applyHint(hi, task) { if (hi.stage === 2 && cur) cur.wrap.append(h('div', { class: 's16-sol', text: T('sf.h2', { anzahl: task.data.chain.length - 1, x: fmtNum(task.data.x), kette: task.data.chain.map(prettyEq).join('  →  ') }) })); },
@@ -299,7 +283,7 @@
   };
 
   /* =====================================================================================================
-     3  linear – lösen (Textfeld, CE-Prüfung)
+     3  linear – lösen (CE-Prüfung)
      ===================================================================================================== */
   function genLinear(level, lp, rng) {
     for (;;) {
@@ -347,8 +331,7 @@
       return {
         key: 'li' + d.shape + d.latex.replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('li.p', v), data: Object.assign({}, d, {
-          solutionText: 'x = ' + fmtNum(x), solutionHtml: 'x = ' + fmtNum(x),
-          placeholder: 'x = …'
+          solutionText: 'x = ' + fmtNum(x), solutionHtml: 'x = ' + fmtNum(x)
         }),
         answerType: 'text', solution: x,
         hints: [hint(1, 'li.h1.' + d.shape, v), hint(2, 'li.h2', v, { show: true })],
@@ -368,7 +351,7 @@
     label: task => task.data.latex,
     praise: task => T('li.ok', { x: fmtNum(task.data.x) }),
     render(stage, task) { mount(stage); cur.task = task; cur.wrap.append(h('div', { class: 'eq', html: task.data.html })); },
-    input: (entry, task, submit) => textInput(entry, submit, task),
+    input: (entry, task, submit) => loesungInput(entry, submit, false),
     applyHint(hi, task) { if (hi.stage === 2 && cur) showSolution(); },
     resultText: resultText('linear')
   };
@@ -423,8 +406,7 @@
         key: 'qu' + d.shape + d.latex.replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('qu.p', v), data: Object.assign({}, d, {
           roots, solutionText: rootsText(roots),
-          solutionHtml: rootsText(roots).replace(/,/g, ', '),
-          placeholder: 'x = …'
+          solutionHtml: rootsText(roots).replace(/,/g, ', ')
         }),
         answerType: 'text', solution: roots,
         hints: [hint(1, 'qu.h1.' + d.shape, v), hint(2, 'qu.h2', v, { show: true })],
@@ -433,6 +415,7 @@
     },
     check(task, ans) {
       const d = task.data;
+      if (ans === 'keine') return d.roots.length ? fail('WRONG', 's16.tip.KEINE') : { ok: true, praise: T('qu.ok', { loesung: rootsText(d.roots) }) };
       const nums = extractNumbers(ans);
       if (!nums.length) return fail('SYNTAX', 's16.tip.SYNTAX');
       if (setEqual(d.roots, nums)) return { ok: true, praise: T('qu.ok', { loesung: rootsText(d.roots) }) };
@@ -444,7 +427,7 @@
     label: task => task.data.latex,
     praise: task => T('qu.ok', { loesung: rootsText(task.data.roots) }),
     render(stage, task) { mount(stage); cur.task = task; cur.wrap.append(h('div', { class: 'eq', html: task.data.html })); },
-    input: (entry, task, submit) => textInput(entry, submit, task),
+    input: (entry, task, submit) => loesungInput(entry, submit, true),
     applyHint(hi, task) { if (hi.stage === 2 && cur) showSolution(); },
     resultText: resultText('quadratisch')
   };
@@ -470,7 +453,7 @@
       return {
         key: 'ae' + orig.replace(/[^0-9a-zA-Z]/g, ''),
         prompt: T('ae.p', { gleichung: prettyEq(orig) }),
-        data: { orig, solutionText: prettyEq(solution), placeholder: '' },
+        data: { orig, solutionText: prettyEq(solution) },
         answerType: 'choice', choices, solution,
         hints: [hint(1, 'ae.h1', {}), hint(2, 'ae.h2', { loesung: prettyEq(solution) }, { show: true })],
         meta: { ab: 'II', competence: 'aequivalent' }

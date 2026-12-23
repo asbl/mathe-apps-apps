@@ -50,4 +50,16 @@ for (const mode of manifest.modes) for (const level of mode.levels) for (const l
     }
   });
 }
+test('potenz_gerade: „+4“ ist nicht „±4“, „keine“ ist falsch, Tipps nennen die Lösung nicht', () => {
+  let t;
+  const rng = LA.rng.mulberry32(7);
+  do t = M.potenz_gerade.generate(1, 'S', rng); while (!(t.data.roots.length === 2 && t.data.roots[0] === -t.data.roots[1]));
+  const w = Math.abs(t.data.roots[0]), check = a => M.potenz_gerade.check(t, a);
+  assert.ok(check('x = ±' + w).ok && check('x = -' + w + '; x = ' + w).ok);
+  assert.strictEqual(check('x = +' + w).errorCode, 'ONE_MISSING');
+  for (const a of ['keine', 'x = ' + w, 'x = ' + (w + 1) + '; x = 1']) {
+    const c = check(a);
+    assert.ok(!c.ok && codes.includes(c.errorCode) && c.tip && !new RegExp('\\b' + w + '\\b').test(c.tip), a + ': ' + c.tip);
+  }
+});
 console.log(n + ' Tests bestanden');

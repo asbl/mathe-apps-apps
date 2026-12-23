@@ -34,6 +34,6 @@ Option bei Choice-Modi, CE-Lösung = App-Lösung, Fehlercodes.
 
 ## Bekannte Grenzen (Prototyp)
 
-- Eingabe ist ein Textfeld (CE parst LaTeX/Plain); MathLive-Eingabe siehe s17.
+- Eingabe über „x = ▢“ mit Zahlentastatur (Modul `mathtasten`): nur ganze Zahlen und Dezimalzahlen, keine Brüche oder Wurzeln.
 - Quadratische/substituierte Lösungen werden als Zahlen verglichen (ganzzahlige Lösungen).
 - App-Datei ~730 KB (unter der modul-erhöhten Obergrenze; algebra deklariert platzKB 400).
