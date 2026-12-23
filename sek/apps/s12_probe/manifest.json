@@ -1,0 +1,43 @@
+{
+  "id": "s12",
+  "file": "s12_probe.html",
+  "title": "Probe-Pflichtteil",
+  "subtitle": "Acht gemischte Aufgaben wie im Pflichtteil des Mathewettbewerbs",
+  "klassen": [7, 8],
+  "leitidee": "Zahlen und Operationen",
+  "regal": "knobeln",
+  "vorschau": {"modus": "training", "stufe": 2, "seed": 4},
+  "topic": "Gemischte Aufgaben",
+  "subject": "mathematik",
+  "topic_id": "gemischte-aufgaben",
+  "subtopic": "probe-pflichtteil",
+  "layout": "side",
+  "components": ["uebung"],
+  "teile": ["s1_rechnen", "s2_prozent", "s3_zuordnungen", "s4_winkel", "s5_symmetrie", "s6_terme", "s7_wahrscheinlichkeit", "s8_flaechen", "s9_groessen", "s10_daten", "s11_dreiecke"],
+  "related": ["s1", "s2", "s3"],
+  "modes": [
+    {"id": "training", "title": "Training mit Hilfe", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [1, 2, 3], "size": 8, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "probe", "title": "Probe ohne Hilfe", "phase": 4, "ab": "II", "free": true, "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Gruppe C"},
+    {"id": 2, "title": "Gruppe B"},
+    {"id": 3, "title": "Gruppe A"}
+  ],
+  "settings": {},
+  "errorCodes": {},
+  "competences": [
+    {"id": "rechnen", "title": "Ich kann in gemischten Aufgaben ohne Taschenrechner rechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "groessen", "title": "Ich kann in gemischten Aufgaben mit Größen und Zeiten rechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "prozent", "title": "Ich kann in gemischten Aufgaben Prozentaufgaben lösen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "anteile", "title": "Ich kann in gemischten Aufgaben Anteile bestimmen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "zuordnungen", "title": "Ich kann in gemischten Aufgaben Zuordnungen berechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "winkel", "title": "Ich kann in gemischten Aufgaben Winkel berechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "dreiecke", "title": "Ich kann in gemischten Aufgaben Dreieckskonstruktionen planen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "symmetrie", "title": "Ich kann in gemischten Aufgaben Symmetrien erkennen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "terme", "title": "Ich kann in gemischten Aufgaben mit Termen und Folgen umgehen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "wahrscheinlichkeit", "title": "Ich kann in gemischten Aufgaben Wahrscheinlichkeiten berechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "flaechen", "title": "Ich kann in gemischten Aufgaben Flächen und Körper berechnen.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}},
+    {"id": "daten", "title": "Ich kann in gemischten Aufgaben Diagramme auswerten.", "modes": ["training", "probe"], "hefte": {"standard": [], "F": []}}
+  ]
+}

@@ -5,21 +5,23 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, shotAll, main } = require('./e2e_lib.js');
 
+/** Antworten über die Bedienelemente geben, je Eingabeart */
+const tippe = async (page, v) => {
+  if (v < 0) await page.locator('.ub-pm').click();
+  for (const c of String(Math.abs(v)).replace('.', ',')) await page.locator('.np-key', { hasText: new RegExp('^' + c + '$') }).click();
+};
+const bediene = {
+  number: async (page, v) => { await tippe(page, v); await page.locator('.np-ok').click(); },
+  vz: async (page, v) => { await tippe(page, v); await page.locator('.np-ok').click(); },
+  bruch: async (page, v) => { await page.locator('.slot').nth(0).click(); await tippe(page, v.z); await page.locator('.slot').nth(1).click(); await tippe(page, v.n); await page.locator('.np-ok').click(); },
+  wahl: (page, v) => page.evaluate(w => [...document.querySelectorAll('.choice')].find(b => b.dataset.wert === w).click(), v),
+  mehrfach: async (page, v) => { for (const i of v) await page.locator('.chip-num', { hasText: new RegExp('^' + i + '$') }).click(); await page.locator('.btn-go').click(); },
+};
+
 module.exports = function (app, eigene) {
   const manifest = require(path.join(ROOT, 'apps', app, 'manifest.json')), URL0 = 'file://' + path.join(ROOT, 'dist', manifest.file);
   const task = page => page.evaluate(() => { const t = LA.shell.task; return { key: t.key, solution: t.solution, falsch: t.data.falsch, typ: t.answerType, liste: t.liste, von: t.von }; });
-  const tippe = async (page, v) => {
-    if (v < 0) await page.locator('.ub-pm').click();
-    for (const c of String(Math.abs(v)).replace('.', ',')) await page.locator('.np-key', { hasText: new RegExp('^' + c + '$') }).click();
-  };
-  const antworte = {
-    number: async (page, v) => { await tippe(page, v); await page.locator('.np-ok').click(); },
-    vz: async (page, v) => { await tippe(page, v); await page.locator('.np-ok').click(); },
-    bruch: async (page, v) => { await page.locator('.slot').nth(0).click(); await tippe(page, v.z); await page.locator('.slot').nth(1).click(); await tippe(page, v.n); await page.locator('.np-ok').click(); },
-    wahl: (page, v) => page.evaluate(w => [...document.querySelectorAll('.choice')].find(b => b.dataset.wert === w).click(), v),
-    mehrfach: async (page, v) => { for (const i of v) await page.locator('.chip-num', { hasText: new RegExp('^' + i + '$') }).click(); await page.locator('.btn-go').click(); },
-    ...eigene
-  };
+  const antworte = { ...bediene, ...eigene };
   const foto = async (page, name) => { if (process.env.SHOT_DIR) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(process.env.SHOT_DIR, `${app}_${name}.png`) }); } };
   const bubble = page => page.locator('.bubble-text').textContent();
 
@@ -74,3 +76,4 @@ module.exports = function (app, eigene) {
     await ctx.close();
   });
 };
+module.exports.bediene = bediene;
