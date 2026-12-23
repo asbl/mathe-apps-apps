@@ -1,11 +1,11 @@
 /* S15 Trigonometrie – Layout „side“ */
 .s15-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9rem; padding:.4rem; }
 .s15-term{ padding:.5rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.7rem; font-weight:700; text-align:center; }
-.s15-tri{ width:min(240px, 80%); height:auto; }
+.s15-tri{ width:min(420px, 96%); height:auto; }
 .s15-flaeche{ fill:var(--hintbg, #eef2f7); stroke:var(--ink, #17191d); stroke-width:2; }
 .s15-recht, .s15-bogen{ fill:none; stroke:var(--ink, #17191d); stroke-width:1.6; }
-.s15-lbl{ font-size:13px; fill:var(--ink, #17191d); font-weight:600; }
-.s15-winkel{ font-size:13px; fill:var(--accent, #2b5aa6); font-weight:700; }
+.s15-lbl{ font-size:15px; fill:var(--ink, #17191d); font-weight:600; }
+.s15-winkel{ font-size:15px; fill:var(--accent, #2b5aa6); font-weight:700; }
 .s15-ecke{ font-size:12px; fill:var(--muted, #6b7078); }
 .stage{ overflow:auto; justify-content:safe center; }
 @media (max-width: 600px){ .s15-term{ font-size:1.35rem; } }

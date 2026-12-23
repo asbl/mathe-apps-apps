@@ -11,7 +11,7 @@ Welches Verhältnis ist a:c, b:c bzw. a:b? Typischer Fehler: Gegenkathete und An
 Exakte Werte an 30°, 45°, 60°. Typischer Fehler: Wert einer anderen Winkelfunktion ablesen.
 
 ## Übung: seite
-Seite aus Winkel und einer gegebenen Seite. Typische Fehler: sin/cos vertauscht, tan mit Hypotenuse gebildet, nicht gerundet.
+Seite aus Winkel und einer gegebenen Seite. Typische Fehler: sin/cos vertauscht, sin oder cos statt tan bei zwei Katheten, falsch gerundet.
 
 ## Übung: winkel
-α aus Gegenkathete und Ankathete mit tan⁻¹. Typischer Fehler: Gegenwinkel 90° − α statt α.
+α aus Gegenkathete und Ankathete mit tan⁻¹. Typischer Fehler: Gegenwinkel 90° − α statt α, Taschenrechner im Bogenmaß.

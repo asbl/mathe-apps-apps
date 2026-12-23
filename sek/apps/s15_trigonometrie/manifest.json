@@ -2,9 +2,15 @@
   "id": "s15",
   "file": "s15_trigonometrie.html",
   "title": "Trigonometrie: sin, cos und tan",
+  "subject": "mathematik",
+  "topic_id": "raum-und-form",
+  "subtopic": "trigonometrie",
+  "topic": "Raum und Form",
   "subtitle": "Winkel und Seiten im rechtwinkligen Dreieck berechnen",
   "klassen": [9, 10],
   "leitidee": "Raum und Form",
+  "regal": "geo",
+  "vorschau": {"modus": "seite", "stufe": 2, "seed": 3},
   "layout": "side",
   "components": [],
   "related": ["c8", "f7"],
@@ -24,9 +30,9 @@
     "GK_AK_VERWECHSELT": "Gegenkathete und Ankathete vertauscht (tan falsch gebildet)",
     "HYP_VERGESSEN": "Hypotenuse statt Kathete verwendet",
     "WERT_VERWECHSELT": "Wert einer anderen Winkelfunktion abgelesen",
-    "RUNDUNG_FALSCH": "nicht auf 1 Nachkommastelle gerundet",
+    "RUNDUNG_FALSCH": "falsch gerundet",
     "WINKEL_VERWECHSELT": "Gegenwinkel (90° − α) statt α berechnet",
-    "GRAD_VERGESSEN": "Ergebnis ohne Gradzeichen / im Bogenmaß gelesen"
+    "GRAD_VERGESSEN": "Ergebnis im Bogenmaß statt in Grad"
   },
   "competences": [
     {"id": "verhaeltnis", "title": "sin, cos und tan als Seitenverhältnisse erkennen", "modes": ["verhaeltnis"], "hefte": {"standard": [], "F": []}},

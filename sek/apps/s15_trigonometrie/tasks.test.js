@@ -42,16 +42,22 @@ for (const mode of manifest.modes) for (const level of mode.levels) for (const l
 
 test('Fehlertypen: typische Fehler werden erkannt', () => {
   const rng = LA.rng.mulberry32(7);
-  // seite: sin statt cos -> andere Kathete
+  // seite: falsche Winkelfunktion, tan umgekehrt, Hypotenuse statt Kathete, falsch gerundet
+  const B = Math.PI / 180, codesSeite = new Set();
   let t, d;
-  for (let i = 0; i < 500; i++) {
+  for (let i = 0; i < 3000; i++) {
     t = M.seite.generate(2, 'S', rng); d = t.data;
-    if (d.braucht === 'sin' && d.ziel !== 'b') break;
+    assert.strictEqual(t.comma, true, 'Komma-Taste nötig');
+    const mal = d.ziel === { sin: 'a', cos: 'b', tan: 'a' }[d.braucht], w = d.winkel * B, mit = f => r1(mal ? d.wertG * Math[f](w) : d.wertG / Math[f](w));
+    const pruefe = (x, code) => { if (Math.abs(x - d.ergebnis) > 0.11) { assert.strictEqual(M.seite.check(t, x).errorCode, code, t.prompt + ' ' + x); codesSeite.add(code); } };
+    if (d.braucht === 'sin') pruefe(mit('cos'), 'SIN_COS_VERWECHSELT');
+    else if (d.braucht === 'cos') pruefe(mit('sin'), 'SIN_COS_VERWECHSELT');
+    else { const um = r1(d.wertG * d.wertG / d.exakt); pruefe(um, 'GK_AK_VERWECHSELT'); if (Math.abs(um - mit('sin')) > 0.2) pruefe(mit('sin'), 'HYP_VERGESSEN'); }
   }
-  if (d && d.braucht === 'sin') {
-    const alt = r1(d.s.b);
-    if (alt !== d.ergebnis) assert.strictEqual(M.seite.check(t, String(alt).replace('.', ',')).errorCode, 'SIN_COS_VERWECHSELT');
-  }
+  assert.strictEqual(codesSeite.size, 3);
+  // Bogenmaß
+  t = M.winkel.generate(2, 'S', LA.rng.mulberry32(3));
+  assert.strictEqual(M.winkel.check(t, Math.round(t.data.degs * B)).errorCode, 'GRAD_VERGESSEN');
   // winkel: Gegenwinkel statt α
   t = M.winkel.generate(2, 'S', LA.rng.mulberry32(3)); d = t.data;
   const gegen = Math.round(90 - d.degs);
@@ -73,6 +79,15 @@ test('alle verwendeten Fehlercodes stehen im Manifest', () => {
     }
   }
   for (const c of used) assert.ok(codes.includes(c), c);
+});
+
+test('Texte: Winkelfunktion ohne α vor der Gradzahl, richtige Antwort nicht immer am Rand', () => {
+  const rng = LA.rng.mulberry32(5), stellen = new Set();
+  for (let i = 0; i < 500; i++) {
+    for (const m of ['wert', 'seite']) { const t = M[m].generate(1, 'S', rng); for (const s of [t.prompt, M[m].praise(t), ...t.hints.map(x => x.text)]) assert.ok(!/α \d/.test(s), s); }
+    const t = M.wert.generate(1, 'S', rng); stellen.add(t.choices.findIndex(c => c.value === t.solution));
+  }
+  assert.strictEqual(stellen.size, 4);
 });
 
 test('seiten(): alle drei Seiten konsistent', () => {
