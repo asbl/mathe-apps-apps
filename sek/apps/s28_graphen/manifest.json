@@ -1,0 +1,230 @@
+{
+  "id": "s28",
+  "file": "s28_graphen.html",
+  "title": "Graphen von f, f′ und F",
+  "subject": "mathematik",
+  "topic_id": "differentialrechnung",
+  "subtopic": "graphen-ableitung",
+  "topic": "Differentialrechnung",
+  "subtitle": "Ableitung und Stammfunktion am Graphen – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    11,
+    12,
+    13
+  ],
+  "leitidee": "Muster und Strukturen",
+  "regal": "rechnen",
+  "layout": "side",
+  "components": [
+    "plot",
+    "mathtasten"
+  ],
+  "related": [
+    "s19",
+    "s25",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "ableitung",
+      "title": "Ableitung finden",
+      "phase": 1,
+      "ab": "II",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "stamm",
+      "title": "Stammfunktion finden",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "ablesen",
+      "title": "Stellen ablesen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aussagen",
+      "title": "Aussagen prüfen",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Gerade und Parabel",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Parabel und Wendestellen",
+      "zr": 100
+    },
+    {
+      "id": 3,
+      "title": "Sattelpunkte und höherer Grad",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "plot": 1,
+      "mathtasten": 2
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "VORZEICHEN": "Vorzeichen bzw. Richtung vertauscht",
+    "STELLE": "besondere Stellen verschoben",
+    "ZWEIMAL": "einmal zu oft abgeleitet",
+    "ABGELEITET": "abgeleitet statt zur Stammfunktion zurück",
+    "ART": "Maximum und Minimum verwechselt",
+    "SATTEL": "Sattelstelle für Extremstelle gehalten",
+    "WECHSEL": "Vorzeichenwechsel nicht geprüft",
+    "EXTREM_ABL": "Scheitel von f′ statt Nullstelle",
+    "NULL_ABL": "Nullstelle von f′ statt Extremum",
+    "SCHLUSS": "richtige Beobachtung, falsches Urteil",
+    "STEIGUNG": "Vorzeichen und Steigung von f′ verwechselt",
+    "RICHTUNG": "Richtung des Vorzeichenwechsels vertauscht",
+    "NICHT_NULL": "Nullstelle falsch beurteilt",
+    "NULL_WENDE": "Wendepunkt an f′ = 0 festgemacht"
+  },
+  "erklaerungen": [
+    {
+      "id": "graphen",
+      "title": "Vom Graphen zur Ableitung und zurück",
+      "modes": [
+        "ableitung",
+        "ablesen",
+        "stamm",
+        "aussagen",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "ART": "extrem",
+        "SATTEL": "extrem",
+        "NULL_ABL": "wende",
+        "NULL_WENDE": "wende",
+        "ABGELEITET": "zurueck",
+        "STEIGUNG": "steigung"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "ableitung",
+      "title": "Zum Graphen einer Funktion die Ableitung erkennen",
+      "modes": [
+        "ableitung"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "stamm",
+      "title": "Von der Ableitung auf die Funktion zurückschließen",
+      "modes": [
+        "stamm"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "ablesen",
+      "title": "Besondere Stellen am Graphen der Ableitung ablesen",
+      "modes": [
+        "ablesen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aussagen",
+      "title": "Aussagen am Graphen der Ableitung begründen",
+      "modes": [
+        "aussagen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zu Graphen lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

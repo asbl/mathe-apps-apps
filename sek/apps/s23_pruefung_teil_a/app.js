@@ -7,7 +7,7 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v, i) => LA.t(k, v, i), h = (...a) => LA.h(...a);
-  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale'], geometrie: ['s22_punkt_gerade', 's26_ebenen'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung', 's27_vierfeldertafel'] };
+  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale', 's28_graphen'], geometrie: ['s22_punkt_gerade', 's26_ebenen'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung', 's27_vierfeldertafel'] };
   /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: Sachgebiete }.
      Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. Gibt es zu einem
      Sachgebiet mehrere Apps, wechseln sich die Themen ab. */
@@ -64,6 +64,7 @@
     }
     if (t.app === 's25_integrale' && t.modus === 'stamm') return formel('F(x)=' + String(a).replace(/^F(\(x\)|\\left\(x\\right\))?=/, ''));
     if (t.app === 's27_vierfeldertafel' && t.modus === 'ausfuellen') return a.slice(0, 3).join(' / ') + ';  ' + a.slice(3, 6).join(' / ') + ';  ' + a.slice(6).join(' / ');
+    if (t.app === 's28_graphen') return t.modus === 'ablesen' ? 'x = ' + String(a).replace('-', '−') : t.task.choices && /^[ABC]$/.test(a) ? 'Graph ' + a : String(a);
     switch (t.modus) {
       case 'ableiten': return formel("f'(x)=" + a);
       case 'tangente': return formel(('y=' + zahlTex(a.m) + '\\cdot x+' + zahlTex(a.b)).replace('+-', '-'));

@@ -1,0 +1,42 @@
+/* S28 Graphen */
+.s28-mat{ display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; }
+.s28-graph{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.1rem; min-width:0; }
+.s28-graph figcaption{ font-weight:700; }
+.s28-graph{ width:100%; }
+.s28-graph .pl-svg{ width:min(100%,36rem); height:auto; max-height:52vh; }
+.s28-graph .pl-ticks text{ font-size:14px; }
+.s28-wahl{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; width:100%; max-width:52rem; }
+.s28-wahl[hidden]{ display:none; }
+.s28-wahl .s28-graph{ border:.16rem solid transparent; border-radius:.7rem; padding:.1rem; }
+.s28-wahl .pl-svg{ width:100%; max-height:28vh; }
+.s28-wahl .pl-ticks text{ font-size:17px; }
+.s28-wahl .s28-graph.is-mark{ border-color:#2e7d32; background:#e2f0e3; }
+.s28-mat.is-wahl > .s28-graph .pl-svg{ max-height:32vh; }
+.round:has(.s28-wahl) .entry .choices{ flex-direction:row; justify-content:center; }
+.round:has(.s28-wahl) .entry .choices .choice{ flex:1 1 0; max-width:12rem; white-space:nowrap; padding:.3rem .2rem; font-size:1rem; }
+.s28-notiz:empty{ display:none; }
+.s28-paar{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; width:100%; }
+.s28-erk{ flex:1 1 16rem; max-width:26rem; }
+.s28-einzel{ width:auto; min-width:4.5rem; padding:0 .5rem; }
+.slot-row:has(.s28-einzel) .slot-op{ white-space:nowrap; }
+.s28-feld{ display:contents; }
+.s28-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s28-graph .pl-svg{ max-height:29vh; }
+  .s28-mat.is-wahl > .s28-graph .pl-svg{ max-height:24vh; }
+  .s28-wahl .pl-svg{ max-height:18vh; }
+  .s28-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s28-feld){ flex-wrap:wrap; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s28-mat{ gap:.15rem; }
+  .s28-graph figcaption{ font-size:.85rem; }
+  .s28-graph .pl-svg{ max-height:27vh; }
+  .s28-mat.is-wahl > .s28-graph .pl-svg{ max-height:23vh; }
+  .s28-wahl{ gap:.2rem; }
+  .s28-wahl .pl-ticks{ display:none; }
+  .s28-schritt{ display:none; }
+  .round .slot-row{ font-size:1.3rem; }
+  .s28-einzel{ min-width:4rem; font-size:1.3rem; }
+  .round .entry .choice{ padding:.2rem .4rem; min-height:44px; font-size:.95rem; line-height:1.15; }
+}
