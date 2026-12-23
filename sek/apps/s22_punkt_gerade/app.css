@@ -1,0 +1,74 @@
+/* S22 Punkt und Gerade im Raum */
+.s22-mat{ display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; }
+.s22-kopf{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.3rem 1.4rem; font-size:1.2rem; }
+.s22-gl,.s22-koord{ display:flex; align-items:center; gap:.4rem; white-space:nowrap; }
+.s22-pt{ font-weight:700; }
+/* Spaltenvektor mit gezeichneten Klammern */
+.s22-vek{ position:relative; display:inline-grid; justify-items:center; gap:.05rem; padding:.05rem .55rem; line-height:1.15; }
+.s22-vek::before,.s22-vek::after{ content:""; position:absolute; top:0; bottom:0; width:.4rem; border:.11rem solid currentColor; }
+.s22-vek::before{ left:0; border-right:0; border-radius:.5rem 0 0 .5rem / 1.2rem 0 0 1.2rem; }
+.s22-vek::after{ right:0; border-left:0; border-radius:0 .5rem .5rem 0 / 0 1.2rem 1.2rem 0; }
+.s22-pfeil{ position:relative; padding-top:.15em; }
+.s22-pfeil::before{ content:""; position:absolute; left:0; right:-.1em; top:.2em; border-top:.09em solid currentColor; }
+.s22-pfeil::after{ content:""; position:absolute; right:-.1em; top:.085em; width:.2em; height:.2em; border:solid currentColor; border-width:.09em .09em 0 0; transform:rotate(45deg); }
+/* 3D-Ansicht */
+.s22-raum{ width:100%; display:flex; justify-content:center; touch-action:none; cursor:grab; border-radius:.6rem; }
+.s22-raum:active{ cursor:grabbing; }
+.s22-svg{ width:min(100%,26rem); height:42vh; }
+.s22-gitter{ stroke:#e3e6ea; stroke-width:.8; }
+.s22-achse{ stroke:#2f3437; stroke-width:1.2; }
+.s22-achsname{ font-size:14px; font-weight:700; text-anchor:middle; }
+.s22-strich{ fill:#2f3437; }
+.s22-skala{ font-size:10px; fill:#55595e; text-anchor:end; }
+.s22-gerade{ stroke:#1565c0; stroke-width:2.6; stroke-linecap:round; }
+.s22-gerade.is-zweit{ stroke:#6b7378; }
+.s22-lotlinie{ stroke:#8a9399; stroke-width:1; stroke-dasharray:3 3; }
+.s22-strecke{ stroke:#2e7d32; stroke-width:2.2; }
+.s22-punkt{ fill:#2f3437; stroke:#fff; stroke-width:1; }
+.s22-punkt.is-p{ fill:#b32635; }
+.s22-punkt.is-q{ fill:#2e7d32; }
+.s22-name{ font-size:14px; font-weight:700; paint-order:stroke; stroke:#fff; stroke-width:3px; }
+.s22-name.is-p{ fill:#b32635; }
+.s22-name.is-q{ fill:#2e7d32; }
+.s22-name.is-zweit{ fill:#6b7378; }
+.s22-notiz{ display:flex; flex-wrap:wrap; justify-content:center; gap:.1rem 1.2rem; }
+.s22-regler{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.2rem .8rem; }
+.s22-regler input{ width:14rem; height:48px; accent-color:#2e7d32; }
+.s22-laenge{ min-width:12rem; font-weight:700; color:#2e7d32; }
+/* Eingabe */
+.s22-ein{ font-size:1.15rem; }
+.s22-luecke{ width:3.3rem; height:48px; min-height:48px; font-size:1.1rem; }
+.s22-ein .s22-vek{ gap:.2rem; }
+.s22-ein .s22-gl,.s22-koord{ gap:.2rem; }
+.s22-probe{ flex-direction:row; align-items:stretch; justify-content:center; gap:.6rem; }
+.s22-zeilen{ display:flex; flex-direction:column; gap:.25rem; }
+.s22-r{ white-space:nowrap; }
+.s22-zeile{ display:flex; align-items:center; gap:.5rem; }
+.s22-koordname{ width:1.4rem; font-weight:700; }
+.s22-wahl{ flex:0 1 8rem; display:flex; flex-direction:column; justify-content:center; gap:.5rem; border-radius:.7rem; }
+.s22-urteil{ min-height:3.4rem; padding:.1rem .4rem; }
+.s22-urteil.is-sel{ background:var(--accent-soft); border-color:var(--accent-d); opacity:1; }
+.s22-nudge{ outline:.2rem solid var(--star); }
+.s22-luecke:disabled{ outline:0; }
+.s22-feld{ display:contents; }
+.s22-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s22-svg{ height:19vh; }
+  .s22-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s22-feld){ flex-wrap:wrap; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s22-kopf{ font-size:1rem; }
+  .s22-mat{ gap:.15rem; }
+  .s22-schritt{ display:none; }
+  .s22-kopf:has(.s22-gl) .s22-pt{ display:none; }      /* steht schon in der Aufgabe */
+  .s22-regler{ gap:0 .4rem; }
+  .s22-regler input{ width:5.6rem; height:36px; }
+  .s22-laenge{ min-width:0; font-size:.8rem; }
+  .round .entry:has(.s22-ein){ flex-wrap:wrap; }
+  .round .s22-ein{ padding:0; }
+  .round .entry .s22-ein{ flex:1 1 100%; }
+  .s22-svg{ height:18vh; }
+  .s22-kopf:has(.s22-vek) + .s22-raum .s22-svg{ height:13.5vh; }
+  .s22-ein:has(.s22-gl) .s22-luecke{ width:3.4rem; }
+}
