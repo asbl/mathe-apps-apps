@@ -115,6 +115,41 @@ test('Abnahme C6: Prüffunktion erkennt Fehlertypen eindeutig (je 10 Fälle)', (
   assert.strictEqual(A.judgeMul(347, 26, [6940, 2082], 9022), null, 'richtig');
 });
 
+test('Zeilen: beide Reihenfolgen gelten, Teilfehler bleiben Fehler', () => {
+  const rng = LA.rng.mulberry32(7);
+  for (const id of ['zeilen', 'malkreuz', 'ueberschlag']) for (const level of id === 'zeilen' ? [5, 6] : [5]) for (let i = 0; i < 1000; i++) {
+    const t = M[id].generate(level, 'S', rng), d = t.data, w = written(d.a, d.b), pre = id === 'ueberschlag' ? [d.est] : [], nr = w.rows.length;
+    const plain = w.rows.map((r, j) => r / 10 ** (nr - 1 - j));
+    for (const rows of [w.rows, plain]) {
+      assert.ok(M[id].check(t, pre.concat(rows, d.p)).ok, 'von links: ' + t.key);
+      const back = rows.slice().reverse();
+      assert.ok(M[id].check(t, pre.concat(back, d.p)).ok, 'Einer zuerst: ' + t.key);
+      const sum = M[id].check(t, pre.concat(back, d.p + 10));
+      assert.ok(!sum.ok && sum.tip.startsWith('Deine Zeilen stimmen.'), sum.tip);
+      back[0] += 1;
+      const bad = M[id].check(t, pre.concat(back, d.p));
+      assert.ok(!bad.ok && bad.tip.startsWith('Prüfe die Zeile '), bad.tip);
+    }
+  }
+});
+
+test('Rückmeldung nennt Fehlertyp oder erste falsche Stelle', () => {
+  const tip = (id, a, b, ans) => M[id].check({ data: { a, b, p: a * b } }, ans).tip;
+  assert.strictEqual(tip('selbst', 1347, 6, [8092]), 'Die letzte Ziffer stimmt. Prüfe jetzt die Zehner.');
+  assert.strictEqual(tip('selbst', 1347, 6, [8182]), 'Die letzten 2 Ziffern stimmen. Prüfe jetzt die Hunderter.');
+  assert.strictEqual(tip('selbst', 1347, 6, [8083]), 'Prüfe die Einer.');
+  assert.strictEqual(tip('selbst', 1347, 6, [18082]), 'Vorne steht eine Ziffer zu viel.');
+  assert.strictEqual(tip('selbst', 1347, 6, [6842]), 'Denke an den Übertrag: erst malnehmen, dann den Übertrag addieren.');
+  assert.strictEqual(tip('zeilen', 347, 40, [1388]), 'Hier fehlt die 0 am Ende: 40 sind Zehner.');
+  assert.strictEqual(tip('zeilen', 347, 12, [347, 704, 4164]), 'Prüfe die Zeile 347 · 2. Die letzte Ziffer stimmt. Prüfe jetzt die Zehner.');
+  assert.strictEqual(tip('zeilen', 347, 12, [347, 694, 1041]), 'Deine Zeilen stimmen. Achte beim Addieren darauf, unter welcher Ziffer jede Zeile endet.');
+  const rng = LA.rng.mulberry32(11);
+  for (const [id, level] of [['selbst', 2], ['selbst', 3], ['zeilen', 4], ['zeilen', 5], ['zeilen', 6]]) for (let i = 0; i < 3000; i++) {
+    const t = M[id].generate(level, 'S', rng), ans = t.solution.map(x => (rng.chance(0.5) ? x : rng.int(0, 999999))), r = M[id].check(t, ans);
+    if (!r.ok) assert.ok(r.tip && !/[{}]|undefined|NaN|tip\./.test(r.tip), t.key + ' ' + ans + ': ' + r.tip);
+  }
+});
+
 test('Sprechweise, Schema-Modell', () => {
   const r = A.row(347, 6);
   assert.deepStrictEqual(r.say.map(A.sayStep), ['6 mal 7 Einer sind 42 Einer: schreibe 2, merke 4 Zehner.', '6 mal 4 Zehner plus 4 sind 28 Zehner: schreibe 8, merke 2 Hunderter.', '6 mal 3 Hunderter plus 2 sind 20 Hunderter: schreibe 0, merke 2 Tausender.']);

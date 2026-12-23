@@ -46,7 +46,7 @@
   "erklaerungen": [
     {
       "id": "zeilen",
-      "title": "Schriftlich multiplizieren: zweite Zeile um eine Stelle verschieben",
+      "title": "Schriftlich multiplizieren: Jede Zeile endet unter ihrer Ziffer",
       "modes": [
         "malkreuz",
         "begleitet",

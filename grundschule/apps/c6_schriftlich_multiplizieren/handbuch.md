@@ -14,7 +14,7 @@ Begleitet rechnen: Schritt für Schritt erscheint die Sprechweise, die aktuelle 
 Selbst rechnen mit einstelligem zweitem Faktor; in Stufe 7 als Sachaufgabe.
 
 ## Übung: zeilen
-Zeile für Zeile: Mal Zehnerzahlen, mal zweistellige und dreistellige Zahlen bis 1 000 000.
+Zeile für Zeile: Mal Zehnerzahlen, mal zweistellige und dreistellige Zahlen bis 1 000 000. Die Kinder dürfen mit der vordersten Ziffer oder mit den Einern beginnen; beide Reihenfolgen gelten.
 
 ## Übung: ueberschlag
 Überschlag zuerst: Erst überschlagen, dann genau rechnen – beides muss passen.
