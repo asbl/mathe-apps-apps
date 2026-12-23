@@ -1,0 +1,29 @@
+/* S19 Tangenten: Formeln nebeneinander oben, darunter der Graph */
+.s19-mat{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.6rem 1.2rem; width:100%; }
+.s19-notiz{ display:contents; }
+.s19-formel{ font-size:1.45rem; max-width:100%; }      /* Hochzahlen (70 %) bleiben so über 20 px */
+.s19-formel.is-zweit{ color:var(--accent-d); }
+.s19-formel .ML__vlist-s{ visibility:hidden; }       /* unsichtbares Hilfszeichen von MathLive (1 px) */
+.s19-graph{ order:2; flex:1 1 100%; display:flex; justify-content:center; border-radius:.6rem; }
+.s19-graph.is-zug{ touch-action:none; cursor:ew-resize; }
+.s19-graph .pl-svg{ max-height:44vh; }
+.s19-steigung{ order:3; flex:1 1 100%; text-align:center; font-weight:700; color:#2e7d32; }
+.s19-steigung[hidden]{ display:none; }
+.s19-feld{ display:contents; }
+.s19-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s19-graph .pl-svg{ max-height:15vh; }
+  .s19-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s19-feld){ flex-wrap:wrap; }
+}
+@media (orientation:portrait) and (min-width:600px){      /* Tablet: Lücken neben die Zahlentasten, damit der Graph größer wird */
+  .round .entry .mf-box:has(+ .mathtasten .mt-4){ flex:1 1 40%; align-self:center; }
+  .round .entry .mf-box + .mathtasten:has(.mt-4){ flex:0 1 20rem; }
+  .s19-graph .pl-svg{ max-height:20vh; }
+}
+@media (max-width:599px) and (orientation:portrait){      /* Handy */
+  .s19-mat{ gap:.15rem .8rem; }
+  .s19-formel{ font-size:1.05rem; }
+  .s19-graph .pl-svg{ max-height:15vh; }
+  .s19-mat:has(.is-zug) .s19-notiz .s19-formel:nth-child(n+2),.s19-schritt{ display:none; }      /* Steigung und t zeigt schon der Graph */
+}

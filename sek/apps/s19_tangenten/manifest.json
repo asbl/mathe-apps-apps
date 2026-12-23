@@ -1,0 +1,53 @@
+{
+  "id": "s19",
+  "file": "s19_tangenten.html",
+  "title": "Tangenten",
+  "subtitle": "Ableiten, Steigung, Tangentengleichung und parallele Tangenten – Übung für den hilfsmittelfreien Teil",
+  "klassen": [11, 12, 13],
+  "leitidee": "Funktionaler Zusammenhang",
+  "regal": "rechnen",
+  "layout": "side",
+  "components": ["plot", "algebra", "mathtasten", "mathfield"],
+  "related": ["c12"],
+  "modes": [
+    {"id": "ableiten", "title": "Ableiten", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "steigung", "title": "Steigung in einem Punkt", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tangente", "title": "Tangentengleichung", "phase": 2, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "parallel", "title": "Parallele Tangente", "phase": 3, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "aufgabe", "title": "Ganze Aufgabe in vier Schritten", "phase": 3, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Funktionen 2. Grades", "zr": 100},
+    {"id": 2, "title": "Funktionen 3. Grades", "zr": 100},
+    {"id": 3, "title": "3. Grades mit Brüchen", "zr": 100},
+    {"id": 4, "title": "e-Funktionen", "zr": 100}
+  ],
+  "settings": {},
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "errorCodes": {
+    "SYNTAX": "Eingabe unvollständig oder nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "FUNKTION": "f statt f′ angegeben",
+    "KONSTANTE": "Konstante beim Ableiten stehen gelassen",
+    "FAKTOR": "alten Exponenten nicht als Faktor geschrieben (x³ wird zu x²)",
+    "EXPONENT": "Exponenten beim Ableiten nicht verringert (x³ wird zu 3x³)",
+    "INNERE": "innere Ableitung bei der e-Funktion vergessen",
+    "FUNKTIONSWERT": "f(x₀) statt f′(x₀) als Steigung genommen",
+    "VORZEICHEN": "Vorzeichenfehler bei Steigung oder Achsenabschnitt",
+    "B_IST_Y": "y-Wert des Punkts als Achsenabschnitt b genommen",
+    "AUSGANGSPUNKT": "bei der parallelen Tangente den Ausgangspunkt angegeben",
+    "Y_IST_STEIGUNG": "f′(x) statt f(x) als y-Koordinate angegeben",
+    "Y_FALSCH": "Stelle richtig, y-Koordinate falsch"
+  },
+  "erklaerungen": [
+    {"id": "tangente", "title": "Tangentengleichung bestimmen", "modes": ["tangente", "steigung", "parallel", "aufgabe"],
+     "errorCodes": {"FUNKTIONSWERT": "steigung", "B_IST_Y": "einsetzen", "AUSGANGSPUNKT": "parallel", "Y_IST_STEIGUNG": "parallel"}}
+  ],
+  "competences": [
+    {"id": "ableiten", "title": "Ganzrationale und e-Funktionen ableiten", "modes": ["ableiten"], "hefte": {"standard": [], "F": []}},
+    {"id": "steigung", "title": "Steigung eines Graphen in einem Punkt berechnen", "modes": ["steigung"], "hefte": {"standard": [], "F": []}},
+    {"id": "tangente", "title": "Gleichung einer Tangente bestimmen", "modes": ["tangente"], "hefte": {"standard": [], "F": []}},
+    {"id": "parallel", "title": "Stellen mit gleicher Steigung bestimmen", "modes": ["parallel"], "hefte": {"standard": [], "F": []}},
+    {"id": "aufgabe", "title": "Eine zusammenhängende Aufgabe zu Tangenten lösen", "modes": ["aufgabe"], "hefte": {"standard": [], "F": []}}
+  ]
+}
