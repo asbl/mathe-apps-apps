@@ -1,0 +1,227 @@
+{
+  "id": "s21",
+  "file": "s21_baumdiagramm.html",
+  "title": "Baumdiagramm",
+  "subtitle": "Beschriften, rechnen, Terme deuten und Rückschluss – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    11,
+    12,
+    13
+  ],
+  "leitidee": "Daten und Zufall",
+  "regal": "rechnen",
+  "layout": "side",
+  "components": [
+    "mathtasten"
+  ],
+  "related": [
+    "s19"
+  ],
+  "modes": [
+    {
+      "id": "ausfuellen",
+      "title": "Baum beschriften",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "rechnen",
+      "title": "Mit dem Baum rechnen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "term",
+      "title": "Term deuten",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "bedingt",
+      "title": "Rückschluss",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Anteile direkt gegeben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Anteil an allen gegeben",
+      "zr": 100
+    },
+    {
+      "id": 3,
+      "title": "Ziehen ohne Zurücklegen (Brüche)",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "PROZENT": "Prozentzahl statt Wahrscheinlichkeit (40 statt 0,4)",
+    "NEGATIV": "negative Wahrscheinlichkeit",
+    "SUMME": "Zweige an einem Knoten ergeben nicht 1",
+    "VERTAUSCHT": "bedingte Wahrscheinlichkeiten der beiden Äste vertauscht",
+    "SCHNITT_ALS_ZWEIG": "Schnittwahrscheinlichkeit an den Zweig geschrieben",
+    "ZURUECKLEGEN": "mit statt ohne Zurücklegen gerechnet",
+    "ADDIERT": "entlang des Pfads addiert",
+    "NUR_ZWEIG": "nur den zweiten Zweig angegeben",
+    "SUMMENREGEL_ZUVIEL": "zwei Pfade addiert, obwohl nur einer gesucht ist",
+    "EIN_PFAD": "nur einen von zwei Pfaden berücksichtigt",
+    "ZWEIGE_ADDIERT": "Zweige der zweiten Stufe addiert oder gemittelt",
+    "GEGENEREIGNIS": "Gegenereignis angegeben",
+    "GERUNDET": "Ergebnis gerundet",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "UMGEKEHRT": "Bedingung und Ereignis vertauscht",
+    "NUR_SCHNITT": "Schnitt statt bedingter Wahrscheinlichkeit",
+    "NUR_GESAMT": "Wahrscheinlichkeit der Bedingung angegeben",
+    "ANDERER_PFAD": "Anteil des anderen Pfads angegeben",
+    "VORHER": "Wahrscheinlichkeit der ersten Stufe ohne die Bedingung",
+    "NUR_EIN_MERKMAL": "nur ein Merkmal des Terms berücksichtigt",
+    "FALSCHER_ZWEIG": "Term einem falschen Zweig zugeordnet",
+    "UND_ODER": "„und“ und „oder“ beim Gegenereignis verwechselt"
+  },
+  "erklaerungen": [
+    {
+      "id": "baum",
+      "title": "Rechnen mit dem Baumdiagramm",
+      "modes": [
+        "rechnen",
+        "ausfuellen",
+        "bedingt",
+        "term",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "SUMME": "summe",
+        "ADDIERT": "pfad",
+        "NUR_ZWEIG": "pfad",
+        "EIN_PFAD": "gesamt",
+        "ZWEIGE_ADDIERT": "gesamt",
+        "UMGEKEHRT": "rueck",
+        "NUR_SCHNITT": "rueck",
+        "NUR_GESAMT": "rueck"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "ausfuellen",
+      "title": "Einen Sachverhalt im Baumdiagramm darstellen",
+      "modes": [
+        "ausfuellen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "rechnen",
+      "title": "Pfad- und Summenregel anwenden",
+      "modes": [
+        "rechnen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "term",
+      "title": "Einen Term im Sachzusammenhang deuten",
+      "modes": [
+        "term"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "bedingt",
+      "title": "Bedingte Wahrscheinlichkeiten bestimmen",
+      "modes": [
+        "bedingt"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zum Baumdiagramm lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}
