@@ -1,5 +1,5 @@
 /* node apps/s23_pruefung_teil_a/tasks.test.js – Aufbau des Bogens, Bewertung, Texte je App, Wiederherstellung aus der Startzahl.
-   Die Aufgaben selbst prüfen die Tests von S19, S21, S22 und S24. */
+   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24 und S25. */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -34,7 +34,7 @@ for (const kurs of [1, 2]) test(`Kurs ${kurs}: Aufbau, je 5 BE, Musterlösungen,
     assert.deepStrictEqual(b.map(a => a.nr), Array.from({ length: soll.aufgaben }, (_, i) => i + 1));
     const pflicht = {}; for (const a of b) if (!a.block) pflicht[a.gebiet] = (pflicht[a.gebiet] || 0) + 1;
     assert.deepStrictEqual(pflicht, soll.pflicht);
-    const arten = b.map(a => a.gebiet + K.bloecke[a.block].niveau + a.teile.map(t => t.modus + (a.gebiet === 'analysis' && t.stufe === 4 ? 'e' : '')).join('+'));
+    const arten = b.map(a => a.gebiet + K.bloecke[a.block].niveau + a.teile[0].app + a.teile.map(t => t.modus + (a.gebiet === 'analysis' && t.stufe === 4 ? 'e' : '')).join('+'));
     assert.strictEqual(new Set(arten).size, arten.length, 'keine Aufgabenart doppelt: ' + arten);
     for (const a of b) {
       assert.strictEqual(a.teile.length, 2); assert.strictEqual(a.teile[0].be + a.teile[1].be, 5);
@@ -47,8 +47,10 @@ for (const kurs of [1, 2]) test(`Kurs ${kurs}: Aufbau, je 5 BE, Musterlösungen,
     }
   }
   assert.ok(kennungen.size > 145, 'verschiedene Bögen');
-  const themen = new Set(Array.from({ length: 40 }, (_, s) => bogen(kurs, s).filter(a => a.gebiet === 'stochastik').map(a => a.teile[0].app)).flat());
-  assert.strictEqual(themen.size, 2, 'Baumdiagramm und Binomialverteilung wechseln sich ab');
+  for (const g of ['analysis', 'stochastik']) for (let s = 0; s < 40; s++) {
+    const apps = bogen(kurs, s).filter(a => a.gebiet === g).map(a => a.teile[0].app);
+    for (let i = 1; i < apps.length; i++) assert.notStrictEqual(apps[i], apps[i - 1], g + ': Themen wechseln sich ab');
+  }
 });
 test('gleiche Startzahl, gleicher Bogen (Fortsetzen nach dem Neuladen)', () => {
   for (const kurs of [1, 2]) { assert.strictEqual(JSON.stringify(bogen(kurs, 77)), JSON.stringify(bogen(kurs, 77))); assert.notStrictEqual(kennung(bogen(kurs, 77)), kennung(bogen(kurs, 78))); }
@@ -64,6 +66,7 @@ test('Antworten lesbar', () => {
   assert.strictEqual(z('tangente', { m: '9', b: '-52' }).formel, 'y=9\\cdot x-52'); assert.strictEqual(z('steigung', 'm = -9'), 'm = −9'); assert.strictEqual(z('steigung', -9), 'm = −9'); assert.strictEqual(z('flaeche', 12.5), 'A = 12,5');
   const s24 = (modus, art, a) => anzeige({ app: 's24_binomialverteilung', modus, task: { data: { art } } }, a);
   assert.strictEqual(s24('kterm', 'genau', ['10', '3', '0,4', '3', '0,6', '7']).formel, '\\binom{10}{3}\\cdot 0{,}4^{3}\\cdot 0{,}6^{7}'); assert.strictEqual(s24('kenn', 'pn', ['0,2', '25']), 'p = 0,2 und n = 25'); assert.strictEqual(s24('ablesen', 'intervall', ['0,34']), 'P ≈ 0,34');
+  assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'stamm' }, 'F(x)=x^2+c').formel, 'F(x)=x^2+c'); assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'deuten' }, '-5/2'), '-5/2');
   assert.strictEqual(z('punkt', ['1', '−2', '0']), 'Q(1 | −2 | 0)'); assert.strictEqual(z('rechnen', undefined), 'keine Antwort');
 });
 console.log(n + ' Tests bestanden (S23 Probeprüfung Teil A).');
