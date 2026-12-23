@@ -7,7 +7,7 @@ const URL0 = 'file://' + path.join(ROOT, 'dist', 's23_pruefung_teil_a.html');
 groups.push(['.pa-kopf', '.prompt-row', '.entry'], ['.pa-leiste', '.pa-uhr', '.pa-abgeben'], ['.slots', '.mathtasten', '.prompt-row'], ['.mf-box', '.mathtasten', '.prompt-row']);
 const stand = page => page.evaluate(() => JSON.parse(JSON.stringify(LA.shell.session.pdata.pruefung || null)));
 const jetzt = page => page.evaluate(() => ({ typ: LA.shell.round.task.answerType, solution: JSON.parse(JSON.stringify(LA.shell.round.task.solution)) }));
-/** Antwort wie von der Eingabe geliefert abgeben (die Eingaben selbst prüfen die Tests von S17, S19, S21 und S22) */
+/** Antwort wie von der Eingabe geliefert abgeben (die Eingaben selbst prüfen die Tests von S17, S19, S21, S22 und S24) */
 const gib = (page, a) => page.evaluate(x => LA.shell.round.submit(x), a);
 const nr = (page, n) => page.locator('.pa-nr').nth(n - 1).click();
 const wahlKnopf = page => page.locator('.pa-waehlen .btn-go');
@@ -60,7 +60,7 @@ async function run(browser, name) {
   section('echte Eingabe');
   await nr(page, 6); await page.locator('.pa-teil').nth(0).click();
   const t = await jetzt(page);
-  if (t.typ === 'baum') { for (let i = 0; i < 6; i++) { await page.locator('.s21-luecke').nth(i).click(); await taste(page, t.solution[i]); } } else await taste(page, t.solution);
+  if (Array.isArray(t.solution)) for (let i = 0; i < t.solution.length; i++) { await page.locator('.s21-luecke, .s24-luecke').nth(i).click(); await taste(page, t.solution[i]); } else await taste(page, t.solution);
   await page.locator('.mt-ok').click();
   ok((await stand(page)).ans['6.0'] !== undefined, 'Eingabe über die Tasten gespeichert');
 

@@ -1,6 +1,6 @@
 # S23 – Probeprüfung Teil A (Oberstufe)
 
-Datei: `dist/s23_pruefung_teil_a.html` · bindet S19, S21 und S22 ein (Manifest `teile`)
+Datei: `dist/s23_pruefung_teil_a.html` · bindet S19, S21, S22 und S24 ein (Manifest `teile`)
 
 | Kurs (`stufe=`) | Pflicht | Wahl | BE | Zeit |
 |---|---|---|---|---|
@@ -17,5 +17,6 @@ entwickelt. Jede Aufgabe hat zwei Teilaufgaben und 5 BE.
   sich die Aufgaben durch ein Update, wird ein angefangener Stand verworfen.
 - **Zeit** zählt nur, solange die Prüfung offen und sichtbar ist. Nach Ablauf kann weitergearbeitet werden, die Überschreitung steht dabei.
 - **Bewertung:** nur Ergebnisse, je Teilaufgabe ganz oder gar nicht. Ansatz, Rechenweg und Begründungen bewertet die App nicht.
-- **Vorrat:** je Sachgebiet zwei Aufgabenarten pro Niveau (Tangenten, Baumdiagramm, Punkt und Gerade). Das deckt nur einen Teil
+- **Vorrat:** pro Niveau zwei Aufgabenarten in Analysis (Tangenten) und Geometrie (Punkt und Gerade), vier in Stochastik
+  (Baumdiagramm, Binomialverteilung). Innerhalb eines Bogens kommt keine zweimal vor. Das deckt nur einen Teil
   der Prüfungsthemen ab. Der Lotfußpunkt kommt nur im Leistungskurs vor.
