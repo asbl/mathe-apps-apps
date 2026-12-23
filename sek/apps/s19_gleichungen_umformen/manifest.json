@@ -1,0 +1,42 @@
+{
+  "id": "s19",
+  "file": "s19_gleichungen_umformen.html",
+  "title": "Gleichungen umformen",
+  "subtitle": "Terme mit dem Finger über das Gleichheitszeichen ziehen, zusammenfassen und teilen",
+  "klassen": [7, 8],
+  "leitidee": "Muster und Strukturen",
+  "regal": "rechnen",
+  "vorschau": {"modus": "entdecken", "stufe": 3, "seed": 2},
+  "topic": "Gleichungen",
+  "layout": "side",
+  "components": [],
+  "related": ["d5", "e5"],
+  "modes": [
+    {"id": "entdecken", "title": "Umformen entdecken", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ueben", "title": "Selbst umformen", "phase": 2, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "ax + b = c, positive Zahlen", "zr": 100},
+    {"id": 2, "title": "ax + b = c, auch negative Zahlen", "zr": 100},
+    {"id": 3, "title": "x auf beiden Seiten", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "VORZEICHEN_SEITENWECHSEL": "Vorzeichen beim Wechsel der Seite nicht geändert",
+    "VORZEICHEN_ZUSAMMENFASSEN": "beim Zusammenfassen Vorzeichen nicht beachtet",
+    "VARIABLE_VERGESSEN": "beim Zusammenfassen das x vergessen",
+    "STRICH_STATT_TEILEN": "Faktor vor x abgezogen oder addiert statt geteilt",
+    "MAL_STATT_TEILEN": "mit dem Faktor vor x malgenommen statt geteilt",
+    "VORZEICHEN_TEILEN": "beim Teilen durch eine negative Zahl das Vorzeichen vergessen"
+  },
+  "laufzeit": {"nutzt": {"erklaerung": 1}},
+  "erklaerungen": [
+    {"id": "seitenwechsel", "title": "Warum ändert sich das Vorzeichen?", "modes": ["entdecken", "ueben"],
+     "errorCodes": {"VORZEICHEN_SEITENWECHSEL": "beide"}},
+    {"id": "teilen", "title": "x allein: beide Seiten teilen", "modes": ["entdecken", "ueben"],
+     "errorCodes": {"STRICH_STATT_TEILEN": "faktor", "MAL_STATT_TEILEN": "faktor", "VORZEICHEN_TEILEN": "negativ"}}
+  ],
+  "competences": [
+    {"id": "umformen", "title": "Lineare Gleichungen durch Umformen lösen", "modes": ["entdecken", "ueben"], "hefte": {"standard": [], "F": []}}
+  ]
+}

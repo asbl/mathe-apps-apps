@@ -1,0 +1,30 @@
+/* S19 Gleichungen umformen – Layout „side“ */
+.gu{ width:100%; height:100%; min-height:0; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.gu-weg{ flex:0 1 auto; min-height:0; max-height:45%; overflow-y:auto; width:100%; max-width:26rem; margin:0; padding:0; list-style:none; color:var(--mute); }
+.gu-weg.is-voll{ max-height:none; flex:1 1 auto; }
+.gu-weg li{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:.8rem; padding:.12rem .4rem; font-size:1.05rem; }
+.gu-weg li > :first-child{ text-align:right; }
+.gu-op{ padding-left:.6rem; border-left:.12rem solid var(--line); }
+.gu-weg li.is-ziel{ color:var(--ink); font-weight:700; }
+.gu-eq{ flex:none; margin:auto 0 0; width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.3rem; font-size:2rem; font-weight:700; }
+.gu-seite{ min-height:4.2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.25rem; padding:.35rem; border:.14rem dashed transparent; border-radius:.9rem; }
+.gu-seite[data-seite="l"]{ justify-content:flex-end; }
+.gu-seite.is-ziel{ border-color:var(--accent); background:var(--accent-soft); }
+.gu-term{ min-width:48px; min-height:48px; padding:.25rem .5rem; border:.12rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; white-space:nowrap; touch-action:none; cursor:grab; }
+.gu-term:disabled{ border-color:transparent; background:none; color:inherit; }
+.gu-term.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); }
+.gu-term.is-tipp{ border-color:var(--hint); background:var(--hintbg); }
+.gu-term.is-ziel{ border-color:var(--ok); background:var(--okbg); }
+.gu-term.is-zug{ position:relative; z-index:5; cursor:grabbing; pointer-events:none; box-shadow:0 .25rem .8rem rgba(47,52,55,.3); }
+.gu-null{ padding:.25rem .5rem; }
+.gu-feld{ flex:none; margin-bottom:auto; width:100%; min-height:9rem; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:.5rem; text-align:center; }
+.gu-info{ color:var(--ok-ink); font-weight:700; }
+.gu-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.gu-knoepfe .btn{ min-height:48px; }
+.gu-feld-inhalt{ display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+.gu-ab{ min-height:48px; border-color:transparent; background:none; box-shadow:none; color:var(--mute); }
+.gu-undo{ align-self:center; }
+.gu-erk{ display:flex; flex-direction:column; gap:.5rem; align-items:center; justify-content:center; }
+.gu-zeile{ padding:.3rem 1rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; font-size:1.6rem; font-weight:700; }
+@media (max-width:600px){ .gu-eq{ font-size:1.4rem; } .gu-term,.gu-null{ padding:.2rem .35rem; } .gu-weg li{ font-size:1rem; } }
+@media (prefers-reduced-motion:no-preference){ .gu-term.is-neu{ animation:gu-neu .35s ease-out; } @keyframes gu-neu{ from{ transform:scale(.7); opacity:.3; } } }
