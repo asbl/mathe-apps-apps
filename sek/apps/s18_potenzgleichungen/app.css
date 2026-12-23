@@ -1,0 +1,15 @@
+/* S18 Potenzgleichungen – Anzeige (wie S16) */
+.s18-mat .eq {
+  font-size: 1.6em;
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  flex-wrap: wrap;
+  padding: .35em .5em;
+  background: #fff;
+  border: 2px solid var(--line, #c9c2b4);
+  border-radius: .5em;
+  width: fit-content;
+}
+.s18-mat .eq-op { font-weight: 700; }
+.s18-sol { margin-top: .5em; font-size: 1.3em; font-weight: 700; color: var(--ok, #1c7a3d); }
