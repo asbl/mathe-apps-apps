@@ -1,5 +1,6 @@
 /* A9 Vergleichen und Ordnen – App-Karte A9 in LERNAPPS.md.
-   Übungsformen: mehr · gleich · zeichen · paare · ordnung · ordnen · duell (zu zweit) · forscher · zuordnen
+   Übungsformen: mehr · gleich · zeichen · paare · ordnung · ordnen · bilden · duell (zu zweit) · forscher · zuordnen
+   Stufen 4–6 (Klasse 5, bis 1 000 000): zeichen, ordnen, bilden – angelehnt an die Förderidee „Zahlen vergleichen“, Aufgaben selbst formuliert.
    W-A9: Stufe 3 „bis 6 mit Bildern“ (vor Stufe 1): Bildmengen strukturiert und verstreut, Eins-zu-eins-Zuordnen durch Linien;
    Relationszeichen in Stufe 3 erst nach Freigabe (Manifest mode.freigabe: „Wer hat mehr?“ sicher). */
 (function (g) {
@@ -85,6 +86,47 @@
     return api;
   }
   const sign = (a, b) => (a < b ? '<' : a > b ? '>' : '=');
+
+  /* ---------- Stufen 4–6: große Zahlen (Klasse 5) ---------- */
+  const isBig = level => level >= 4;
+  const PLACE_DAT = ['Einern', 'Zehnern', 'Hundertern', 'Tausendern', 'Zehntausendern', 'Hunderttausendern'];
+  const digitsOf = n => String(n).split('').map(Number);
+  /** Zufallszahl mit len Stellen; zero = Wahrscheinlichkeit für eine 0 ab der zweiten Stelle */
+  const randNum = (rng, len, zero) => Number(range(0, len - 1).map(i => (i && rng.chance(zero) ? 0 : rng.int(1, 9))).join(''));
+  /** Zahlenpaar, bei dem typische Fehler auffallen: weniger Stellen mit größerer erster Ziffer, oder gleiche Länge mit
+      irreführenden Stellen rechts vom ersten Unterschied. */
+  function bigPair(level, rng, want) {
+    const len = level === 4 ? 3 : level === 5 ? rng.pick([4, 5]) : rng.pick([5, 6]), zero = level === 6 ? 0.5 : 0.35;
+    if (want === '=') { const n = randNum(rng, len, zero); return { lv: n, rv: n, kind: 'gleich' }; }
+    let small, large, kind;
+    if (rng.chance(level === 5 ? 0.5 : 0.35)) {
+      const long = level === 4 ? 3 : level === 5 ? 5 : 6, head = (first, n) => Number(String(first) + range(2, n).map(() => (rng.chance(zero) ? 0 : rng.int(0, 9))).join(''));
+      kind = 'anzahl'; small = head(rng.pick([8, 9]), long - 1); large = head(rng.int(1, 3), long);
+    } else {
+      const base = digitsOf(randNum(rng, len, zero)), p = rng.int(0, len - 1), lo = rng.int(p ? 0 : 1, 8), hi = rng.int(lo + 1, 9);
+      const tail = () => range(p + 1, len - 1).map(() => (rng.chance(zero) ? 0 : rng.int(0, 9))).join('');
+      const t = [tail(), tail()].sort();               // die kleinere Zahl bekommt den größeren Rest
+      const make = (x, rest) => Number(base.slice(0, p).join('') + x + rest);
+      kind = 'stelle'; small = make(lo, t[1]); large = make(hi, t[0]);
+    }
+    return want === '<' ? { lv: small, rv: large, kind } : { lv: large, rv: small, kind };
+  }
+  /** Schreibweise mit einer ungebündelten Stelle: 5200 → „4 T 12 H“ */
+  function placeText(v, rng) {
+    const p = digitsOf(v).reverse(), i = rng.pick(range(1, p.length - 1).filter(k => p[k] > 0));
+    p[i] -= 1; p[i - 1] += 10;
+    return p.map((x, k) => (x ? x + ' ' + LA.PLACES[k] : '')).filter(Boolean).reverse().join(' ');
+  }
+  /** erste Stelle von links (0 = Einer), an der sich zwei gleich lange Zahlen unterscheiden */
+  const diffPlace = (a, b) => { const x = digitsOf(a), y = digitsOf(b), i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? -1 : x.length - 1 - i; };
+  /** Stellentafel mit zwei Zahlen; mark = hervorgehobene Stelle (0 = Einer) */
+  function placeTable(a, b) {
+    const n = Math.max(String(a).length, String(b).length), cols = range(0, n - 1).reverse();
+    const row = v => { const p = digitsOf(v).reverse(); return h('tr', null, cols.map(k => h('td', { 'data-place': k, text: p[k] != null ? String(p[k]) : '' }))); };
+    const el = h('table', { class: 'a9-table', 'aria-label': 'Stellentafel' }, h('tbody', null, h('tr', null, cols.map(k => h('th', { 'data-place': k, text: LA.PLACES[k] }))), row(a), row(b)));
+    el.mark = () => { const places = String(a).length === String(b).length ? [diffPlace(a, b)] : range(Math.min(String(a).length, String(b).length), n - 1); el.querySelectorAll('[data-place]').forEach(c => c.classList.toggle('is-mark', places.includes(+c.dataset.place))); };
+    return el;
+  }
 
   /* ---------- Einstellung: Krokodilmaul ---------- */
   let forced = {};
@@ -184,6 +226,15 @@
   const zeichen = {
     generate(level, lp, rng) {
       const max = top(level), want = rng.pick(['<', '>', '=', '<', '>']);
+      if (isBig(level)) {
+        const { lv, rv, kind } = bigPair(level, rng, want), a = LA.fmt(lv), b = LA.fmt(rv), stellen = lp === 'Fuchs';
+        let l = a, r = b;
+        if (stellen) { if (rng.chance(0.5)) l = placeText(lv, rng); else r = placeText(rv, rng); }
+        const place = kind === 'stelle' ? diffPlace(lv, rv) : -1;
+        const v = { l, r, a, b, word: T('sign.' + want), na: String(lv).length, nb: String(rv).length, place: PLACE_DAT[place], x: place < 0 ? '' : digitsOf(lv).reverse()[place], y: place < 0 ? '' : digitsOf(rv).reverse()[place] };
+        return { key: 'ze' + l + '?' + r, kind, prompt: T('ze.p'), data: { l, r, lv, rv, big: true, stellen, table: lp === 'F', max: level, vars: v, pic: null }, answerType: 'component', solution: want,
+          hints: [hint(1, stellen ? 'ze.h1.stellen' : 'ze.h1.gross', v, {}), hint(2, stellen ? 'ze.h2.stellen' : kind === 'gleich' ? 'ze.h2' : 'ze.h2.' + kind, v, { show: true })], meta: { ab: 'I', competence: 'vergleichen' } };
+      }
       for (;;) {
         let l, r, lv, rv;
         if (lp === 'Fuchs' && !isPic(level)) { const x = rng.int(1, max - 1), y = rng.int(1, max - x), minus = rng.chance(0.4) && x > y; lv = minus ? x - y : x + y; l = x + (minus ? ' − ' : ' + ') + y; rv = want === '=' ? lv : rng.int(1, max); r = String(rv); if (rng.chance(0.5)) { [l, r] = [r, l]; [lv, rv] = [rv, lv]; } }
@@ -194,7 +245,12 @@
           hints: [hint(1, lp === 'Fuchs' ? 'ze.h1.gleich' : 'ze.h1', v, {}), hint(2, 'ze.h2', v, { show: true })], meta: { ab: 'I', competence: 'vergleichen' } };
       }
     },
-    check(task, ans) { const s = task.solution; return ans === s ? res(true) : res(false, s !== '=' && ans !== '=' && ans != null ? 'ZEICHEN_RICHTUNG' : undefined); },
+    check(task, ans) {
+      const s = task.solution, swapped = s !== '=' && ans !== '=' && ans != null;
+      if (ans === s) return res(true);
+      if (swapped && task.kind === 'anzahl' && !task.data.stellen) return res(false, 'STELLENZAHL', { tip: T('tip.anzahl') });
+      return res(false, swapped ? 'ZEICHEN_RICHTUNG' : undefined);
+    },
     brief: (ans, task) => task.data.l + ' ' + (ans || '?') + ' ' + task.data.r,
     solve: task => task.solution,
     label: task => task.data.l + ' ○ ' + task.data.r,
@@ -205,7 +261,9 @@
       cur.slot = h('span', { class: 'a9-slot', 'aria-label': 'Platz für das Zeichen' });
       // Profil F: kleine Türme neben den Zahlen (bis 10 stehend, bis 20 liegend darunter)
       const tl = h('div', { class: 'a9-help' }), tr = h('div', { class: 'a9-help' }), up = d.towers && d.max <= 10;
-      cur.wrap.append(h('div', { class: 'a9-compare' }, up ? tl : null, h('span', { class: 'a9-num', text: d.l }), cur.slot, h('span', { class: 'a9-num', text: d.r }), up ? tr : null));
+      cur.wrap.append(h('div', { class: 'a9-compare' + (d.big ? ' is-big' : '') }, up ? tl : null, h('span', { class: 'a9-num', text: d.l }), cur.slot, h('span', { class: 'a9-num', text: d.r }), up ? tr : null));
+      cur.table = d.big ? placeTable(d.lv, d.rv) : null;
+      if (d.table) cur.wrap.append(cur.table);       // Profil F sieht die Stellentafel von Anfang an, sonst erst mit Hilfe 2
       cur.signRow = h('div', { class: 'a9-signs', role: 'group', 'aria-label': T('ze.p') }); cur.wrap.append(cur.signRow);
       if (d.pic) { const box = h('div', { class: 'a9-help a9-pichelp' }); cur.wrap.insertBefore(box, cur.signRow); cur.p = picField(box, d.pic); }      // Stufe 3: oben so viele Bilder wie links, unten wie rechts
       if (up) { towers(tl, { heights: [d.lv], colors: [0], max: d.max, small: true }); towers(tr, { heights: [d.rv], colors: [1], max: d.max, small: true }); }
@@ -217,7 +275,11 @@
       cur.signRow.append(...cards);      // die Kärtchen liegen im Arbeitsbereich: dort ist Platz für die volle Größe
       return { mark: k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); }, retry: () => {}, solution: t => put(t.solution), lock: () => { cur.locked = true; cards.forEach(c => { c.disabled = true; }); } };
     },
-    applyHint(hi, task) { if ((hi.action || {}).show) cur.slot.replaceChildren(signCard(task.solution)); },
+    applyHint(hi, task) {
+      if (!(hi.action || {}).show) return;
+      cur.slot.replaceChildren(signCard(task.solution));
+      if (cur.table) { if (!cur.table.isConnected) cur.wrap.insertBefore(cur.table, cur.signRow); cur.table.mark(); }
+    },
     resultText: resultText('zeichen')
   };
 
@@ -288,16 +350,24 @@
      ===================================================================================================== */
   const ordnen = {
     generate(level, lp, rng) {
-      const n = lp === 'F' ? 3 : lp === 'S' ? 4 : 5, down = lp === 'Fuchs' && rng.chance(0.5), nums = rng.shuffle(range(level === 1 ? 0 : 5, top(level))).slice(0, n);
+      const n = lp === 'F' ? 3 : lp === 'S' ? 4 : 5, down = lp === 'Fuchs' && rng.chance(0.5), nums = isBig(level) ? bigList(level, n, rng) : rng.shuffle(range(level === 1 ? 0 : 5, top(level))).slice(0, n);
       const sol = nums.slice().sort((a, b) => (down ? b - a : a - b));
       if (nums.every((x, i) => x === sol[i])) nums.reverse();                 // nicht schon geordnet zeigen
-      const v = { list: sol.join(', ') };
-      return { key: 'on' + (down ? 'd' : 'u') + nums.join('.'), prompt: T(down ? 'on.p.ab' : 'on.p.auf'), data: { nums, down, vars: v }, answerType: 'component', solution: sol, hints: [hint(1, down ? 'on.h1.ab' : 'on.h1.auf', v, {}), hint(2, 'on.h2', v, { show: true })], meta: { ab: 'I', competence: 'ordnen' } };
+      const v = { list: sol.map(x => LA.fmt(x)).join(', ') };
+      return { key: 'on' + (down ? 'd' : 'u') + nums.join('.'), prompt: T(down ? 'on.p.ab' : 'on.p.auf'), data: { nums, down, big: isBig(level), vars: v }, answerType: 'component', solution: sol, hints: [hint(1, isBig(level) ? 'on.h1.gross' : down ? 'on.h1.ab' : 'on.h1.auf', v, {}), hint(2, 'on.h2', v, { show: true })], meta: { ab: 'I', competence: 'ordnen' } };
     },
-    check(task, ans) { const s = task.solution; return ans.length === s.length && ans.every((x, i) => x === s[i]) ? res(true) : res(false, ans.length === s.length && ans.every((x, i) => x === s[s.length - 1 - i]) ? 'ZEICHEN_RICHTUNG' : undefined); },
-    brief: ans => (ans.length ? ans.join(', ') : 'nichts geordnet'),
+    check(task, ans) {
+      const s = task.solution, same = list => ans.length === list.length && ans.every((x, i) => x === list[i]);
+      if (same(s)) return res(true);
+      if (same(s.slice().reverse())) return res(false, 'ZEICHEN_RICHTUNG');
+      // wie Wörter im Lexikon geordnet: nur die ersten Ziffern verglichen, die Stellenzahl übersehen
+      const lex = s.map(String).sort().map(Number); if (task.data.down) lex.reverse();
+      if (task.data.big && same(lex)) return res(false, 'STELLENZAHL', { tip: T('tip.anzahl') });
+      return res(false);
+    },
+    brief: ans => (ans.length ? ans.map(x => LA.fmt(x)).join(', ') : 'nichts geordnet'),
     solve: task => task.solution.slice(),
-    label: task => 'Ordnen (' + (task.data.down ? 'absteigend' : 'aufsteigend') + '): ' + task.data.nums.join(', '),
+    label: task => 'Ordnen (' + (task.data.down ? 'absteigend' : 'aufsteigend') + '): ' + task.data.nums.map(x => LA.fmt(x)).join(', '),
     praise: task => T('on.ok', task.data.vars),
     render(stage, task, ctx) {
       const d = task.data;
@@ -305,15 +375,77 @@
       cur.seq = [];
       const pool = h('div', { class: 'a9-pool', role: 'group', 'aria-label': 'Zahlenkarten' }), row = h('div', { class: 'a9-row', role: 'group', 'aria-label': 'Deine Reihenfolge' }), back = h('button', { type: 'button', class: 'btn a9-back', text: T('back'), onclick: () => { if (cur.locked || !cur.seq.length) return; cur.seq.pop(); cur.draw(); } });
       cur.draw = () => {
-        pool.replaceChildren(...d.nums.map(x => h('button', { type: 'button', class: 'btn a9-card', text: String(x), disabled: cur.locked || cur.seq.includes(x), onclick: () => { if (cur.locked) return; cur.seq.push(x); cur.draw(); } })));
-        row.replaceChildren(...d.nums.map((_, i) => h('span', { class: 'a9-place' + (cur.seq[i] != null ? ' is-set' : ''), text: cur.seq[i] != null ? String(cur.seq[i]) : '' })));
+        pool.replaceChildren(...d.nums.map(x => h('button', { type: 'button', class: 'btn a9-card', text: LA.fmt(x), disabled: cur.locked || cur.seq.includes(x), onclick: () => { if (cur.locked) return; cur.seq.push(x); cur.draw(); } })));
+        row.replaceChildren(...d.nums.map((_, i) => h('span', { class: 'a9-place' + (cur.seq[i] != null ? ' is-set' : ''), text: cur.seq[i] != null ? LA.fmt(cur.seq[i]) : '' })));
         back.disabled = cur.locked || !cur.seq.length; LA.app.seq = cur.seq.slice();
       };
+      if (d.big) { pool.classList.add('is-big'); row.classList.add('is-big'); }
       cur.wrap.append(pool, row, back); cur.draw();
     },
     input: (entry, task, submit) => doneInput(entry, submit, () => cur.seq.slice(), () => cur.draw()),
     applyHint(hi, task) { if ((hi.action || {}).show) { cur.seq = task.solution.slice(); cur.locked = true; cur.draw(); } },
     resultText: resultText('ordnen')
+  };
+  /** große Zahlen aus wenigen Ziffern, zum Teil eine Stelle kürzer: sie sehen sich ähnlich */
+  function bigList(level, n, rng) {
+    const len = level === 4 ? 3 : level === 5 ? 5 : 6, set = rng.shuffle(range(1, 9)).slice(0, 3), out = [];
+    while (out.length < n) {
+      const l = rng.chance(0.3) ? len - 1 : len, x = Number(range(0, l - 1).map(i => rng.pick(i ? set.concat(0) : set)).join(''));
+      if (!out.includes(x)) out.push(x);
+    }
+    return out;
+  }
+
+  /* ---------- Zahlen bilden: aus Ziffernkarten eine gesuchte Zahl legen (Stufen 4–6) ---------- */
+  const ASK = { max: 'größte', min: 'kleinste', max2: 'zweitgrößte', min2: 'zweitkleinste' };
+  const CARDS = { 4: { F: 3, S: 3, Fuchs: 3 }, 5: { F: 3, S: 4, Fuchs: 5 }, 6: { F: 3, S: 5, Fuchs: 6 } };
+  function extreme(digits, ask) {
+    const s = digits.slice().sort((a, b) => (ask.startsWith('max') ? b - a : a - b));
+    if (s[0] === 0) { s[0] = s[1]; s[1] = 0; }                                   // keine 0 an den Anfang
+    if (ask.endsWith('2')) { const n = s.length; [s[n - 2], s[n - 1]] = [s[n - 1], s[n - 2]]; }   // alle Ziffern verschieden: die letzten zwei tauschen
+    return s;
+  }
+  const bilden = {
+    generate(level, lp, rng) {
+      const count = CARDS[level][lp], zero = lp === 'Fuchs' || (lp === 'S' && rng.chance(0.4));
+      const ask = rng.pick(lp === 'Fuchs' ? ['max', 'min', 'max2', 'min2', 'max2', 'min2'] : ['max', 'min']);
+      const digits = rng.shuffle((zero ? [0] : []).concat(rng.shuffle(range(1, 9)).slice(0, zero ? count - 1 : count)));
+      const sol = extreme(digits, ask);
+      if (digits.every((x, i) => x === sol[i])) digits.reverse();                 // nicht schon fertig hinlegen
+      const v = { adj: ASK[ask], n: LA.fmt(Number(sol.join(''))) };
+      const h1 = ask.endsWith('2') ? 'bi.h1.zweit' : ask === 'max' ? 'bi.h1.max' : zero ? 'bi.h1.null' : 'bi.h1.min';
+      return { key: 'bi' + ask + digits.join(''), kind: ask, prompt: T('bi.p', v), data: { digits, ask, vars: v }, answerType: 'component', solution: sol,
+        hints: [hint(1, h1, v, {}), hint(2, 'bi.h2', v, { show: true })], meta: { ab: 'II', competence: 'ordnen' } };
+    },
+    check(task, ans) {
+      const d = task.data, same = list => ans.length === list.length && ans.every((x, i) => x === list[i]);
+      if (same(task.solution)) return res(true);
+      if (ans.length < d.digits.length) return res(false);
+      if (ans[0] === 0) return res(false, 'NULL_VORN', { tip: T('tip.null') });
+      const other = { max: 'min', min: 'max' }[d.ask];
+      if (other && same(extreme(d.digits, other))) return res(false, 'GROSS_KLEIN', { tip: T('tip.' + d.ask) });
+      return res(false);
+    },
+    brief: ans => (ans.length ? LA.fmt(ans.join('')) : 'nichts gelegt'),
+    solve: task => task.solution.slice(),
+    label: task => 'Zahl bilden (' + task.data.vars.adj + ') aus ' + task.data.digits.join(', '),
+    praise: task => T('bi.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.seq = [];                                   // Positionen der gelegten Karten
+      const pool = h('div', { class: 'a9-pool', role: 'group', 'aria-label': 'Ziffernkarten' }), row = h('div', { class: 'a9-row is-digits', role: 'group', 'aria-label': 'Deine Zahl' }), back = h('button', { type: 'button', class: 'btn a9-back', text: T('back'), onclick: () => { if (cur.locked || !cur.seq.length) return; cur.seq.pop(); cur.draw(); } });
+      cur.draw = () => {
+        pool.replaceChildren(...d.digits.map((x, i) => h('button', { type: 'button', class: 'btn a9-card', text: String(x), disabled: cur.locked || cur.seq.includes(i), onclick: () => { if (cur.locked) return; cur.seq.push(i); cur.draw(); } })));
+        row.replaceChildren(...d.digits.map((_, k) => h('span', { class: 'a9-place' + (cur.seq[k] != null ? ' is-set' : ''), text: cur.seq[k] != null ? String(d.digits[cur.seq[k]]) : '' })));
+        back.disabled = cur.locked || !cur.seq.length;
+      };
+      cur.wrap.append(pool, row, back); cur.draw();
+      cur.get = () => cur.seq.map(i => d.digits[i]);
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => cur.get(), () => cur.draw()),
+    applyHint(hi, task) { if ((hi.action || {}).show) { const used = []; cur.seq = task.solution.map(x => { const i = task.data.digits.findIndex((y, k) => y === x && !used.includes(k)); used.push(i); return i; }); cur.locked = true; cur.draw(); } },
+    resultText: resultText('bilden')
   };
 
   /* =====================================================================================================
@@ -442,6 +574,6 @@
 
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
-    modes: { mehr, gleich, zeichen, paare, ordnung, ordnen, duell: { free: duell }, forscher, zuordnen }, sign, signSvg, PICS
+    modes: { mehr, gleich, zeichen, paare, ordnung, ordnen, bilden, duell: { free: duell }, forscher, zuordnen }, sign, signSvg, PICS
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

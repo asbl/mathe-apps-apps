@@ -17,6 +17,11 @@ const texts = require('./texts.json');
 const cmp = (a, b) => (a < b ? '<' : a > b ? '>' : '=');
 const evenBy = n => { let pairs = 0, rest = n; while (rest >= 2) { rest -= 2; pairs++; } return { even: rest === 0, pairs }; };      // gerade über Paarbildung
 const lim = level => (level === 1 ? 10 : level === 3 ? 6 : 20);
+const ZR = { 4: 1000, 5: 100000, 6: 1000000 };
+const num = s => Number(String(s).replace(/\s/g, ''));
+/* „4 T 12 H“ → 5200 */
+const places = s => (/[A-Z]/.test(s) ? [...s.matchAll(/(\d+) (HT|ZT|T|H|Z|E)/g)].reduce((sum, m) => sum + +m[1] * 10 ** ['E', 'Z', 'H', 'T', 'ZT', 'HT'].indexOf(m[2]), 0) : num(s));
+const perms = a => (a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.filter((_, k) => k !== i)).map(p => [x, ...p])));
 const PL = Object.fromEntries(A.PICS);
 /* W-A9, Stufe 3: zwei Bildmengen 2 bis 6 mit verschiedenen Gegenständen */
 const picOk = d => { int(d.a, 2, 6); int(d.b, 2, 6); assert.ok(PL[d.pa] && PL[d.pb] && d.pa !== d.pb, 'zwei verschiedene Bilder'); assert.ok(manifest.symbole.includes(d.pa) && manifest.symbole.includes(d.pb)); };
@@ -46,7 +51,17 @@ const VERIFY = {
     return 'd' + Math.abs(d.a - d.b) + (d.a > d.b ? 'a' : 'b');      // Klasse: Unterschied und welcher Turm höher ist
   },
   zeichen(t, level, lp) {
-    const d = t.data; if (level === 3) { assert.ok(d.pic && d.pic.a === d.lv && d.pic.b === d.rv, 'Bilder passen zu den Zahlen'); int(d.lv, 1, 6); int(d.rv, 1, 6); assert.ok(/^\d+$/.test(d.l + d.r)); assert.strictEqual(t.solution, cmp(d.lv, d.rv)); return t.solution + (d.lv + d.rv) % 2; }
+    const d = t.data;
+    if (level >= 4) {
+      int(d.lv, 10, ZR[level] - 1); int(d.rv, 10, ZR[level] - 1); assert.strictEqual(places(d.l), d.lv); assert.strictEqual(places(d.r), d.rv); assert.strictEqual(t.solution, cmp(d.lv, d.rv));
+      assert.strictEqual(/[A-Z]/.test(d.l + d.r), lp === 'Fuchs'); assert.strictEqual(d.table, lp === 'F');
+      assert.strictEqual(t.kind === 'gleich', d.lv === d.rv);
+      if (t.kind === 'anzahl') { const [s, l] = [d.lv, d.rv].sort((a, b) => a - b).map(String); assert.ok(l.length === s.length + 1 && s[0] > l[0], 'kürzere Zahl beginnt größer'); }
+      if (t.kind === 'stelle') assert.strictEqual(String(d.lv).length, String(d.rv).length);
+      for (const s of ['<', '>', '=']) { const r = M.zeichen.check(t, s); assert.strictEqual(r.ok, s === t.solution); if (!r.ok) assert.strictEqual(r.errorCode, t.solution !== '=' && s !== '=' ? (t.kind === 'anzahl' && lp !== 'Fuchs' ? 'STELLENZAHL' : 'ZEICHEN_RICHTUNG') : undefined); }
+      assert.ok(t.hints[1].text.includes(texts['sign.' + t.solution]));
+      return t.solution + (d.lv + d.rv) % 2;
+    } if (level === 3) { assert.ok(d.pic && d.pic.a === d.lv && d.pic.b === d.rv, 'Bilder passen zu den Zahlen'); int(d.lv, 1, 6); int(d.rv, 1, 6); assert.ok(/^\d+$/.test(d.l + d.r)); assert.strictEqual(t.solution, cmp(d.lv, d.rv)); return t.solution + (d.lv + d.rv) % 2; }
     assert.strictEqual(evalTerm(d.l), d.lv); assert.strictEqual(evalTerm(d.r), d.rv); int(d.lv, 0, lim(level)); int(d.rv, 0, lim(level));
     assert.strictEqual(t.solution, cmp(d.lv, d.rv)); if (lp === 'Fuchs') assert.ok(/[+−]/.test(d.l + d.r), 'Fuchs: mit Rechnung'); else assert.ok(/^\d+$/.test(d.l) && /^\d+$/.test(d.r));
     for (const s of ['<', '>', '=']) { const r = M.zeichen.check(t, s); assert.strictEqual(r.ok, s === t.solution); if (!r.ok) assert.strictEqual(r.errorCode, t.solution !== '=' && s !== '=' ? 'ZEICHEN_RICHTUNG' : undefined); }
@@ -70,11 +85,22 @@ const VERIFY = {
     return d.kind[0] + d.k;
   },
   ordnen(t, level, lp) {
-    const d = t.data; assert.strictEqual(d.nums.length, { F: 3, S: 4, Fuchs: 5 }[lp]); assert.strictEqual(new Set(d.nums).size, d.nums.length); for (const x of d.nums) int(x, level === 1 ? 0 : 5, lim(level));
+    const d = t.data; assert.strictEqual(d.nums.length, { F: 3, S: 4, Fuchs: 5 }[lp]); assert.strictEqual(new Set(d.nums).size, d.nums.length); for (const x of d.nums) int(x, level >= 4 ? 10 : level === 1 ? 0 : 5, level >= 4 ? ZR[level] - 1 : lim(level));
     const want = d.nums.slice().sort((a, b) => a - b); if (d.down) want.reverse(); assert.deepStrictEqual(t.solution, want); assert.ok(lp === 'Fuchs' || !d.down);
     assert.notDeepStrictEqual(d.nums, want, 'die Karten liegen nicht schon geordnet'); assert.strictEqual(M.ordnen.check(t, want.slice().reverse()).errorCode, 'ZEICHEN_RICHTUNG'); assert.ok(!M.ordnen.check(t, want.slice(1)).ok);
     assert.ok(t.prompt.includes(d.down ? 'größte' : 'kleinste'));
     return (d.down ? 'ab' : 'auf') + want.reduce((s, x) => s + x, 0) % 5;      // Klasse: Richtung und Summe der Karten (Rest bei 5)
+  },
+  bilden(t, level, lp) {
+    const d = t.data, n = d.digits.length; assert.strictEqual(n, { 4: [3, 3, 3], 5: [3, 4, 5], 6: [3, 5, 6] }[level][['F', 'S', 'Fuchs'].indexOf(lp)]); assert.strictEqual(new Set(d.digits).size, n);
+    if (lp === 'F') assert.ok(!d.digits.includes(0)); if (lp === 'Fuchs') assert.ok(d.digits.includes(0)); else assert.ok(!d.ask.endsWith('2'));
+    const all = perms(d.digits).filter(p => p[0] !== 0).map(p => Number(p.join(''))).sort((a, b) => a - b);            // alle möglichen Zahlen
+    const want = { min: all[0], min2: all[1], max: all[all.length - 1], max2: all[all.length - 2] }[d.ask];
+    assert.strictEqual(Number(t.solution.join('')), want); assert.notDeepStrictEqual(d.digits, t.solution); assert.ok(want < ZR[level]);
+    assert.ok(!M.bilden.check(t, t.solution.slice(1)).ok);
+    if (d.digits.includes(0)) assert.strictEqual(M.bilden.check(t, [0, ...d.digits.filter(x => x)]).errorCode, 'NULL_VORN');
+    if (d.ask === 'max' || d.ask === 'min') assert.strictEqual(M.bilden.check(t, String(all[d.ask === 'max' ? 0 : all.length - 1]).split('').map(Number)).errorCode, 'GROSS_KLEIN');
+    return d.ask + d.digits.reduce((s, x) => s + x, 0) % 3;
   },
   zuordnen(t, level) {
     const d = t.data, k = Math.min(d.a, d.b); picOk(d); assert.strictEqual(t.solution, k);
@@ -98,7 +124,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { zuordnen: 'vergleichen', mehr: 'vergleichen', gleich: 'vergleichen', zeichen: 'vergleichen', paare: 'gerade', ordnung: 'ordnungszahl', ordnen: 'ordnen', forscher: 'forschen' };
+const COMP = { zuordnen: 'vergleichen', mehr: 'vergleichen', gleich: 'vergleichen', zeichen: 'vergleichen', paare: 'gerade', ordnung: 'ordnungszahl', ordnen: 'ordnen', bilden: 'ordnen', forscher: 'forschen' };
 const LIMIT = { gleich: 0.36, zeichen: 0.36 };
 const pools = {};
 
@@ -149,8 +175,14 @@ test('Runden: keine Wiederholung derselben Aufgabe, solange der Vorrat reicht', 
 test('Zeichen und Vergleich; Fehlercodes', () => {
   for (let a = 0; a <= 20; a++) for (let b = 0; b <= 20; b++) { assert.strictEqual(A.sign(a, b), cmp(a, b)); assert.strictEqual(TW.sign(a, b), cmp(a, b)); }
   for (let n = 0; n <= 20; n++) assert.strictEqual(evenBy(n).even, n % 2 === 0);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['ZEICHEN_RICHTUNG', 'GERADE_UNGERADE', 'ORDNUNG_KARDINAL'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['ZEICHEN_RICHTUNG', 'GERADE_UNGERADE', 'ORDNUNG_KARDINAL', 'STELLENZAHL', 'NULL_VORN', 'GROSS_KLEIN'].includes(c));
   assert.strictEqual(manifest.settings.krokodil, false, 'Krokodilmaul ist in der Voreinstellung aus');
+});
+
+test('Stufen 4–6: Stellenzahl übersehen wird beim Ordnen erkannt', () => {
+  const t = { solution: [950, 1200, 3000], data: { down: false, big: true } };
+  assert.strictEqual(M.ordnen.check(t, [1200, 3000, 950]).errorCode, 'STELLENZAHL');
+  assert.strictEqual(M.ordnen.check(t, [3000, 1200, 950]).errorCode, 'ZEICHEN_RICHTUNG');
 });
 
 test('Forscher: fünf Aufgabenarten', () => {

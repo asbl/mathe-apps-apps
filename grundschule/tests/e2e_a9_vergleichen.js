@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Wer hat mehr?', 'Gleich viele machen', 'Zeichen setzen', 'Paare bilden: gerade oder ungerade', 'Wer steht wo?', 'Zahlen ordnen', 'Turm-Duell', 'Linien ziehen'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Wer hat mehr?', 'Gleich viele machen', 'Zeichen setzen', 'Paare bilden: gerade oder ungerade', 'Wer steht wo?', 'Zahlen ordnen', 'Zahlen bilden', 'Turm-Duell', 'Linien ziehen'], 'Standard: 9 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Zahlen-Fuchs'), 'Fuchs: Zahlen-Fuchs');
@@ -138,6 +138,43 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'ordnen_fertig');
   await done(page);
   eq(await bubble(page), `Richtig geordnet: ${t.solution.join(', ')}.`, 'geordnet');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Stufen 4–6: große Zahlen');
+  t = await seek(page, '?embed=1&profil=S&modus=zeichen&stufe=5', x => x.data.lv !== x.data.rv && String(x.data.lv).length !== String(x.data.rv).length);
+  await signBtn(page, t.solution === '<' ? '>' : '<').click();
+  eq(await errs(page), ['STELLENZAHL'], 'Stellenzahl übersehen');
+  // die Sek-Engine zeigt den eigenen Tipp (check.tip), die Grundschul-Engine den Standardsatz
+  ok(['Zähle zuerst, wie viele Stellen jede Zahl hat.', AGAIN].includes(await bubble(page)), 'Rückmeldung: ' + await bubble(page));
+  await signBtn(page, t.solution).click();
+  ok((await bubble(page)).startsWith('Richtig.'), 'große Zahlen verglichen: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=F&modus=zeichen&stufe=6', x => x.solution !== '=');
+  eq(await page.locator('.a9-table tr').count(), 3, 'Profil F: Stellentafel');
+  if (full) await shotAll(page, 'gross_zeichen');
+  const bad = t.solution === '<' ? '>' : '<';
+  for (let i = 0; i < 3; i++) await signBtn(page, bad).click();
+  ok(await page.locator('.a9-table .is-mark').count() >= 2, 'Hilfe 2 markiert die entscheidende Stelle');
+  t = await seek(page, '?embed=1&profil=Fuchs&modus=zeichen&stufe=4', x => x.solution !== '=');
+  if (full) await shotAll(page, 'gross_stellen');
+  await signBtn(page, t.solution).click();
+  ok((await bubble(page)).startsWith('Richtig.'), 'Stellenwerte verglichen: ' + await bubble(page));
+  await start(page, '?embed=1&profil=Fuchs&modus=ordnen&stufe=6&seed=4');
+  t = await task(page);
+  if (full) await shotAll(page, 'gross_ordnen');
+  for (const x of t.solution) await page.locator('.a9-pool .a9-card').nth(t.data.nums.indexOf(x)).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig geordnet'), 'sieben Stellen geordnet');
+  t = await seek(page, '?embed=1&profil=Fuchs&modus=bilden&stufe=6', x => x.data.ask === 'min2');
+  const card = x => page.locator('.a9-pool .a9-card', { hasText: new RegExp('^' + x + '$') }).click();
+  for (const x of [0, ...t.data.digits.filter(x => x)]) await card(x);
+  if (full) await shotAll(page, 'gross_bilden');
+  await done(page);
+  eq(await errs(page), ['NULL_VORN'], '0 vorn');
+  ok(['Eine Zahl beginnt nicht mit 0.', AGAIN].includes(await bubble(page)), 'Rückmeldung: ' + await bubble(page));
+  for (let i = 0; i < 6; i++) await page.locator('.a9-back').click();
+  for (const x of t.solution) await card(x);
+  await done(page);
+  ok((await bubble(page)).includes('zweitkleinste'), 'Zahl gebildet: ' + await bubble(page));
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('8 Zahlen-Fuchs');
