@@ -1,5 +1,5 @@
 /* node apps/s23_pruefung_teil_a/tasks.test.js – Aufbau des Bogens, Bewertung, Texte je App, Wiederherstellung aus der Startzahl.
-   Die Aufgaben selbst prüfen die Tests von S19, S21 und S22. */
+   Die Aufgaben selbst prüfen die Tests von S19, S21, S22 und S24. */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -42,17 +42,19 @@ for (const kurs of [1, 2]) test(`Kurs ${kurs}: Aufbau, je 5 BE, Musterlösungen,
         const m = modusVon(t);
         assert.ok(m.check(t.task, t.task.solution).ok, t.task.key);
         for (const x of [t.task.prompt, ...t.task.hints.map(h => h.text), m.label(t.task)]) assert.ok(!leer.test(x), t.task.key + ': ' + x);
-        const w = anzeige(t, t.task.solution); assert.ok(w.formel ? /=|Q\(/.test(w.formel) : !/undefined|NaN|object/.test(w), JSON.stringify(w));
+        const w = anzeige(t, t.task.solution); assert.ok(w.formel ? /=|Q\(|\^/.test(w.formel) : !/undefined|NaN|object/.test(w), JSON.stringify(w));
       });
     }
   }
   assert.ok(kennungen.size > 145, 'verschiedene Bögen');
+  const themen = new Set(Array.from({ length: 40 }, (_, s) => bogen(kurs, s).filter(a => a.gebiet === 'stochastik').map(a => a.teile[0].app)).flat());
+  assert.strictEqual(themen.size, 2, 'Baumdiagramm und Binomialverteilung wechseln sich ab');
 });
 test('gleiche Startzahl, gleicher Bogen (Fortsetzen nach dem Neuladen)', () => {
   for (const kurs of [1, 2]) { assert.strictEqual(JSON.stringify(bogen(kurs, 77)), JSON.stringify(bogen(kurs, 77))); assert.notStrictEqual(kennung(bogen(kurs, 77)), kennung(bogen(kurs, 78))); }
 });
 test('Rückmeldungen kommen aus der richtigen App, danach gelten wieder die eigenen Texte', () => {
-  const t = bogen(1, 3).find(a => a.gebiet === 'stochastik').teile.find(x => x.modus === 'ausfuellen' || x.modus === 'rechnen');
+  const t = Array.from({ length: 20 }, (_, s) => bogen(1, s)).flat().flatMap(a => a.teile).find(x => x.modus === 'ausfuellen' || x.modus === 'rechnen');
   const c = mitTexten(t.app, () => modusVon(t).check(t.task, t.modus === 'ausfuellen' ? ['9', '9', '9', '9', '9', '9'] : '9'));
   assert.strictEqual(c.tip, LA.teile[t.app].texts['tip.PROZENT']);
   assert.strictEqual(LA.t('pa.abgeben'), 'Abgeben');
@@ -60,6 +62,8 @@ test('Rückmeldungen kommen aus der richtigen App, danach gelten wieder die eige
 test('Antworten lesbar', () => {
   const z = (modus, a) => anzeige({ modus }, a);
   assert.strictEqual(z('tangente', { m: '9', b: '-52' }).formel, 'y=9\\cdot x-52'); assert.strictEqual(z('steigung', 'm = -9'), 'm = −9'); assert.strictEqual(z('steigung', -9), 'm = −9'); assert.strictEqual(z('flaeche', 12.5), 'A = 12,5');
+  const s24 = (modus, art, a) => anzeige({ app: 's24_binomialverteilung', modus, task: { data: { art } } }, a);
+  assert.strictEqual(s24('kterm', 'genau', ['10', '3', '0,4', '3', '0,6', '7']).formel, '\\binom{10}{3}\\cdot 0{,}4^{3}\\cdot 0{,}6^{7}'); assert.strictEqual(s24('kenn', 'pn', ['0,2', '25']), 'p = 0,2 und n = 25'); assert.strictEqual(s24('ablesen', 'intervall', ['0,34']), 'P ≈ 0,34');
   assert.strictEqual(z('punkt', ['1', '−2', '0']), 'Q(1 | −2 | 0)'); assert.strictEqual(z('rechnen', undefined), 'keine Antwort');
 });
 console.log(n + ' Tests bestanden (S23 Probeprüfung Teil A).');

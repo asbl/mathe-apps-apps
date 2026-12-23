@@ -7,17 +7,17 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v, i) => LA.t(k, v, i), h = (...a) => LA.h(...a);
-  const GEBIET = { analysis: 's19_tangenten', geometrie: 's22_punkt_gerade', stochastik: 's21_baumdiagramm' };
-  /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: [[Gebiet, Nummer der Aufgabenart]] };
-     „neu“ heißt: die Art, die im Pflichtblock nicht vorkam */
+  const GEBIET = { analysis: ['s19_tangenten'], geometrie: ['s22_punkt_gerade'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung'] };
+  /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: Sachgebiete }.
+     Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. */
   const KURSE = {
     1: { minuten: 100, gesamt: 80, bloecke: [
-      { wahl: 0, niveau: 1, plaetze: [['analysis', 'zufall'], ['geometrie', 'zufall'], ['stochastik', 'zufall']] },
-      { wahl: 1, niveau: 1, plaetze: [['analysis', 'neu'], ['geometrie', 'neu'], ['stochastik', 'neu']] },
-      { wahl: 1, niveau: 2, plaetze: [['analysis', 0], ['geometrie', 0], ['stochastik', 0]] }] },
+      { wahl: 0, niveau: 1, plaetze: ['analysis', 'geometrie', 'stochastik'] },
+      { wahl: 1, niveau: 1, plaetze: ['analysis', 'geometrie', 'stochastik'] },
+      { wahl: 1, niveau: 2, plaetze: ['analysis', 'geometrie', 'stochastik'] }] },
     2: { minuten: 110, gesamt: 100, bloecke: [
-      { wahl: 0, niveau: 1, plaetze: [['analysis', 0], ['analysis', 1], ['geometrie', 'zufall'], ['stochastik', 'zufall']] },
-      { wahl: 2, niveau: 2, plaetze: [['analysis', 0], ['analysis', 1], ['geometrie', 0], ['geometrie', 1], ['stochastik', 0], ['stochastik', 1]] }] }
+      { wahl: 0, niveau: 1, plaetze: ['analysis', 'analysis', 'geometrie', 'stochastik'] },
+      { wahl: 2, niveau: 2, plaetze: ['analysis', 'analysis', 'geometrie', 'geometrie', 'stochastik', 'stochastik'] }] }
   };
   const VERSION = 1, BE = 5;
 
@@ -29,13 +29,11 @@
 
   /** Bogen zu Kurs und Startzahl: [{ nr, block, gebiet, teile: [{ app, modus, stufe, be, task }] }] */
   function bogen(kurs, seed) {
-    const rng = LA.rng.mulberry32(LA.rng.seedFrom('pruefung:' + kurs + ':' + seed)), benutzt = {}, out = [];
-    KURSE[kurs].bloecke.forEach((b, block) => b.plaetze.forEach(([gebiet, art]) => {
-      const app = GEBIET[gebiet], arten = LA.teile[app].app.pruefung[b.niveau];
-      let i = art === 'zufall' ? rng.int(0, arten.length - 1) : art;
-      if (art === 'neu') i = arten.findIndex((_, k) => k !== benutzt[gebiet]);
-      if (!block) benutzt[gebiet] = i;
-      out.push({ nr: out.length + 1, block, gebiet, teile: mitTexten(app, () => arten[i](rng)).map(t => Object.assign(t, { app })) });
+    const rng = LA.rng.mulberry32(LA.rng.seedFrom('pruefung:' + kurs + ':' + seed)), vorrat = {}, out = [];
+    KURSE[kurs].bloecke.forEach((b, block) => b.plaetze.forEach(gebiet => {
+      const v = vorrat[gebiet + b.niveau] = vorrat[gebiet + b.niveau] || rng.shuffle(GEBIET[gebiet].flatMap(app => LA.teile[app].app.pruefung[b.niveau].map(bau => ({ app, bau }))));
+      const { app, bau } = v.pop();
+      out.push({ nr: out.length + 1, block, gebiet, teile: mitTexten(app, () => bau(rng)).map(t => Object.assign(t, { app })) });
     }));
     return out;
   }
@@ -48,6 +46,13 @@
   function anzeige(t, a) {
     if (a === undefined) return T('pa.offen');
     const name = (n, w) => (String(w).startsWith(n + ' =') ? String(w).replace('-', '−') : n + ' = ' + String(w).replace('-', '−').replace('.', ','));
+    if (t.app === 's24_binomialverteilung' && Array.isArray(a)) {
+      const d = t.task.data, z = a.map(x => zahlTex(x).replace(',', '{,}'));
+      if (t.modus === 'ablesen') return 'P ≈ ' + a[0];
+      if (t.modus === 'mup') return 'μ = ' + a[0] + ',  p = ' + a[1];
+      if (t.modus === 'kenn') return { ms: 'μ = # und σ = #', pn: 'p = # und n = #', n: 'n = #', p: 'p = #' }[d.art].replace(/#/g, (_, i, s) => a[s.slice(0, i).split('#').length - 1]);
+      return formel(d.art === 'genau' ? `\\binom{${z[0]}}{${z[1]}}\\cdot ${z[2]}^{${z[3]}}\\cdot ${z[4]}^{${z[5]}}` : (d.art === 'mind1' ? '1-' : '') + `${z[0]}^{${z[1]}}`);
+    }
     switch (t.modus) {
       case 'ableiten': return formel("f'(x)=" + a);
       case 'tangente': return formel(('y=' + zahlTex(a.m) + '\\cdot x+' + zahlTex(a.b)).replace('+-', '-'));
@@ -208,7 +213,7 @@
     function ergebnis(erg, sum, r) {
       const ext = LA.ext.resultActions({ shell, summary: sum, round: r, locked: !!p.lock }), frei = !p.lock && !LA.data.build.scorm;      // Links nur, wo die Nachbar-Apps erreichbar sind
       const zeile = z => {
-        const art = z.ans === undefined ? 'offen' : z.ok ? 'ok' : 'falsch', ziel = LA.teile[z.t.app].app.modes[z.t.modus] ? z.t.modus : 'tangente';
+        const art = z.ans === undefined ? 'offen' : z.ok ? 'ok' : 'falsch', ziel = LA.teile[z.t.app].app.modes[z.t.modus] ? z.t.modus : { flaeche: 'tangente', mup: 'aufgabe', kterm: 'term' }[z.t.modus];
         return h('li', { class: 'pa-erg is-' + art }, h('span', { class: 'pa-was' }, h('b', { text: z.a.nr + ' ' + 'ab'[z.i] + ')  ' + T('pa.von', { k: z.ok ? z.t.be : 0, n: z.t.be }) }), h('span', { text: T('pa.g.' + z.a.gebiet) })),
           h('button', { type: 'button', class: 'btn btn-small', text: T('pa.ansehen'), 'aria-label': T('pa.ansehen.nr', { n: z.a.nr + ' ' + 'ab'[z.i] }), onclick: () => ansehen(z, erg, sum, r) }),
           frei && !z.ok ? h('a', { class: 'btn btn-small', href: `${z.t.app}.html?modus=${ziel}&stufe=${z.t.stufe}`, text: T('pa.ueben') }) : null);

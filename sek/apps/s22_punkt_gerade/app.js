@@ -22,12 +22,7 @@
   const pkt = (n, p) => n + '(' + p.map(num).join('\u00a0|\u00a0') + ')';
   const vek = a => '(' + a.map(num).join('; ') + ')';                       // nur für Texte (Hilfe, Lehrkraftansicht)
   const gText = (d, n) => (n || 'g') + ': x = ' + vek(d.A) + ' + r · ' + vek(d.u);
-  function lies(s) {
-    const teile = String(s).split('/');
-    if (teile.length > 2 || !teile.every(t => /^−?\d+(,\d+)?$/.test(t))) return NaN;
-    const [z, n] = teile.map(t => Number(t.replace(M, '-').replace(',', '.')));
-    return teile.length === 2 ? (n ? z / n : NaN) : z;
-  }
+  const lies = s => LA.inputs.luecken.lies(s);
 
   /* ---------- Darstellung ---------- */
   let cur = null;
@@ -90,58 +85,21 @@
   const loese = () => { cur.loesung = true; cur.raum.zeichne(); };
   const punktText = (n, p) => h('span', { class: 's22-pt', text: pkt(n, p) });
 
-  /* ---------- Eingabe: Lücken mit gemeinsamer Tastatur (wie S21) ---------- */
+  /* ---------- Eingabe: Lücken mit gemeinsamer Tastatur (LA.inputs.luecken) ---------- */
   const luecke = name => h('button', { type: 'button', class: 'slot s22-luecke', 'aria-label': name });
-  function luecken(entry, felder, submit, bereit) {
-    const werte = felder.map(() => ''), namen = felder.map(f => f.getAttribute('aria-label'));
-    let aktiv = 0, neu = false, zu = false;
-    const zeige = i => { felder[i].textContent = werte[i]; felder[i].setAttribute('aria-label', namen[i] + (werte[i] ? ': ' + werte[i] : '')); };
-    const waehle = i => { if (zu) return; aktiv = i; neu = !!werte[i]; felder.forEach((f, k) => f.classList.toggle('is-active', k === i)); };
-    felder.forEach((f, i) => { f.onclick = () => waehle(i); });
-    const taste = n => {
-      if (zu) return;
-      let s = werte[aktiv];
-      if (n === 'minus') s = neu ? M : s[0] === M ? s.slice(1) : M + s;          // Vorzeichen auch nachträglich
-      else if (n === 'del') s = s.slice(0, -1);
-      else {
-        if (neu) s = '';
-        if (s.length < 7) {
-          if (n === 'bruch') { if (/\d$/.test(s) && !s.includes('/')) s += '/'; } else if (n === 'komma') { if (/(^|\/|−)\d+$/.test(s)) s += ','; } else s += n;
-        }
-      }
-      neu = false; werte[aktiv] = s; zeige(aktiv); felder[aktiv].classList.remove('s22-nudge');
-    };
-    const pad = new LA.MathTasten(entry, { satz: 'zahl', ohne: ['pm'], dazu: ['bruch'], tastatur: true, onTaste: taste, onOk: () => {
-      const leer = werte.findIndex(w => isNaN(lies(w)));
-      if (leer >= 0) { waehle(leer); neu = false; felder[leer].classList.add('s22-nudge'); return; }
-      if (!bereit || bereit()) submit(werte.slice());
-    } });
-    const extra = e => {
-      if (e.ctrlKey || document.querySelector('.overlay')) return;
-      if (e.key === '/') { taste('bruch'); e.preventDefault(); } else if (e.key === 'Enter' && felder.includes(e.target)) { pad.submit(); e.preventDefault(); }
-    };
-    document.addEventListener('keydown', extra);
-    const weg = pad.destroy.bind(pad);
-    pad.destroy = () => { document.removeEventListener('keydown', extra); weg(); };
-    if (LA.shell.numpad) LA.shell.numpad.destroy();
-    LA.shell.numpad = pad;
-    waehle(0);
-    return { retry: () => { neu = !!werte[aktiv]; }, setze: liste => liste.forEach((w, i) => { werte[i] = w; zeige(i); }),
-      lock: () => { zu = true; felder.forEach(f => { f.disabled = true; f.classList.remove('is-active'); }); } };
-  }
   const rahmen = (box, api) => Object.assign(api, { mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); } });
 
   function eGerade(entry, d, submit) {
     const f = ['A', 'u'].flatMap(n => ACHSEN.map(a => luecke(T('feld.' + n, { a })))), box = h('div', { class: 'slots s22-ein' }, gleichung('g', f.slice(0, 3), f.slice(3)));
     entry.append(box);
-    const api = rahmen(box, luecken(entry, f, submit));
+    const api = rahmen(box, LA.inputs.luecken(entry, f, submit));
     return Object.assign(api, { solution: () => api.setze([...d.A, ...d.u].map(num)) });
   }
   function ePunkt(name) {
     return (entry, d, submit) => {
       const f = ACHSEN.map(a => luecke(T('feld.p', { a, n: name }))), box = h('div', { class: 'slots s22-ein' }, h('div', { class: 's22-koord' }, h('span', { text: name + '(' }), f[0], h('span', { text: '|' }), f[1], h('span', { text: '|' }), f[2], h('span', { text: ')' })));
       entry.append(box);
-      const api = rahmen(box, luecken(entry, f, submit));
+      const api = rahmen(box, LA.inputs.luecken(entry, f, submit));
       return Object.assign(api, { solution: () => api.setze(d.Q.map(num)) });
     };
   }
@@ -153,7 +111,7 @@
     function setzeUrteil(w) { urteil = w; wahl.classList.remove('s22-nudge'); for (const [b, x] of [[ja, 'ja'], [nein, 'nein']]) { b.classList.toggle('is-sel', w === x); b.setAttribute('aria-pressed', String(w === x)); } }
     const box = h('div', { class: 'slots s22-ein s22-probe' }, h('div', { class: 's22-zeilen' }, ACHSEN.map((a, i) => h('div', { class: 's22-zeile' }, h('span', { class: 's22-koordname', text: a + ':' }), h('span', { class: 's22-r', text: 'r =' }), f[i]))), wahl);
     entry.append(box);
-    const api = rahmen(box, luecken(entry, f, r => submit({ r, urteil }), () => { if (!urteil) wahl.classList.add('s22-nudge'); return !!urteil; })), lock = api.lock;
+    const api = rahmen(box, LA.inputs.luecken(entry, f, r => submit({ r, urteil }), { bereit: () => { if (!urteil) wahl.classList.add('s22-nudge'); return !!urteil; } })), lock = api.lock;
     return Object.assign(api, { solution: () => { api.setze(d.r.map(num)); setzeUrteil(d.auf ? 'ja' : 'nein'); }, lock: () => { lock(); ja.disabled = nein.disabled = true; } });
   }
 

@@ -49,7 +49,6 @@
 .s22-urteil{ min-height:3.4rem; padding:.1rem .4rem; }
 .s22-urteil.is-sel{ background:var(--accent-soft); border-color:var(--accent-d); opacity:1; }
 .s22-nudge{ outline:.2rem solid var(--star); }
-.s22-luecke:disabled{ outline:0; }
 .s22-feld{ display:contents; }
 .s22-schritt{ font-weight:700; color:var(--mute); }
 @media (orientation:portrait){

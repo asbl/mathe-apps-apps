@@ -1,0 +1,229 @@
+{
+  "id": "s24",
+  "file": "s24_binomialverteilung.html",
+  "title": "Binomialverteilung",
+  "subject": "mathematik",
+  "topic_id": "daten-und-zufall",
+  "subtopic": "binomialverteilung",
+  "topic": "Daten und Zufall",
+  "subtitle": "Terme aufstellen und deuten, Kenngrößen, Diagramme lesen – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    12,
+    13
+  ],
+  "leitidee": "Daten und Zufall",
+  "regal": "knobeln",
+  "layout": "side",
+  "components": [
+    "mathtasten"
+  ],
+  "related": [
+    "s21",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "term",
+      "title": "Term aufstellen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "kenn",
+      "title": "Erwartungswert und Standardabweichung",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "ablesen",
+      "title": "Verteilungen lesen",
+      "phase": 2,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "deuten",
+      "title": "Term deuten",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Grundaufgaben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Umkehren, Gegenereignis, Symmetrie",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "mathtasten": 2
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "PQ_VERTAUSCHT": "Treffer- und Nietenwahrscheinlichkeit vertauscht",
+    "BASIS": "Basis der Potenz falsch",
+    "EXPONENT": "Exponenten passen nicht zur Anzahl der Versuche",
+    "BINOM_VERTAUSCHT": "n und k im Binomialkoeffizienten vertauscht",
+    "BINOM": "Binomialkoeffizient falsch, Potenzen richtig",
+    "GEGENP": "p und 1 − p verwechselt oder nicht ergänzt",
+    "PROZENT": "Wert über 1 als Wahrscheinlichkeit",
+    "VARIANZ": "Varianz statt Standardabweichung",
+    "WURZEL": "σ nicht quadriert",
+    "P_FALSCH": "p falsch bestimmt",
+    "N_MAL": "n durch Multiplizieren statt Teilen bestimmt",
+    "N_FALSCH": "n falsch bestimmt",
+    "MU_FALSCH": "Erwartungswert falsch",
+    "SIGMA_FALSCH": "Standardabweichung falsch",
+    "GRENZE": "Grenze des Bereichs falsch (≤ und < verwechselt)",
+    "EINZELWERT": "nur eine Säule statt der Summe",
+    "GEGENEREIGNIS": "Gegenereignis angegeben",
+    "UNGENAU": "ungenau oder falsch abgelesen",
+    "ADDIERT": "überlappende Summen addiert statt subtrahiert",
+    "SYMMETRIE": "Gegenereignis statt Symmetrie genutzt",
+    "MU_ABLESEN": "Erwartungswert nicht an der höchsten Säule abgelesen",
+    "MINDESTENS": "„genau“ und „mindestens“ verwechselt",
+    "REIHENFOLGE": "Binomialkoeffizient nicht beachtet, nur eine Reihenfolge",
+    "ALLE": "Potenz falsch gedeutet"
+  },
+  "erklaerungen": [
+    {
+      "id": "binomial",
+      "title": "Was steckt in der Binomialverteilung?",
+      "modes": [
+        "term",
+        "deuten",
+        "kenn",
+        "ablesen",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "PQ_VERTAUSCHT": "pfad",
+        "EXPONENT": "pfad",
+        "GEGENP": "pfad",
+        "BINOM": "anzahl",
+        "BINOM_VERTAUSCHT": "anzahl",
+        "REIHENFOLGE": "anzahl",
+        "UNGENAU": "bild",
+        "VARIANZ": "kenn",
+        "MU_ABLESEN": "kenn"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "term",
+      "title": "Terme zu binomialverteilten Zufallsgrößen aufstellen",
+      "modes": [
+        "term"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "kenn",
+      "title": "Kenngrößen der Binomialverteilung bestimmen",
+      "modes": [
+        "kenn"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "ablesen",
+      "title": "Wahrscheinlichkeiten aus Verteilungen und Näherungswerten bestimmen",
+      "modes": [
+        "ablesen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "deuten",
+      "title": "Terme der Binomialverteilung im Sachzusammenhang deuten",
+      "modes": [
+        "deuten"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zur Binomialverteilung lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

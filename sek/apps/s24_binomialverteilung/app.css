@@ -1,0 +1,54 @@
+/* S24 Binomialverteilung */
+.s24-mat{ display:flex; flex-direction:column; align-items:center; gap:.5rem; width:100%; }
+.s24-text{ max-width:34rem; margin:0; }
+.s24-bild{ width:100%; display:flex; justify-content:center; }
+.s24-bild[hidden]{ display:none; }
+.s24-svg{ width:min(100%,34rem); max-height:44vh; }
+.s24-gitter{ stroke:#cfd5da; stroke-width:1; }
+.s24-fein{ stroke:#e6eaed; stroke-width:.7; }
+.s24-achse{ stroke:#2f3437; stroke-width:1.4; }
+.s24-saeule{ fill:#7fa8cf; stroke:#0d4f97; stroke-width:.8; }
+.s24-saeule.is-an{ fill:#e08a2e; stroke:#7a4300; }
+.s24-x,.s24-y,.s24-name{ font-size:12px; fill:#2f3437; }
+.s24-x{ text-anchor:middle; }
+.s24-y{ text-anchor:end; }
+.s24-name{ text-anchor:end; font-weight:700; }
+.s24-name.is-links{ text-anchor:start; }
+.s24-notiz{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.2rem 1.4rem; font-weight:700; color:var(--accent-d); white-space:pre-wrap; }
+.s24-notiz .s24-term{ font-size:1.5rem; }
+.s24-frage{ font-size:1.7rem; }
+/* Terme: Binomialkoeffizient mit gezeichneten Klammern, Hochzahlen auch als Lücken */
+.s24-term{ display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.2rem .3rem; }
+.s24-pot{ display:inline-flex; align-items:flex-start; white-space:pre; }
+.s24-pot sup{ font-size:.72em; line-height:1; }
+.s24-binom{ position:relative; display:inline-grid; justify-items:center; gap:.15rem; padding:.05rem .5rem; line-height:1.1; font-size:.85em; }
+.s24-binom::before,.s24-binom::after{ content:""; position:absolute; top:0; bottom:0; width:.4rem; border:.11rem solid currentColor; }
+.s24-binom::before{ left:0; border-right:0; border-radius:.5rem 0 0 .5rem / 1.2rem 0 0 1.2rem; }
+.s24-binom::after{ right:0; border-left:0; border-radius:0 .5rem .5rem 0 / 0 1.2rem 1.2rem 0; }
+.s24-ein{ font-size:1.25rem; }
+.s24-zeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem .7rem; }
+.s24-gl{ display:inline-flex; align-items:center; gap:.3rem; white-space:pre; }
+.s24-luecke{ width:3.4rem; height:48px; min-height:48px; font-size:1.1rem; }
+.s24-luecke.is-hoch{ width:2.7rem; font-size:1rem; }
+.s24-ein .s24-pot{ align-items:center; }
+.s24-ein .s24-pot sup{ font-size:1em; transform:translateY(-1rem); }
+.s24-ein .s24-term{ gap:.9rem .3rem; padding-top:1rem; }
+.s24-ein .s24-binom{ font-size:1em; }
+.s24-feld{ display:contents; }
+.s24-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s24-svg{ max-height:24vh; }
+  .s24-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s24-feld){ flex-wrap:wrap; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s24-svg{ max-height:22vh; }
+  .s24-mat{ gap:.2rem; }
+  .s24-schritt{ display:none; }
+  .round .entry:has(.s24-ein){ flex-wrap:wrap; }
+  .round .entry .s24-ein{ flex:1 1 100%; padding:0; }
+  .s24-luecke{ width:2.9rem; }
+  .s24-luecke.is-hoch{ width:2.4rem; }
+  .s24-ein .s24-term{ flex-wrap:nowrap; gap:.15rem; padding-top:.7rem; }
+  .s24-ein .s24-pot sup{ transform:translateY(-.7rem); }
+}
