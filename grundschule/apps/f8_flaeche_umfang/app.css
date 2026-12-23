@@ -17,7 +17,7 @@
 .f8-mat.f8-two{ flex-direction:row; }
 .f8-cap{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
 .f8-cap figcaption{ font-size:max(20px, 1.2rem); font-weight:700; }
-.f8-sit{ padding:.6rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; max-width:28rem; }
+.f8-sit{ padding:.6rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; max-width:28rem; }
 .f8-free{ display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.5rem; }
 .f8-tools{ display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; }
 .f8-live{ font-weight:700; }

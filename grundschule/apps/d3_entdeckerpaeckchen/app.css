@@ -17,7 +17,7 @@ button.d3-line{ background:#fff; }
 .d3-num .slot, .d3-gcell{ min-width:4.2rem; min-height:3rem; }
 .d3-gcell{ padding:0 .3rem; font-size:1.6rem; font-weight:700; }
 .d3-op{ color:#4a5258; }
-.d3-term{ padding:.35rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.d3-term{ padding:.35rem 1.2rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
 .d3-term.is-new, .d3-bead.is-new{ border-color:var(--ok, #2f8f4e); background:var(--okbg, #e6f4ea); }
 .d3-after[hidden]{ display:none; }
 .d3-note{ margin:0; font-weight:700; text-align:center; min-height:1.4rem; flex:1 1 100%; }

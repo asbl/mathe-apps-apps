@@ -6,7 +6,7 @@
 .b4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
 .b4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
-.b4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.b4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
 .b4-info{ margin:0; min-height:1.6rem; font-weight:700; font-size:1.3rem; }
 
 /* Haus */

@@ -11,7 +11,7 @@
 .c9-exp .slot{ min-width:3rem; height:2.8rem; font-size:1.4rem; }
 .c9-dot{ fill:#d1495b; }
 .c9-side{ font-size:8px; font-weight:700; text-anchor:middle; fill:#2f3437; }
-.c9-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.4rem; font-weight:700; white-space:nowrap; }
+.c9-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.4rem; font-weight:700; white-space:nowrap; }
 .c9-cardbox{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
 .c9-cards{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem; }
 .c9-card{ min-width:3rem; padding:.3rem .6rem; border:.14rem solid #2f3437; border-radius:.5rem; background:#fff3c4; font-size:1.8rem; font-weight:700; text-align:center; }

@@ -11,7 +11,7 @@
 .e7-hahn.is-on{ background:#dbeafe; box-shadow:0 0 0 .22rem #3b82f6; }
 .e7-hahn-ico{ font-size:2.4rem; }
 .e7-info{ margin:0; font-size:max(20px, 1.05rem); color:var(--mute); text-align:center; }
-.e7-term{ padding:.4rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; }
+.e7-term{ padding:.4rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; }
 .e7-free{ display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.5rem; }
 .e7-step{ display:flex; align-items:center; gap:.4rem; }
 .e7-kind{ font-weight:700; font-size:max(20px, 1.05rem); }

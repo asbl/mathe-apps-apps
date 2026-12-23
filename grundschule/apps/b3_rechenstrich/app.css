@@ -8,7 +8,7 @@
 .b3-line,.b3-strahl{ width:100%; }
 .b3-strahl .nl-svg{ max-height:30vh; }
 .b3-bar{ display:flex; flex-wrap:wrap; gap:.4rem; }
-.b3-term{ display:flex; align-items:center; gap:.4rem; padding:.2rem 1.1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.9rem; font-weight:700; white-space:nowrap; }
+.b3-term{ display:flex; align-items:center; gap:.4rem; padding:.2rem 1.1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.9rem; font-weight:700; white-space:nowrap; }
 .b3-term.b3-big{ font-size:2.3rem; padding:.4rem 1.3rem; }
 .b3-ans{ min-width:64px; height:52px; padding:0 .3rem; border:.14rem solid #5d6165; border-radius:.6rem; background:#fff; font:inherit; color:var(--ink); line-height:1; }
 .b3-ans.is-active{ border-color:var(--accent-d); box-shadow:0 0 0 .18rem var(--star); }

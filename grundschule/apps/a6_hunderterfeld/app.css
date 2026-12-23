@@ -17,7 +17,7 @@
 .a6-kept{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .5rem; }
 .a6-chip{ padding:.1rem .6rem; border:.12rem solid var(--line); border-radius:.6rem; background:#fff; font-weight:700; white-space:nowrap; }
 .a6-note{ flex:1 1 100%; min-height:1.5rem; margin:0; font-weight:700; color:var(--accent-d); }
-.a6-card{ padding:.5rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; }
+.a6-card{ padding:.5rem 1.4rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; }
 .stage{ overflow:auto; justify-content:safe center; }
 @media (max-aspect-ratio: 1/1), (max-width: 760px){
   .a6-mat{ padding:0; gap:.5rem; flex-direction:row; justify-content:center; align-items:center; }
