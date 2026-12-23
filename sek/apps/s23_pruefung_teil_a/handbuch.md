@@ -2,7 +2,7 @@
 Die Probeprüfung bildet den hilfsmittelfreien Prüfungsteil nach: Pflichtaufgaben aus allen drei Sachgebieten, Wahlaufgaben, Bewertungseinheiten und begrenzte Zeit. Rückmeldung gibt es erst am Ende. Geübt werden Zeiteinteilung, Auswahl und das Arbeiten ohne Hilfe.
 
 ## Unterricht
-Geeignet, wenn die Themen Tangenten, Integrale, Baumdiagramm, Binomialverteilung sowie Punkt und Gerade einzeln geübt sind. Andere Prüfungsthemen, etwa Ebenen, kommen noch nicht vor. Die Lernenden sollten ihre Rechenwege auf Papier notieren, denn die App bewertet nur Ergebnisse. In der Prüfung zählen auch Ansatz, Rechenweg und Begründungen. Die erreichten BE sind deshalb keine Notenprognose. Eine angefangene Prüfung lässt sich später auf demselben Gerät fortsetzen.
+Geeignet, wenn die Themen Tangenten, Integrale, Baumdiagramm, Binomialverteilung, Punkt und Gerade sowie Ebenen einzeln geübt sind. Andere Prüfungsthemen, etwa Funktionenscharen oder Vierfeldertafeln, kommen noch nicht vor. Die Lernenden sollten ihre Rechenwege auf Papier notieren, denn die App bewertet nur Ergebnisse. In der Prüfung zählen auch Ansatz, Rechenweg und Begründungen. Die erreichten BE sind deshalb keine Notenprognose. Eine angefangene Prüfung lässt sich später auf demselben Gerät fortsetzen.
 
 ## Übung: pruefung
 Grundkurs: drei Pflichtaufgaben und zwei Wahlaufgaben, 25 BE, 100 Minuten. Leistungskurs: vier Pflichtaufgaben und zwei Wahlaufgaben, 30 BE, 110 Minuten. Wahlaufgaben können getauscht werden, die Antworten bleiben erhalten. Die Auswertung zeigt BE je Teilaufgabe und Sachgebiet, dazu Lösungswege und Links zu passenden Übungen.

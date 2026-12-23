@@ -4,7 +4,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 's22_punkt_gerade.html');
-groups.push(['.round .coach', '.prompt-row'], ['.s22-kopf', '.s22-raum', '.s22-notiz'], ['.slots', '.mathtasten', '.prompt-row'], ['.s22-luecke', '.s22-urteil']);
+groups.push(['.round .coach', '.prompt-row'], ['.s22-kopf', '.raum-box', '.s22-notiz'], ['.slots', '.mathtasten', '.prompt-row'], ['.s22-luecke', '.s22-urteil']);
 const task = page => page.evaluate(() => JSON.parse(JSON.stringify({ solution: LA.shell.task.solution, data: LA.shell.task.data })));
 const errs = page => page.evaluate(() => LA.shell.round.st.err);
 const bubble = page => page.locator('.bubble-text').textContent();
@@ -18,7 +18,7 @@ const taste = async (page, text) => { for (const z of String(text)) await page.l
 const okTaste = page => page.locator('.mt-ok').click();
 const fuelle = async (page, werte) => { for (let i = 0; i < werte.length; i++) { await page.locator('.s22-luecke').nth(i).click(); await taste(page, werte[i]); } };
 const urteil = (page, w) => page.locator('.s22-urteil').nth(w === 'ja' ? 0 : 1).click();
-const bild = page => page.locator('.s22-svg').first().innerHTML();
+const bild = page => page.locator('.raum-svg').first().innerHTML();
 
 async function run(browser, name) {
   const full = name === 'Chromium', ctx = await newContext(browser), page = await newPage(ctx);
@@ -36,16 +36,16 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'gerade');
   await fuelle(page, t.solution.map(x => x)); await okTaste(page);
   ok(await richtig(page), 'Gleichung richtig');
-  eq(await page.locator('.s22-gerade').count(), 1, 'Gerade erscheint im Bild');
+  eq(await page.locator('.raum-gerade').count(), 1, 'Gerade erscheint im Bild');
   await start(page, 'gerade', 2, 3);
   if (full) await shotAll(page, 'gerade_parallel');
 
   section('3D-Ansicht drehen');
-  const a = await bild(page), r = await page.locator('.s22-raum').boundingBox();
+  const a = await bild(page), r = await page.locator('.raum-box').boundingBox();
   await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down(); await page.mouse.move(r.x + r.width / 2 + 60, r.y + r.height / 2 + 20, { steps: 4 }); await page.mouse.up();
   const b = await bild(page);
   ok(a !== b, 'Ziehen dreht');
-  await page.locator('.s22-raum').focus(); await page.keyboard.press('ArrowLeft');
+  await page.locator('.raum-box').focus(); await page.keyboard.press('ArrowLeft');
   ok(b !== await bild(page), 'Pfeiltasten drehen');
 
   section('2 Punktprobe');

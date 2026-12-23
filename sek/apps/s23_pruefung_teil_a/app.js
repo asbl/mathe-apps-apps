@@ -7,7 +7,7 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v, i) => LA.t(k, v, i), h = (...a) => LA.h(...a);
-  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale'], geometrie: ['s22_punkt_gerade'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung'] };
+  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale'], geometrie: ['s22_punkt_gerade', 's26_ebenen'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung'] };
   /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: Sachgebiete }.
      Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. Gibt es zu einem
      Sachgebiet mehrere Apps, wechseln sich die Themen ab. */
@@ -45,6 +45,8 @@
   /* ---------- Antworten lesbar ---------- */
   const formel = s => ({ formel: s });
   const zahlTex = s => String(s).replace('.', '{,}');
+  /** Ebenengleichung aus vier eingegebenen Zahlen, z. B. 2x − 3y + z = 6 */
+  const ebene = a => a.slice(0, 3).map((k, i) => (k === '0' ? '' : (k[0] === '−' ? ' − ' : ' + ') + (k.replace('−', '') === '1' ? '' : k.includes('/') ? '(' + k.replace('−', '') + ')' : k.replace('−', '')) + 'xyz'[i])).join('').replace(/^ \+ /, '').replace(/^ − /, '−') + ' = ' + a[3];
   function anzeige(t, a) {
     if (a === undefined) return T('pa.offen');
     const name = (n, w) => (String(w).startsWith(n + ' =') ? String(w).replace('-', '−') : n + ' = ' + String(w).replace('-', '−').replace('.', ','));
@@ -54,6 +56,11 @@
       if (t.modus === 'mup') return 'μ = ' + a[0] + ',  p = ' + a[1];
       if (t.modus === 'kenn') return { ms: 'μ = # und σ = #', pn: 'p = # und n = #', n: 'n = #', p: 'p = #' }[d.art].replace(/#/g, (_, i, s) => a[s.slice(0, i).split('#').length - 1]);
       return formel(d.art === 'genau' ? `\\binom{${z[0]}}{${z[1]}}\\cdot ${z[2]}^{${z[3]}}\\cdot ${z[4]}^{${z[5]}}` : (d.art === 'mind1' ? '1-' : '') + `${z[0]}^{${z[1]}}`);
+    }
+    if (t.app === 's26_ebenen') {
+      const d = t.task.data;
+      if (t.modus === 'lage') return 'n · u = ' + a.w + ' – ' + T('urteil.' + a.urteil);
+      return { achsen: 'x = ' + a[0] + ',  y = ' + a[1] + ',  z = ' + a[2], koord: 'a = ' + a[0], abstand: String(a[0]), g: 'S(' + a.join(' | ') + ')', durch: 'S(' + a.join(' | ') + ')', spiegel: 'P′(' + a.join(' | ') + ')' }[d.art] || ebene(a);
     }
     if (t.app === 's25_integrale' && t.modus === 'stamm') return formel('F(x)=' + String(a).replace(/^F(\(x\)|\\left\(x\\right\))?=/, ''));
     switch (t.modus) {

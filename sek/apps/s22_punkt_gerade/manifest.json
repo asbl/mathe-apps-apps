@@ -16,7 +16,8 @@
   "regal": "geo",
   "layout": "side",
   "components": [
-    "mathtasten"
+    "mathtasten",
+    "raum"
   ],
   "related": [
     "s19",
@@ -113,7 +114,8 @@
   "settings": {},
   "laufzeit": {
     "braucht": {
-      "mathtasten": 2
+      "mathtasten": 2,
+      "raum": 1
     },
     "nutzt": {
       "erklaerung": 1
