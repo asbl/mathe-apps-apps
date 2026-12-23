@@ -4,7 +4,7 @@
   "title": "Tangenten",
   "subtitle": "Ableiten, Steigung, Tangentengleichung und parallele Tangenten – Übung für den hilfsmittelfreien Teil",
   "klassen": [11, 12, 13],
-  "leitidee": "Funktionaler Zusammenhang",
+  "leitidee": "Muster und Strukturen",
   "regal": "rechnen",
   "layout": "side",
   "components": ["plot", "algebra", "mathtasten", "mathfield"],
