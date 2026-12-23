@@ -2,6 +2,10 @@
   "id": "s21",
   "file": "s21_baumdiagramm.html",
   "title": "Baumdiagramm",
+  "subject": "mathematik",
+  "topic_id": "daten-und-zufall",
+  "subtopic": "baumdiagramme",
+  "topic": "Daten und Zufall",
   "subtitle": "Beschriften, rechnen, Terme deuten und Rückschluss – Übung für den hilfsmittelfreien Teil",
   "klassen": [
     11,

@@ -2,6 +2,10 @@
   "id": "s22",
   "file": "s22_punkt_gerade.html",
   "title": "Punkt und Gerade im Raum",
+  "subject": "mathematik",
+  "topic_id": "analytische-geometrie",
+  "subtopic": "punkt-und-gerade",
+  "topic": "Analytische Geometrie",
   "subtitle": "Geradengleichung, Punktprobe, Schnitt mit Koordinatenebenen und Lotfußpunkt – Übung für den hilfsmittelfreien Teil",
   "klassen": [
     11,
