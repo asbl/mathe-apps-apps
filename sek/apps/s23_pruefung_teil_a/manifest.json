@@ -12,8 +12,8 @@
   "regal": "knobeln",
   "layout": "side",
   "components": ["plot", "algebra", "mathtasten", "mathfield", "raum"],
-  "teile": ["s19_tangenten", "s21_baumdiagramm", "s22_punkt_gerade", "s24_binomialverteilung", "s25_integrale", "s26_ebenen", "s27_vierfeldertafel", "s28_graphen"],
-  "related": ["s19", "s21", "s22", "s24", "s25", "s26", "s27", "s28"],
+  "teile": ["s19_tangenten", "s21_baumdiagramm", "s22_punkt_gerade", "s24_binomialverteilung", "s25_integrale", "s26_ebenen", "s27_vierfeldertafel", "s28_graphen", "s29_lage"],
+  "related": ["s19", "s21", "s22", "s24", "s25", "s26", "s27", "s28", "s29"],
   "modes": [
     {"id": "pruefung", "title": "Probeprüfung", "phase": 4, "ab": "II", "free": true, "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
   ],
