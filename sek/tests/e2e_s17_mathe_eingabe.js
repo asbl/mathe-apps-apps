@@ -14,7 +14,9 @@ const isOk = s => /^Richtig\b/.test(s);
 const start = async (page, q) => { await page.goto(URL0 + q); if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click(); };
 const seek = async (page, q, pred) => { for (let seed = 1; seed <= 300; seed++) { await start(page, q + '&seed=' + seed); const t = await task(page); if (pred(t)) return t; } throw new Error('Aufgabe nicht gefunden'); };
 const wert = page => page.evaluate(() => document.querySelector('.entry math-field').value);
-const typeMf = async (page, text) => { await page.locator('.entry math-field').click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Backspace'); await page.keyboard.type(text); await page.locator('.mt-ok').click(); };
+/** MathLive ist erst kurz nach dem Einfügen bereit (unter 100 ms); vorher getippte Zeichen gingen verloren */
+const bereit = page => page.waitForFunction(() => document.activeElement.tagName === 'MATH-FIELD');
+const typeMf = async (page, text) => { await page.locator('.entry math-field').click(); await bereit(page); await page.keyboard.press('Control+A'); await page.keyboard.press('Backspace'); await page.keyboard.type(text); await page.locator('.mt-ok').click(); };
 const taste = async (page, ...namen) => { for (const n of namen) await page.locator('.mt-key[data-taste="' + n + '"]').click(); };
 
 async function run(browser, name) {
@@ -39,7 +41,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'abschreiben');
 
   section('Formeln tippen: echte Tastatur');
-  const frei = async () => { await start(page, '?embed=1&profil=S&modus=abschreiben&stufe=2&seed=1'); await page.locator('.entry math-field').click(); };
+  const frei = async () => { await start(page, '?embed=1&profil=S&modus=abschreiben&stufe=2&seed=1'); await page.locator('.entry math-field').click(); await bereit(page); };
   for (const [text, soll] of [['x^2+1', 'x^2+1'], ['(x-3)^2(x+6)', '\\left(x-3\\right)^2\\left(x+6\\right)'], ['xx', 'xx'], ['0,5x', '0{,}5x'], ['2*x', '2\\cdot x']]) {
     await frei();
     await page.keyboard.type(text);
@@ -74,7 +76,7 @@ async function run(browser, name) {
   const m = /^(\d+)x([+-])(\d+)=(\d+)$/.exec(t2.data.latex);
   const aa = parseInt(m[1], 10), bb = (m[2] === '-' ? -1 : 1) * parseInt(m[3], 10), cc = parseInt(m[4], 10);
   const x = (cc - bb) / aa;
-  await page.waitForFunction(() => document.activeElement.tagName === 'MATH-FIELD');      // Lücke ist ohne Antippen bereit
+  await bereit(page);      // Lücke ist ohne Antippen bereit
   await page.keyboard.type(String(x + 1));
   await page.locator('.entry math-field').click();
   await taste(page, 'del', '9', 'del', ...String(x + 1).slice(-1));      // Antippen setzt den Cursor ans Ende der Lücke
