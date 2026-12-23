@@ -169,6 +169,12 @@
     if (near(b, -d.b) || near(b, d.y + d.m * d.x)) return fail('VORZEICHEN', 'VORZEICHEN_B');
     return fail('WRONG', 'WRONG_B');
   }
+  function pruefeFlaeche(d, ans) {
+    const a = zahl(String(ans).replace(/^A *= */, '').replace('.', ',')), soll = d.b * d.b / (2 * Math.abs(d.m));
+    if (isNaN(a)) return fail('SYNTAX');
+    if (near(a, soll)) return { ok: true };
+    return near(a, 2 * soll) ? fail('HALB_VERGESSEN') : fail('WRONG', 'WRONG_FLAECHE');
+  }
   function pruefePunkt(d, ans) {
     const x = zahl(ans.x), y = zahl(ans.y);
     if (isNaN(x) || isNaN(y)) return fail('SYNTAX');
@@ -184,12 +190,14 @@
     ableitung: (e, d, s) => LA.inputs.mathfield(e, s, Object.assign({ label: T('feld.abl') }, eAufgabe(d) ? { ohne: ['gleich'], dazu: ['ehoch'] } : {})),
     steigung: (e, d, s) => LA.inputs.loesungen(e, s, { variable: 'm' }),
     tangente: (e, d, s) => LA.inputs.mathfield(e, s, { label: T('feld.t'), satz: 'zahl', ohne: ['pm'], vorlage: 'y=\\placeholder[m]{}\\cdot x+\\placeholder[b]{}' }),
+    flaeche: (e, d, s) => LA.inputs.loesungen(e, s, { variable: 'A' }),
     punkt: (e, d, s) => LA.inputs.mathfield(e, s, { label: T('feld.q'), satz: 'zahl', ohne: ['pm'], vorlage: 'Q(\\placeholder[x]{}\\mid\\placeholder[y]{})' })
   };
   const LOESUNG = {
-    ableitung: d => tex(ableitung(d.f)), steigung: d => d.m, tangente: d => ({ m: String(d.m), b: String(d.b) }), punkt: d => ({ x: String(d.x2), y: String(d.y2) })
+    ableitung: d => tex(ableitung(d.f)), steigung: d => d.m, tangente: d => ({ m: String(d.m), b: String(d.b) }), punkt: d => ({ x: String(d.x2), y: String(d.y2) }),
+    flaeche: d => inhalt(d)
   };
-  const PRUEF = { ableitung: pruefeAbleitung, steigung: pruefeSteigung, tangente: pruefeTangente, punkt: pruefePunkt };
+  const PRUEF = { ableitung: pruefeAbleitung, steigung: pruefeSteigung, tangente: pruefeTangente, punkt: pruefePunkt, flaeche: pruefeFlaeche };
   function eingabe(art) {
     return (entry, task, submit) => {
       const api = EIN[art](entry, task.data, submit), sol = api.solution;
@@ -202,6 +210,7 @@
   const werte = d => {
     const abl = tex(ableitung(d.f)), p = { f: klartext(tex(d.f)), abl: klartext(abl), x: num(d.x), y: num(d.y), m: num(d.m), b: num(d.b), P: punkt('P', d.x, d.y), t: 'y = ' + klartext(geradeTex(d.m, d.b)),
       xk: d.x < 0 ? '(' + num(d.x) + ')' : num(d.x), mk: num(d.m), yb: num(d.y) };
+    p.A = num(inhalt(d)); p.x0 = num(-d.b / d.m);
     if (d.x2 != null) Object.assign(p, { x2: num(d.x2), y2: num(d.y2), Q: punkt('Q', d.x2, d.y2) });
     return p;
   };
@@ -211,8 +220,10 @@
   /** Trainingsmodus mit einer Eingabe */
   function modus(id, art, ab, waehle, ansicht, zeigLoesung) {
     return {
-      generate(level, lp, rng) {
-        const d = Object.assign({}, rng.pick(waehle(level))), v = werte(d), e = eAufgabe(d) ? '.e' : '';
+      generate(level, lp, rng) { return this.bau(rng.pick(waehle(level))); },
+      /** Aufgabe zu einer vorgegebenen Funktion (auch für LA.app.pruefung) */
+      bau(vorlage) {
+        const d = Object.assign({}, vorlage), v = werte(d), e = eAufgabe(d) ? '.e' : '';
         return { key: id + key(d), prompt: T(id + '.p', v), data: d, answerType: art, solution: LOESUNG[art](d),
           hints: [hinweis(1, id + '.h1' + (id === 'ableiten' ? e : ''), v), hinweis(2, id + '.h2', v, { show: true })], meta: { ab, competence: id } };
       },
@@ -220,7 +231,7 @@
       brief: kurz,
       label: task => 'f(x) = ' + klartext(tex(task.data.f)) + (id === 'ableiten' ? '' : ', ' + punkt('P', task.data.x, task.data.y)),
       praise: task => T(id + '.ok', werte(task.data)),
-      render(stage, task) { ansicht(stage, task); },
+      render(stage, task, ctx) { ansicht(stage, task, !!(ctx && ctx.pruefung)); },
       input: eingabe(art),
       applyHint(hi, task) { if (hi.stage === 2 && cur) zeigLoesung(task.data); },
       afterOk(task) { if (cur) zeigLoesung(task.data); },
@@ -232,8 +243,15 @@
   const ableiten = modus('ableiten', 'ableitung', 'I', aufgaben, (s, t) => mount(s, t, {}), d => { if (!cur.notiz.firstChild) notiere('f′(x)', tex(ableitung(d.f))); });
   const steigung = modus('steigung', 'steigung', 'I', aufgaben, (s, t) => mount(s, t, { graph: gesetzt(t.data) }), d => cur.g.setze(...mitT(d)));
   const tang = modus('tangente', 'tangente', 'II', aufgaben, (s, t) => mount(s, t, { graph: gesetzt(t.data) }), d => cur.g.setze(...mitT(d)));
-  const parallel = modus('parallel', 'punkt', 'II', doppelt, (s, t) => { mount(s, t, { abl: true, graph: mitT(t.data), xs: [t.data.x, t.data.x2] }); ziehbar(t.data); },
+  const parallel = modus('parallel', 'punkt', 'II', doppelt, (s, t, pruefung) => {
+    mount(s, t, { abl: !pruefung, graph: pruefung ? gesetzt(t.data) : mitT(t.data), xs: [t.data.x, t.data.x2] });      // in der Prüfung ohne f′, t und ziehbaren Punkt
+    if (!pruefung) ziehbar(t.data);
+  },
     d => { zeigQ(d); const o = cur.wrap.querySelector('.s19-steigung'); if (o) o.hidden = true; cur.g.box.style.pointerEvents = 'none'; });
+
+  /* ---------- Dreieck aus Tangente und Koordinatenachsen (nur in LA.app.pruefung) ---------- */
+  const inhalt = d => d.b * d.b / (2 * Math.abs(d.m));
+  const flaeche = modus('flaeche', 'flaeche', 'III', null, (s, t) => mount(s, t, { graph: gesetzt(t.data) }), d => cur.g.setze(...mitT(d)));
 
   /* ---------- Ganze Aufgabe: vier Schritte an einer Funktion. Falsche Schritte zählen als Fehlversuch der Aufgabe. ---------- */
   const SCHRITTE = [['ableitung', 'ableiten'], ['steigung', 'steigung'], ['tangente', 'tangente'], ['punkt', 'parallel']];
@@ -291,10 +309,25 @@
     resultText: resultText('aufgabe')
   };
 
+  /* ---------- Prüfungsaufgaben für S23: je 5 BE, Teilaufgaben an derselben Funktion ----------
+     pruefung[niveau] = [(rng) → [{ modus, stufe, be, task }, …], …]; keine Teilaufgabe zeigt die Lösung einer anderen */
+  const teilA = (modus, stufe, be, d) => ({ modus, stufe, be, task: { ableiten, steigung, tangente: tang, parallel, flaeche }[modus].bau(d) });
+  const pruefung = {
+    1: [
+      rng => { const s = rng.int(2, 3), d = rng.pick(aufgaben(s)); return [teilA('ableiten', s, 2, d), teilA('tangente', s, 3, d)]; },
+      rng => { const d = rng.pick(aufgaben(4)); return [teilA('ableiten', 4, 2, d), teilA('tangente', 4, 3, d)]; }
+    ],
+    2: [
+      rng => { const s = rng.int(2, 3), d = rng.pick(doppelt(s)); return [teilA('steigung', s, 2, d), teilA('parallel', s, 3, d)]; },
+      rng => { const d = rng.pick(aufgaben(2).filter(x => ganz(2 * inhalt(x)) && inhalt(x) <= 60)); return [teilA('tangente', 2, 2, d), teilA('flaeche', 2, 3, d)]; }
+    ]
+  };
+
   /* ---------- Erklärung ---------- */
   const BSP = { f: { k: [2, 0, -1.5, 0.25] }, x: 6, y: 2, m: 9, b: -52, x2: -2, y2: -6 };
   LA.app = {
     modes: { ableiten, steigung, tangente: tang, parallel, aufgabe },
+    pruefmodi: { flaeche }, pruefung,
     explanations: {
       tangente: {
         steps: () => ['start', 'steigung', 'ansatz', 'einsetzen', 'parallel'].map(id => ({ id, text: T('erk.' + id) })),

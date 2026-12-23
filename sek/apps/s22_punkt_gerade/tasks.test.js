@@ -70,5 +70,14 @@ test('punkt und lot: typische Fehler', () => {
   falsch('punkt', e, s([4, 1, 6]), 'KOORDINATE'); falsch('punkt', e, s([-5, 5, 0]), 'NICHT_AUF_G'); falsch('punkt', e, s([1, 1, 1]), 'WRONG');
   falsch('lot', l, s([2, 0, 2]), 'AUSGANGSPUNKT'); falsch('lot', l, s([0, 0, 1]), 'NICHT_SENKRECHT'); falsch('lot', l, s([1, 0, 2]), 'NICHT_AUF_G');
 });
+test('pruefung: je 5 BE, gleiche Gerade, Musterlösungen stimmen', () => {
+  const rng = LA.rng.mulberry32(8);
+  for (const niveau of [1, 2]) for (const bau of LA.app.pruefung[niveau]) for (let i = 0; i < 60; i++) {
+    const teile = bau(rng);
+    assert.strictEqual(teile.reduce((z, x) => z + x.be, 0), 5);
+    assert.strictEqual(new Set(teile.map(x => [x.task.data.A, x.task.data.u].join())).size, 1);
+    for (const x of teile) { assert.ok(M[x.modus].check(x.task, x.task.solution).ok, x.task.key); for (const z of [x.task.prompt, ...x.task.hints.map(y => y.text)]) assert.ok(!/[{}]|undefined|NaN|^\w+\.(p|h1|h2)/.test(z), z); if (x.task.data.Q) assert.ok(liegtAuf(x.task.data, x.task.data.Q)); }
+  }
+});
 test('jeder Fehlercode des Manifests wird ausgelöst', () => assert.deepStrictEqual(Object.keys(manifest.errorCodes).filter(c => !gesehen.has(c)), []));
 console.log(n + ' Tests bestanden (S22 Punkt und Gerade).');

@@ -1,0 +1,31 @@
+{
+  "id": "s23",
+  "file": "s23_pruefung_teil_a.html",
+  "title": "Probeprüfung Teil A",
+  "subject": "mathematik",
+  "topic_id": "gemischte-aufgaben",
+  "subtopic": "probepruefung-teil-a",
+  "topic": "Gemischte Aufgaben",
+  "subtitle": "Hilfsmittelfreier Prüfungsteil mit Pflicht- und Wahlaufgaben, Zeit und Bewertungseinheiten",
+  "klassen": [12, 13],
+  "leitidee": "Muster und Strukturen",
+  "regal": "knobeln",
+  "layout": "side",
+  "components": ["plot", "algebra", "mathtasten", "mathfield"],
+  "teile": ["s19_tangenten", "s21_baumdiagramm", "s22_punkt_gerade"],
+  "related": ["s19", "s21", "s22"],
+  "modes": [
+    {"id": "pruefung", "title": "Probeprüfung", "phase": 4, "ab": "II", "free": true, "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Grundkurs", "zr": 100},
+    {"id": 2, "title": "Leistungskurs", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {},
+  "competences": [
+    {"id": "analysis", "title": "Prüfungsaufgaben zur Analysis ohne Hilfsmittel lösen", "modes": ["pruefung"], "hefte": {"standard": [], "F": []}},
+    {"id": "geometrie", "title": "Prüfungsaufgaben zur Analytischen Geometrie ohne Hilfsmittel lösen", "modes": ["pruefung"], "hefte": {"standard": [], "F": []}},
+    {"id": "stochastik", "title": "Prüfungsaufgaben zur Stochastik ohne Hilfsmittel lösen", "modes": ["pruefung"], "hefte": {"standard": [], "F": []}}
+  ]
+}

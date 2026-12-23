@@ -67,5 +67,20 @@ test('steigung, tangente, parallel: typische Fehler', () => {
   falsch('parallel', t, { x: '6', y: '2' }, 'AUSGANGSPUNKT'); falsch('parallel', t, { x: '-2', y: '9' }, 'Y_IST_STEIGUNG'); falsch('parallel', t, { x: '-2', y: '6' }, 'Y_FALSCH'); falsch('parallel', t, { x: '1', y: '1' }, 'WRONG');
   falsch('aufgabe', t, { art: 'tangente', wert: { m: '9', b: '2' } }, 'B_IST_Y');
 });
+test('pruefung: je 5 BE, Musterlösungen stimmen, Dreiecksfläche nachgerechnet', () => {
+  const P = LA.app.pruefung, alle = Object.assign({}, M, LA.app.pruefmodi), rng = LA.rng.mulberry32(8);
+  for (const niveau of [1, 2]) for (const bau of P[niveau]) for (let i = 0; i < 60; i++) {
+    const teile = bau(rng);
+    assert.strictEqual(teile.reduce((s, x) => s + x.be, 0), 5);
+    assert.strictEqual(new Set(teile.map(x => x.task.data.x + tex(x.task.data.f))).size, 1, 'gleiche Funktion');
+    for (const x of teile) { assert.ok(alle[x.modus].check(x.task, x.task.solution).ok, x.task.key); for (const s of [x.task.prompt, ...x.task.hints.map(z => z.text)]) assert.ok(!/[{}\\]|undefined|NaN|\.h1|\.p$/.test(s), s); }
+    const fl = teile.find(x => x.modus === 'flaeche');
+    if (fl) { const d = fl.task.data, x0 = d.x - f(d, d.x) / steig(d, d.x), y0 = f(d, d.x) - steig(d, d.x) * d.x; nah(fl.task.solution, Math.abs(x0 * y0) / 2, 'Fläche'); }
+  }
+  const t = { key: 'D', data: { f: { k: [0, 0, 1] }, x: 2, y: 4, m: 4, b: -4 } };      // t: y = 4x − 4, Dreieck 1 × 4 / 2 = 2
+  const pr = LA.app.pruefmodi.flaeche;
+  assert.ok(pr.check(t, 'A = 2').ok);
+  M.flaeche = pr; falsch('flaeche', t, 'A = 4', 'HALB_VERGESSEN'); falsch('flaeche', t, 'A = 7', 'WRONG'); delete M.flaeche;
+});
 test('jeder Fehlercode des Manifests wird ausgelöst', () => assert.deepStrictEqual(Object.keys(manifest.errorCodes).filter(c => !gesehen.has(c)), []));
 console.log(n + ' Tests bestanden (S19 Tangenten).');

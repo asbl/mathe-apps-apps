@@ -82,5 +82,14 @@ test('typische Fehler beim Rechnen und beim Rückschluss', () => {
   falsch('bedingt', b, '0,8', 'UMGEKEHRT'); falsch('bedingt', b, '0,32', 'NUR_SCHNITT'); falsch('bedingt', b, dez(g), 'NUR_GESAMT'); falsch('bedingt', b, '9/25', 'ANDERER_PFAD'); falsch('bedingt', b, '0,4', 'VORHER');
   falsch('bedingt', b, '0,645', 'GERUNDET'); falsch('bedingt', b, '0,9', 'WRONG');
 });
+test('pruefung: je 5 BE, gleicher Sachverhalt, Musterlösungen stimmen', () => {
+  const rng = LA.rng.mulberry32(8);
+  for (const niveau of [1, 2]) for (const bau of LA.app.pruefung[niveau]) for (let i = 0; i < 80; i++) {
+    const teile = bau(rng);
+    assert.strictEqual(teile.reduce((s, x) => s + x.be, 0), 5);
+    assert.strictEqual(new Set(teile.map(x => text(x.task.data))).size, 1);
+    for (const x of teile) { assert.ok(M[x.modus].check(x.task, x.task.solution).ok, x.task.key); for (const s of [x.task.prompt, ...x.task.hints.map(z => z.text)]) assert.ok(!/[{}]|undefined|NaN/.test(s), s); }
+  }
+});
 test('jeder Fehlercode des Manifests wird ausgelöst', () => assert.deepStrictEqual(Object.keys(manifest.errorCodes).filter(c => !gesehen.has(c)), []));
 console.log(n + ' Tests bestanden (S21 Baumdiagramm).');
