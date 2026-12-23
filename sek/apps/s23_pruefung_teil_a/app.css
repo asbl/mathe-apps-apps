@@ -1,0 +1,68 @@
+/* S23 Probeprüfung Teil A */
+.pa-kopf{ display:flex; flex-direction:column; align-items:stretch; gap:.35rem; }
+.pa-zeile1{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:.4rem .9rem; }
+.pa-leiste{ display:flex; flex-wrap:wrap; gap:.3rem .9rem; }
+.pa-block{ display:flex; flex-direction:column; gap:.1rem; }
+.pa-blockname{ font-size:1rem; line-height:1.1; color:var(--mute); }
+.pa-nummern{ display:flex; gap:.25rem; }
+.pa-nr{ width:48px; height:48px; border:.12rem solid #8a9399; border-radius:.7rem; background:#fff; font-size:1.1rem; font-weight:700; color:var(--ink); }
+.pa-nr.is-da{ background:#bcd3ea; border-color:#0d4f97; }
+.pa-nr.is-teil{ background:linear-gradient(135deg,#bcd3ea 50%,#fff 50%); border-color:#0d4f97; }
+.pa-nr.is-blass{ border-style:dashed; color:var(--mute); }
+.pa-nr.is-jetzt{ box-shadow:0 0 0 .2rem var(--star); }
+.pa-uhr{ min-height:48px; padding:0 .7rem; border:.1rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; color:var(--ink); }
+.pa-uhr.is-knapp{ border-color:var(--hint); color:var(--hint-ink); }
+.pa-abgeben{ min-height:48px; }
+.pa-aufgabe{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .6rem; }
+.pa-teil,.pa-abwahl{ min-height:48px; padding:0 .8rem; border:.1rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; color:var(--ink); }
+.pa-teil.is-sel{ background:var(--accent-soft); border-color:var(--accent-d); }
+.pa-teil.is-da::after{ content:" ✓"; color:#0d4f97; }
+.pa-abwahl{ border-color:transparent; background:none; font-weight:400; text-decoration:underline; }
+.pa-coach{ align-items:center; }
+.pa-stand{ margin:0; font-weight:700; }
+.pa-stand .pa-wert{ font-weight:400; }
+.pa-waehlen{ display:flex; flex-direction:column; align-items:center; gap:.7rem; text-align:center; }
+.pa-waehlen .btn-go{ padding:.4rem 1rem; font-size:1.15rem; }
+.pa-karte{ width:100%; margin:0 auto; }
+.pa-regeln{ margin:.2rem 0 .6rem; padding-left:1.2rem; text-align:left; line-height:1.45; }
+.pa-alt{ font-weight:700; }
+.pa-karte{ gap:.3rem; padding-top:.6rem; padding-bottom:.6rem; }
+.pa-karte > p,.pa-karte > h2{ margin:.1rem 0; }
+.pa-hinweis{ color:var(--mute); }
+.pa-liste{ width:100%; margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem .8rem; text-align:left; }
+.pa-erg{ display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:.4rem; padding:.15rem .5rem; border:.1rem solid var(--line); border-left:.4rem solid var(--ok); border-radius:.6rem; }
+.pa-erg.is-falsch{ border-left-color:var(--hint); }
+.pa-erg.is-offen{ border-left-color:#8a9399; }
+.pa-was{ display:flex; flex-direction:column; line-height:1.2; }
+.pa-erg .btn{ min-height:48px; padding:.2rem .8rem; display:grid; place-items:center; color:var(--ink); text-decoration:none; }
+.pa-seite{ gap:.6rem; }
+.pa-seite p{ margin:0; line-height:1.35; }
+.pa-wert{ font-size:1.2rem; }
+.pa-klein{ display:block; color:var(--mute); }
+.pa-tipp{ padding:.4rem .6rem; border-left:.3rem solid var(--hint); background:var(--hintbg); border-radius:.4rem; }
+.screen.pa-result,.screen.pa-seite1{ display:block; height:100%; overflow-y:auto; }
+/* Der Kopf ist höher als in den Übungen: Graph und Bild etwas kleiner */
+.pa .s19-graph .pl-svg{ max-height:36vh; }
+.pa-ansicht .s22-svg{ height:36vh; }
+@media (orientation:portrait){ .pa .s19-graph .pl-svg{ max-height:20vh; } .pa-ansicht .s22-svg{ height:20vh; } .pa-coach:has(.pa-stand:empty){ display:none; } }
+@media (max-width:599px){      /* Handy: Nummern in einer Zeile, darunter Teilaufgaben, Uhr und Abgeben */
+  .pa-kopf{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.25rem .15rem; padding:0; }
+  .pa-zeile1,.pa-aufgabe{ display:contents; }
+  .pa-leiste{ order:0; flex:1 1 100%; flex-wrap:nowrap; justify-content:center; gap:.55rem; }
+  .pa-blockname,.pa-aufgabe > b{ display:none; }
+  .pa-nummern{ gap:.12rem; }
+  .pa-nr{ width:31px; height:40px; border-radius:.45rem; font-size:1rem; }
+  .pa-teil,.pa-abwahl{ order:1; }
+  .pa-uhr,.pa-abgeben{ order:2; }
+  .pa-abwahl{ order:3; }
+  .pa-uhr,.pa-abgeben,.pa-teil,.pa-abwahl{ min-height:40px; min-width:0; padding:0 .25rem; font-size:.76rem; white-space:nowrap; }
+  .pa .s19-graph .pl-svg{ max-height:15vh; }
+  .pa-liste{ display:flex; flex-direction:column; }
+  .pa-karte{ padding-left:.5rem; padding-right:.5rem; }
+  .pa-was{ white-space:nowrap; font-size:.9rem; }
+  .pa-erg .btn{ padding:.2rem .4rem; font-size:.9rem; min-width:0; }
+  .pa .s22-mat{ padding-top:0; }
+  .pa .stage{ min-height:0; padding-top:0; }
+  .pa .prompt{ line-height:1.2; }
+  .pa-seite{ flex-direction:column; }
+}

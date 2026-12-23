@@ -54,6 +54,8 @@
   "punkt.p.r": "Bestimme den Punkt Q auf g, der zu r = {r} gehört.",
   "punkt.p.ebene": "Bestimme den Punkt Q, in dem g die {ebene}-Ebene schneidet.",
   "punkt.p.koord": "Bestimme den Punkt Q auf g mit der {achse}-Koordinate {wert}.",
+  "punkt.p.ebene.durch": "Bestimme den Punkt Q, in dem die Gerade g durch A und B die {ebene}-Ebene schneidet.",
+  "punkt.p.koord.zuh": "g verläuft durch A und parallel zu h. Bestimme den Punkt Q auf g mit der {achse}-Koordinate {wert}.",
   "punkt.h1.r": "Setze r = {r} in die Gleichung ein: Richtungsvektor mal r, dann den Stützvektor addieren.",
   "punkt.h1.ebene": "In der {ebene}-Ebene ist die {achse}-Koordinate 0. Löse {gl}.",
   "punkt.h1.koord": "Bestimme r aus der {achse}-Koordinate: {gl}.",

@@ -41,7 +41,8 @@
     "B_IST_Y": "y-Wert des Punkts als Achsenabschnitt b genommen",
     "AUSGANGSPUNKT": "bei der parallelen Tangente den Ausgangspunkt angegeben",
     "Y_IST_STEIGUNG": "f′(x) statt f(x) als y-Koordinate angegeben",
-    "Y_FALSCH": "Stelle richtig, y-Koordinate falsch"
+    "Y_FALSCH": "Stelle richtig, y-Koordinate falsch",
+    "HALB_VERGESSEN": "Dreiecksfläche ohne den Faktor ½ (nur in der Prüfung S23)"
   },
   "erklaerungen": [
     {"id": "tangente", "title": "Tangentengleichung bestimmen", "modes": ["tangente", "steigung", "parallel", "aufgabe"],

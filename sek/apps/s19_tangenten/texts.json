@@ -61,6 +61,13 @@
   "aufgabe.ok": "Richtig, die Aufgabe ist vollständig gelöst. t: {t}, {Q}.",
   "res.aufgabe.3": "Stark! So löst du auch die Aufgabe in der Prüfung.",
 
+  "flaeche.p": "Die Tangente t im Punkt {P} schließt mit den Koordinatenachsen ein Dreieck ein. Berechne seinen Flächeninhalt A.",
+  "flaeche.h1": "Bestimme zuerst t. Die Achsenabschnitte von t sind die Seitenlängen am rechten Winkel.",
+  "flaeche.h2": "t: {t}. Schnittpunkte mit den Achsen: y = {b} und x = {x0}. Der Flächeninhalt ist {A}.",
+  "flaeche.ok": "Richtig: A = {A}.",
+  "tip.HALB_VERGESSEN": "Das ist das Rechteck. Ein Dreieck ist halb so groß.",
+  "tip.WRONG_FLAECHE": "Prüfe die Gleichung von t und ihre Schnittpunkte mit den Achsen.",
+
   "erk.start": "Gesucht ist die Tangente an den Graphen von f im Punkt P(6 | 2).",
   "erk.steigung": "Die Steigung der Tangente ist die Ableitung an der Stelle 6: m = f′(6) = 9.",
   "erk.ansatz": "Jede nicht senkrechte Gerade hat die Form y = m · x + b. Mit m = 9 fehlt nur noch b.",

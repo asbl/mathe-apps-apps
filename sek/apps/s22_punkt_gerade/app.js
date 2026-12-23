@@ -79,13 +79,13 @@
   }
 
   /** Material: Kopf (Gleichungen, Punkte als Text), 3D-Ansicht, Platz für Notizen */
-  function mount(stage, d, kopf, szene) {
+  function mount(stage, d, kopf, szene, pruefung) {
     const wrap = h('div', { class: 's22-mat' });
     stage.append(wrap);
     cur = { wrap, d, loesung: false, kopf: h('div', { class: 's22-kopf' }, kopf), notiz: h('div', { class: 's22-notiz' }) };
     const c = cur;
     cur.raum = raum(() => szene(c));
-    wrap.append(cur.kopf, cur.raum.box, cur.notiz);
+    wrap.append(cur.kopf, ...(pruefung ? [] : [cur.raum.box]), cur.notiz);      // Prüfung: Das drehbare Bild würde die Punktprobe verraten
   }
   const loese = () => { cur.loesung = true; cur.raum.zeichne(); };
   const punktText = (n, p) => h('span', { class: 's22-pt', text: pkt(n, p) });
@@ -256,16 +256,17 @@
   /** Modus mit einer Eingabe */
   function modus(id, ab, o) {
     return {
-      generate(level, lp, rng) {
-        const d = o.daten(level, rng), v = o.werte(d);
-        return { key: id + key(d), prompt: T(o.frage(d), v), data: Object.assign(d, { v }), answerType: id, solution: o.loesung(d),
+      generate(level, lp, rng) { return this.bau(o.daten(level, rng)); },
+      bau(d) {
+        const v = o.werte(d);
+        return { key: id + key(d), prompt: T(o.frage(d), v), data: Object.assign({}, d, { v }), answerType: id, solution: o.loesung(d),
           hints: [hinweis(1, o.h1(d), v), hinweis(2, id + '.h2', v, { show: true })], meta: { ab, competence: id } };
       },
       check(task, ans) { const c = o.pruefe(task.data, ans); return c.ok ? { ok: true, praise: T(id + '.ok', task.data.v) } : c; },
       brief: a => (a.r ? a.r.join(' | ') + ', ' + a.urteil : [].concat(a).join(' | ')),
       label: task => T(o.frage(task.data), task.data.v) + (id === 'gerade' ? '' : ' ' + gText(task.data)),
       praise: task => T(id + '.ok', task.data.v),
-      render(stage, task) { mount(stage, task.data, o.kopf(task.data), o.szene); if (o.extra) o.extra(task.data); },
+      render(stage, task, ctx) { const pr = !!(ctx && ctx.pruefung); mount(stage, task.data, o.kopf(task.data), o.szene, pr); if (o.extra && !pr) o.extra(task.data); },
       input(entry, task, submit) { return o.eingabe(entry, task.data, submit); },
       applyHint(hi, task) { if (hi.stage === 2) loese(); else if (o.zeigH1) o.zeigH1(task.data); },
       afterOk: loese,
@@ -288,9 +289,9 @@
     szene: c => ({ punkte: [{ p: c.d.P, name: 'P', cls: 'is-p' }], geraden: [G(c.d)] })
   });
   const punkt = modus('punkt', 'II', {
-    daten: dPunkt, frage: d => 'punkt.p.' + d.art, h1: d => 'punkt.h1.' + d.art, pruefe: pruefePunkt, loesung: d => d.Q.map(num), eingabe: ePunkt('Q'),
+    daten: dPunkt, frage: d => 'punkt.p.' + d.art + (d.durch ? '.durch' : d.zuH ? '.zuh' : ''), h1: d => 'punkt.h1.' + d.art, pruefe: pruefePunkt, loesung: d => d.Q.map(num), eingabe: ePunkt('Q'),
     werte: d => ({ r: num(d.r), ebene: EBENEN[d.k], achse: ACHSEN[d.k], wert: num(d.wert), gl: num(d.A[d.k]) + ' + r · ' + kl(d.u[d.k]) + ' = ' + num(d.wert), Q: pkt('Q', d.Q) }),
-    kopf: d => [gleichung('g', d.A, d.u)],
+    kopf: d => (d.durch ? [punktText('A', d.A), punktText('B', plus(d.A, d.u))] : d.zuH ? [punktText('A', d.A), gleichung('h', d.zuH, d.u, 's')] : [gleichung('g', d.A, d.u)]),      // durch/zuH: Prüfung, g ist erst aufzustellen
     szene: c => ({ punkte: [{ p: c.d.A, name: 'A' }].concat(c.loesung ? [{ p: c.d.Q, name: 'Q', cls: 'is-q' }] : []), geraden: [G(c.d)] })
   });
   /** Regler für r: Punkt X läuft auf g, die Strecke PX und ihre Länge laufen mit */
@@ -369,9 +370,26 @@
     resultText: resultText('aufgabe')
   };
 
+  /* ---------- Prüfungsaufgaben für S23: je 5 BE, Teilaufgaben an derselben Geraden (Format siehe S19) ---------- */
+  const teilA = (modus, stufe, be, task) => ({ modus, stufe, be, task });
+  const pruefung = {
+    1: [
+      rng => { const q = dPunkt(2, rng), d = dProbe(1, rng, q.A, q.u); return [teilA('probe', 1, 3, probe.bau(d)), teilA('punkt', 2, 2, punkt.bau(q))]; },
+      rng => { const d = dAufgabe(1, rng); return [teilA('gerade', 1, 2, gerade.bau({ art: 'zwei', A: d.A, u: d.u, B: d.B, h: null, k: null })), teilA('punkt', 2, 3, punkt.bau(Object.assign({ durch: true }, d.punkt)))]; }
+    ],
+    2: [
+      rng => wuerfle(() => {
+        const q = dPunkt(2, rng), h0 = drei(() => rng.int(-4, 5));
+        if (q.art !== 'koord' || parallel(minus(h0, q.A), q.u) || parallel(q.A, q.u) || !verschieden(q.A, q.u, plus(q.A, q.u))) return null;
+        return [teilA('gerade', 2, 2, gerade.bau({ art: 'parallel', A: q.A, u: q.u, B: plus(q.A, q.u), h: h0, k: null })), teilA('punkt', 2, 3, punkt.bau(Object.assign({ zuH: h0 }, q)))];
+      }),
+      rng => { const d = dLot(2, rng), r = rng.pick([-1, 2, 3].filter(x => x !== d.r)); return [teilA('punkt', 1, 2, punkt.bau({ art: 'r', A: d.A, u: d.u, r, k: 0, Q: plus(d.A, mal(r, d.u)), wert: 0 })), teilA('lot', 2, 3, lot.bau(d))]; }
+    ]
+  };
+
   /* ---------- Erklärung ---------- */
   LA.app = {
-    modes: { gerade, probe, punkt, lot, aufgabe },
+    modes: { gerade, probe, punkt, lot, aufgabe }, pruefung,
     explanations: {
       gerade: {
         steps: () => ['punkte', 'richtung', 'parameter', 'probe', 'ebene'].map(id => ({ id, text: T('erk.' + id) })),

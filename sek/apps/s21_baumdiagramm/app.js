@@ -78,7 +78,9 @@
     const wrap = h('div', { class: 's21-mat' });
     stage.append(wrap);
     cur = { wrap, d };
-    wrap.append(h('p', { class: 's21-text', text: text(d) }), baum(d, opts || {}), h('p', { class: 's21-legende', text: T('legende', { A: name(d, 0), a: S(d).legende[0], C: name(d, 1), c: S(d).legende[1] }) }));
+    wrap.append(h('p', { class: 's21-text', text: text(d) }));
+    if (opts && opts.nurText) { cur.zweige = []; cur.blaetter = []; return; }      // Prüfung: Der fertige Baum würde die erste Teilaufgabe lösen
+    wrap.append(baum(d, opts || {}), h('p', { class: 's21-legende', text: T('legende', { A: name(d, 0), a: S(d).legende[0], C: name(d, 1), c: S(d).legende[1] }) }));
   }
   const zeigBlaetter = () => blatt(cur.d).forEach((p, k) => { cur.blaetter[k].textContent = zeig(cur.d, p); });
   const zeigBaum = () => { cur.zweige.forEach((z, k) => { z.textContent = cur.d.s[k]; z.classList.remove('is-falsch', 'is-active'); }); };
@@ -175,7 +177,10 @@
   /* ---------- 1 ausfuellen ---------- */
   const ausfuellen = {
     generate(level, lp, rng) {
-      const d = sachverhalt(level, rng), v = Object.assign(basis(d), { ac: zeig(d, blatt(d)[0]) });
+      return this.bau(level, sachverhalt(level, rng));
+    },
+    bau(level, d) {
+      const v = Object.assign(basis(d), { ac: zeig(d, blatt(d)[0]) });
       return { key: 'baum' + level + key(d), prompt: T('ausfuellen.p'), data: d, answerType: 'baum', solution: d.s,
         hints: [hinweis(1, 'ausfuellen.h1.' + level, v), hinweis(2, 'ausfuellen.h2' + (level === 2 ? '.schnitt' : ''), v, { show: true })], meta: { ab: level === 1 ? 'I' : 'II', competence: 'ausfuellen' } };
     },
@@ -200,14 +205,17 @@
   }
   const rechnen = {
     generate(level, lp, rng) {
-      const d = sachverhalt(level, rng), art = rng.chance(0.4) ? 'pfad' : 'summe', i = rng.int(0, 1), j = rng.int(0, 1), z = rechnung(d, art, i, j);
+      return this.bau(sachverhalt(level, rng), rng.chance(0.4) ? 'pfad' : 'summe', rng.int(0, 1), rng.int(0, 1));
+    },
+    bau(d, art, i, j) {
+      const z = rechnung(d, art, i, j);
       const v = { ereignis: ereignis(d, art === 'pfad' ? i : null, j), weg: z.weg, p: zeig(d, z.p) };
-      return { key: art + i + j + key(d), prompt: T('rechnen.p', v), data: Object.assign(d, { z, v }), answerType: 'zahl', solution: v.p,
+      return { key: art + i + j + key(d), prompt: T('rechnen.p', v), data: Object.assign({}, d, { z, v }), answerType: 'zahl', solution: v.p,
         hints: [hinweis(1, 'rechnen.h1.' + art, v), hinweis(2, 'rechnen.h2', v, { show: true })], meta: { ab: art === 'pfad' ? 'I' : 'II', competence: 'rechnen' } };
     },
     check: (task, ans) => { const c = pruefeZahl(ans, task.data.z); return c.ok ? { ok: true, praise: T('rechnen.ok', task.data.v) } : c; },
     brief: String, label: task => T('rechnen.p', task.data.v), praise: task => T('rechnen.ok', task.data.v),
-    render(stage, task) { mount(stage, task.data); },
+    render(stage, task, ctx) { mount(stage, task.data, { nurText: !!(ctx && ctx.pruefung) }); },
     input(entry, task, submit) { const api = eineLuecke(entry, submit), sol = api.solution; api.solution = t => sol(t.solution); return api; },
     applyHint(hi, task) { markiere(task.data.z.pfade); if (hi.stage === 2) zeigBlaetter(); },
     afterOk(task) { zeigBlaetter(); markiere(task.data.z.pfade); },
@@ -224,15 +232,18 @@
   }
   const term = {
     generate(level, lp, rng) {
-      const d = sachverhalt(level, rng), art = rng.pick(['pfad', 'summe', 'gegenpfad', 'gegensumme']), j = rng.int(0, 1), z = termAufgabe(d, art, j);
+      return this.bau(sachverhalt(level, rng), rng.pick(['pfad', 'summe', 'gegenpfad', 'gegensumme']), rng.int(0, 1), lp, rng);
+    },
+    bau(d, art, j, lp, rng) {
+      const z = termAufgabe(d, art, j);
       const wrong = z.wrong.slice(0, lp === 'F' ? 2 : 3), codes = Object.fromEntries(wrong), v = { term: z.term, ereignis: z.right };
-      return { key: art + j + key(d), prompt: T('term.p', v), data: Object.assign(d, { pfade: z.pfade, codes, v }), answerType: 'choice', solution: z.right,
+      return { key: art + j + key(d), prompt: T('term.p', v), data: Object.assign({}, d, { pfade: z.pfade, codes, v }), answerType: 'choice', solution: z.right,
         choices: rng.shuffle([z.right, ...wrong.map(x => x[0])]).map(x => ({ value: x, label: x })),
         hints: [hinweis(1, 'term.h1.' + art, v), hinweis(2, 'term.h2', v, { show: true })], meta: { ab: 'II', competence: 'term' } };
     },
     check: (task, ans) => (ans === task.solution ? { ok: true, praise: T('term.ok') } : fail(task.data.codes[ans] || 'WRONG', task.data.codes[ans] ? 'term.' + task.data.codes[ans] : null)),
     label: task => T('term.p', task.data.v), praise: () => T('term.ok'),
-    render(stage, task) { mount(stage, task.data); },
+    render(stage, task, ctx) { mount(stage, task.data, { nurText: !!(ctx && ctx.pruefung) }); },
     applyHint(hi, task) { if (hi.stage === 2) { zeigBlaetter(); markiere(task.data.pfade); } },
     afterOk(task) { zeigBlaetter(); markiere(task.data.pfade); },
     resultText: resultText('term')
@@ -245,17 +256,24 @@
     const n = d.urne ? (d.urne.r + d.urne.b) * (d.urne.r + d.urne.b - 1) : 100, z = Math.round(b[0] * n), m = Math.round(g * n);
     return { p: b[0] / g, s: bruch(z, m), schnitt: zeig(d, b[0]), gesamt: zeig(d, g), codes: [[d.w[2], 'UMGEKEHRT'], [b[0], 'NUR_SCHNITT'], [g, 'NUR_GESAMT'], [b[2] / g, 'ANDERER_PFAD'], [d.w[0], 'VORHER']] };
   }
+  /** Sachverhalt, bei dem der Rückschluss einen eigenen Wert hat (sonst wäre ein Fehler nicht zu erkennen) */
+  function mitRueckschluss(level, rng) {
+    let d, z;
+    do { d = sachverhalt(level, rng); z = rueckschluss(d); } while (z.codes.some(c => near(c[0], z.p)) && !d.urne);
+    return d;
+  }
   const bedingt = {
     generate(level, lp, rng) {
-      let d, z;
-      do { d = sachverhalt(level, rng); z = rueckschluss(d); } while (z.codes.some(c => near(c[0], z.p)) && !d.urne);
-      const v = Object.assign(basis(d), z, { frage: T('frage.' + d.sach) });
-      return { key: 'bed' + key(d), prompt: T('bedingt.p', v), data: Object.assign(d, { z, v }), answerType: 'zahl', solution: z.s,
+      return this.bau(mitRueckschluss(level, rng));
+    },
+    bau(d) {
+      const z = rueckschluss(d), v = Object.assign(basis(d), z, { frage: T('frage.' + d.sach) });
+      return { key: 'bed' + key(d), prompt: T('bedingt.p', v), data: Object.assign({}, d, { z, v }), answerType: 'zahl', solution: z.s,
         hints: [hinweis(1, 'bedingt.h1', v), hinweis(2, 'bedingt.h2', v, { show: true })], meta: { ab: 'II', competence: 'bedingt' } };
     },
     check: (task, ans) => { const c = pruefeZahl(ans, task.data.z); return c.ok ? { ok: true, praise: T('bedingt.ok', task.data.v) } : c; },
     brief: String, label: task => task.data.v.frage, praise: task => T('bedingt.ok', task.data.v),
-    render(stage, task) { mount(stage, task.data); },
+    render(stage, task, ctx) { mount(stage, task.data, { nurText: !!(ctx && ctx.pruefung) }); },
     input: rechnen.input,
     applyHint(hi) { zeigBlaetter(); markiere([0, 2]); },
     afterOk() { zeigBlaetter(); markiere([0, 2]); },
@@ -301,10 +319,23 @@
     resultText: resultText('aufgabe')
   };
 
+  /* ---------- Prüfungsaufgaben für S23: je 5 BE, Teilaufgaben am selben Sachverhalt (Format siehe S19) ---------- */
+  const teilA = (modus, stufe, be, task) => ({ modus, stufe, be, task });
+  const pruefung = {
+    1: [
+      rng => { const d = sachverhalt(1, rng); return [teilA('ausfuellen', 1, 3, ausfuellen.bau(1, d)), teilA('rechnen', 1, 2, rechnen.bau(d, 'summe', 0, rng.int(0, 1)))]; },
+      rng => { const d = sachverhalt(1, rng), i = rng.int(0, 1), j = rng.int(0, 1); return [teilA('rechnen', 1, 2, rechnen.bau(d, 'pfad', i, j)), teilA('term', 1, 3, term.bau(d, rng.pick(['summe', 'gegenpfad', 'gegensumme']), rng.int(0, 1), 'S', rng))]; }
+    ],
+    2: [
+      rng => { const d = mitRueckschluss(2, rng); return [teilA('ausfuellen', 2, 2, ausfuellen.bau(2, d)), teilA('bedingt', 1, 3, bedingt.bau(d))]; },
+      rng => { const d = sachverhalt(3, rng); return [teilA('rechnen', 3, 2, rechnen.bau(d, 'summe', 0, 1)), teilA('bedingt', 3, 3, bedingt.bau(d))]; }
+    ]
+  };
+
   /* ---------- Erklärung ---------- */
   const BSP = { sach: 'cafe', w: zweige(0.4, 0.8, 0.3), s: zweige(0.4, 0.8, 0.3).map(dez) };
   LA.app = {
-    modes: { ausfuellen, rechnen, term, bedingt, aufgabe },
+    modes: { ausfuellen, rechnen, term, bedingt, aufgabe }, pruefung,
     explanations: {
       baum: {
         steps: () => ['zweige', 'summe', 'pfad', 'gesamt', 'rueck'].map(id => ({ id, text: T('erk.' + id) })),
