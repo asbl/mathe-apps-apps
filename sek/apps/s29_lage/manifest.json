@@ -1,0 +1,244 @@
+{
+  "id": "s29",
+  "file": "s29_lage.html",
+  "title": "Lage von Geraden und Ebenen",
+  "subject": "mathematik",
+  "topic_id": "analytische-geometrie",
+  "subtopic": "lagebeziehungen",
+  "topic": "Analytische Geometrie",
+  "subtitle": "Parallel oder senkrecht, Lage zweier Geraden und zweier Ebenen, Schnittpunkt und Schnittgerade – Übung für den hilfsmittelfreien Teil",
+  "klassen": [
+    12,
+    13
+  ],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "layout": "side",
+  "components": [
+    "mathtasten",
+    "raum"
+  ],
+  "related": [
+    "s22",
+    "s26",
+    "s23"
+  ],
+  "modes": [
+    {
+      "id": "richtung",
+      "title": "Parallel oder senkrecht",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "lage",
+      "title": "Lage zweier Geraden",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "schnitt",
+      "title": "Schnittpunkt zweier Geraden",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "ebenen",
+      "title": "Lage zweier Ebenen",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "sgerade",
+      "title": "Schnittgerade zweier Ebenen",
+      "phase": 3,
+      "ab": "III",
+      "levels": [
+        1,
+        2
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "aufgabe",
+      "title": "Ganze Aufgabe in drei Schritten",
+      "phase": 3,
+      "ab": "II",
+      "levels": [
+        1
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Grundaufgaben",
+      "zr": 100
+    },
+    {
+      "id": 2,
+      "title": "Mit mehr Schritten",
+      "zr": 100
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "mathtasten": 2,
+      "raum": 1
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "VORZEICHEN": "Vorzeichenfehler",
+    "FAKTOR": "Faktor statt gesuchtem Wert",
+    "NICHT_GETEILT": "nicht durch den Koeffizienten von a geteilt",
+    "PARALLEL_VERKANNT": "Parallelität bzw. Vielfaches nicht erkannt",
+    "NICHT_PARALLEL": "für parallel gehalten, obwohl die Vektoren keine Vielfachen sind",
+    "PUNKTPROBE": "echt parallel und identisch verwechselt",
+    "GEMEINSAM": "sich schneidend und windschief verwechselt",
+    "NUR_EINE": "Punkt erfüllt nur eines der beiden Objekte",
+    "SCHNITTKOORD": "Koordinate des Schnittpunkts statt a",
+    "VIELFACHES": "identische und echt parallele Ebenen verwechselt",
+    "SKALAR": "senkrechte Lage falsch beurteilt",
+    "NULLVEKTOR": "Nullvektor bzw. alle Koeffizienten 0",
+    "NORMALE": "Normalenvektor falsch oder mit Richtungsvektor verwechselt",
+    "RICHTUNG": "Richtungsvektor falsch",
+    "RECHTS": "rechte Seite der Ebenengleichung falsch"
+  },
+  "erklaerungen": [
+    {
+      "id": "geraden",
+      "title": "Zwei Geraden: identisch, parallel, schneidend oder windschief",
+      "modes": [
+        "lage",
+        "schnitt",
+        "aufgabe"
+      ],
+      "errorCodes": {
+        "PARALLEL_VERKANNT": "richtung",
+        "NICHT_PARALLEL": "richtung",
+        "PUNKTPROBE": "identisch",
+        "GEMEINSAM": "windschief",
+        "NUR_EINE": "schnitt"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "richtung",
+      "title": "Vektoren auf parallele und senkrechte Lage untersuchen",
+      "modes": [
+        "richtung"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "lage",
+      "title": "Die Lage zweier Geraden untersuchen",
+      "modes": [
+        "lage"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "schnitt",
+      "title": "Den Schnittpunkt zweier Geraden bestimmen",
+      "modes": [
+        "schnitt"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "ebenen",
+      "title": "Die Lage zweier Ebenen untersuchen",
+      "modes": [
+        "ebenen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "sgerade",
+      "title": "Die Schnittgerade zweier Ebenen bestimmen",
+      "modes": [
+        "sgerade"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "aufgabe",
+      "title": "Eine zusammenhängende Aufgabe zu Geraden und Ebenen lösen",
+      "modes": [
+        "aufgabe"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

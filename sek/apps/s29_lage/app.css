@@ -1,0 +1,80 @@
+/* S29 Lage von Geraden und Ebenen */
+.s29-mat{ display:flex; flex-direction:column; align-items:center; gap:.4rem; width:100%; }
+.s29-kopf{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.3rem 1.4rem; font-size:1.2rem; }
+.s29-pt,.s29-e{ font-weight:700; white-space:nowrap; }
+.s29-notiz{ display:flex; flex-wrap:wrap; justify-content:center; gap:.1rem 1.2rem; }
+.s29-mat .raum-flaeche.is-zweit{ fill:#3b7dd8; stroke:#1f5aa8; }
+.s29-mat .raum-strecke.is-zweit{ stroke:#6b7378; }
+/* Eingabe */
+.s29-ein{ font-size:1.15rem; flex-direction:column; align-items:center; gap:.3rem; }
+.s29-zeile{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem .35rem; }
+.s29-links{ display:flex; gap:.35rem; }
+.s29-gruppe,.s29-koord{ display:flex; align-items:center; gap:.25rem; white-space:nowrap; }
+.s29-ein .raum-gl,.s29-ein .raum-vek{ gap:.2rem; }
+.s29-luecke{ width:3.3rem; height:48px; min-height:48px; font-size:1.1rem; }
+.s29-wahl{ align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:.4rem; border-radius:.7rem; }
+.s29-urteil{ min-height:48px; padding:.1rem .5rem; line-height:1.15; }
+.s29-urteil.is-sel{ background:var(--accent-soft); border-color:var(--accent-d); opacity:1; }
+.s29-feld{ display:contents; }
+.s29-schritt{ font-weight:700; color:var(--mute); }
+@media (orientation:portrait){
+  .s29-schritt{ flex:1 1 100%; text-align:center; }
+  .round .entry:has(.s29-ein),.round .entry:has(.s29-wahl){ flex-wrap:wrap; }
+  .round .entry .s29-ein{ flex:1 1 100%; }
+  .s29-zeile{ flex-wrap:nowrap; }
+  .s29-wahl{ flex:1 1 100%; flex-direction:row; flex-wrap:wrap; }
+  .s29-urteil{ flex:1 1 40%; }
+}
+@media (max-width:599px) and (orientation:portrait){
+  .s29-kopf{ font-size:1rem; }
+  .s29-mat{ gap:.15rem; }
+  .s29-schritt{ display:none; }
+  .round .s29-ein{ padding:0; }
+  .s29-luecke{ width:2.7rem; }
+  .s29-ein:has(.raum-gl) .s29-luecke{ width:3.4rem; }
+  .s29-links,.s29-zeile,.s29-gruppe{ gap:.15rem; }
+  .s29-kopf:has(.raum-vek) + .raum-box .raum-svg{ height:13.5vh; }
+}
+/* kleines Handy hochkant: das Bild erscheint erst mit der Lösung, vorher gehört der Platz den Gleichungen */
+@media (max-width:599px) and (orientation:portrait) and (max-height:700px){
+  .round:not(.pa) .s29-mat:not(.is-geloest) .raum-box{ display:none; }
+  .round:has(.s29-mat):not(.pa) .prompt{ font-size:.9rem; line-height:1.2; }
+  .round:has(.s29-mat):not(.pa) .stage{ min-height:0; padding:0; }
+  .round:has(.s29-mat):not(.pa) .work{ padding-top:.25rem; padding-bottom:.2rem; gap:.15rem; }
+  .s29-kopf{ font-size:.9rem; gap:.2rem .8rem; }
+  .round .s29-ein .s29-luecke{ height:40px; min-height:40px; }
+  .s29-kopf .raum-vek{ line-height:1; gap:0; }
+  .s29-ein .raum-gl{ flex-wrap:wrap; justify-content:center; }      /* Spalten als Zeilen, auch in der Probeprüfung */
+  .s29-ein .raum-vek{ grid-auto-flow:column; }
+  .round.pa:has(.s29-mat) .prompt{ font-size:.85rem; }
+  .round.pa .s29-mat{ padding-top:0; }
+  .round.pa .s29-ein .s29-luecke{ height:32px; min-height:32px; }
+  .round.pa:has(.s29-mat) .mt-key{ height:40px; min-height:40px; }
+}
+/* Handy quer: Aufgabe über die ganze Breite, sonst reicht die Höhe neben der Tastatur nicht */
+@media (orientation:landscape) and (max-height:500px) and (min-width:761px){
+  .layout-side .round:has(.s29-mat):not(.pa){ grid-template-columns:minmax(0,1fr) 16rem; grid-template-rows:auto auto minmax(0,1fr) auto; grid-template-areas:"p p" "q q" "s e" "c e"; gap:.25rem 1rem; }
+  .layout-side .round[data-side="left"]:has(.s29-mat):not(.pa){ grid-template-columns:16rem minmax(0,1fr); grid-template-areas:"p p" "q q" "e s" "e c"; }
+  .layout-side .round:has(.s29-mat):not(.pa) .prompt-row{ padding:.2rem .6rem .2rem .8rem; }
+  .layout-side .round:has(.s29-mat):not(.pa) .prompt{ font-size:.9rem; }
+  .round:has(.s29-mat):not(.pa) .stage{ padding:.2rem; min-height:0; overflow-y:auto; }
+  .round:has(.s29-mat):not(.pa) .coach .mascot{ display:none; }
+  .round:has(.s29-mat):not(.pa) .mt-key{ height:40px; min-height:40px; }
+  .round:has(.s29-mat):not(.pa) .mt-keys{ gap:.2rem; }
+  .round:has(.s29-mat):not(.pa) .s29-ein{ gap:.15rem; padding:0; font-size:1rem; }
+  .round:has(.s29-mat):not(.pa) .s29-luecke{ height:32px; min-height:32px; width:2.6rem; font-size:1rem; }
+  .layout-side .round:has(.s29-ein .raum-gl):not(.pa){ grid-template-columns:minmax(0,1fr) 22rem; }
+  .layout-side .round[data-side="left"]:has(.s29-ein .raum-gl):not(.pa){ grid-template-columns:22rem minmax(0,1fr); }
+  .round:has(.s29-mat):not(.pa) .s29-ein .raum-gl .s29-luecke{ width:2.2rem; }
+  .layout-side .round:has(.s29-zeile):not(.pa){ grid-template-columns:minmax(0,1fr) 22rem; }
+  .layout-side .round[data-side="left"]:has(.s29-zeile):not(.pa){ grid-template-columns:22rem minmax(0,1fr); }
+  .round:has(.s29-mat):not(.pa) .s29-zeile{ flex-wrap:nowrap; }
+  .round:has(.s29-mat):not(.pa) .s29-zeile .s29-luecke{ width:2.2rem; }
+  .round:has(.s29-mat):not(.pa) .s29-ein .raum-vek{ grid-auto-flow:column; }
+  .round:not(.pa) .s29-mat{ gap:.1rem; }
+  .round:not(.pa) .s29-mat:not(.is-geloest) .raum-box{ display:none; }
+  .round:not(.pa) .s29-mat.is-geloest .raum-svg{ height:28vh; }
+  .s29-kopf{ font-size:.95rem; }
+  .s29-schritt{ display:none; }
+  .s29-urteil{ min-height:40px; }
+}

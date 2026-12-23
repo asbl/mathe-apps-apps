@@ -1,5 +1,5 @@
 /* node apps/s23_pruefung_teil_a/tasks.test.js – Aufbau des Bogens, Bewertung, Texte je App, Wiederherstellung aus der Startzahl.
-   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24, S25, S26, S27 und S28. */
+   Die Aufgaben selbst prüfen die Tests von S19, S21, S22, S24, S25, S26, S27, S28 und S29. */
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -69,6 +69,8 @@ test('Antworten lesbar', () => {
   assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'stamm' }, 'F(x)=x^2+c').formel, 'F(x)=x^2+c'); assert.strictEqual(anzeige({ app: 's25_integrale', modus: 'deuten' }, '-5/2'), '-5/2');
   const s26 = (art, a, modus) => anzeige({ app: 's26_ebenen', modus, task: { data: { art } } }, a);
   assert.strictEqual(s26('drei', ['−1', '0', '3/2', '4']), '−x + (3/2)z = 4'); assert.strictEqual(s26('normal', ['0', '1', '−2', '0']), 'y − 2z = 0'); assert.strictEqual(s26('koord', ['5']), 'a = 5'); assert.strictEqual(s26('spiegel', ['1', '2', '3']), 'P′(1 | 2 | 3)');
+  const s29 = (art, a) => anzeige({ app: 's29_lage', modus: 'x', task: { data: { art } } }, a);
+  assert.strictEqual(s29('koord', ['5']), 'a = 5'); assert.strictEqual(s29('spunkt', ['1', '2', '3']), 'S(1 | 2 | 3)'); assert.strictEqual(s29('sgerade', ['1', '2', '3', '0', '1', '−1']), 'x = (1; 2; 3) + t · (0; 1; −1)'); assert.strictEqual(s29('eg', ['1', '0', '−2', '4']), 'x − 2z = 4');
   assert.strictEqual(z('punkt', ['1', '−2', '0']), 'Q(1 | −2 | 0)'); assert.strictEqual(z('rechnen', undefined), 'keine Antwort');
 });
 console.log(n + ' Tests bestanden (S23 Probeprüfung Teil A).');

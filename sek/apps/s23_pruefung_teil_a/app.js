@@ -7,7 +7,7 @@
   'use strict';
   const LA = g.LA;
   const T = (k, v, i) => LA.t(k, v, i), h = (...a) => LA.h(...a);
-  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale', 's28_graphen'], geometrie: ['s22_punkt_gerade', 's26_ebenen'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung', 's27_vierfeldertafel'] };
+  const GEBIET = { analysis: ['s19_tangenten', 's25_integrale', 's28_graphen'], geometrie: ['s22_punkt_gerade', 's26_ebenen', 's29_lage'], stochastik: ['s21_baumdiagramm', 's24_binomialverteilung', 's27_vierfeldertafel'] };
   /* bloecke: { wahl: 0 = Pflicht, sonst Anzahl der zu wählenden Aufgaben; niveau; plaetze: Sachgebiete }.
      Die Aufgabenart wird ausgelost, innerhalb eines Bogens kommt keine zweimal vor. Gibt es zu einem
      Sachgebiet mehrere Apps, wechseln sich die Themen ab. */
@@ -62,6 +62,13 @@
       if (t.modus === 'lage') return 'n · u = ' + a.w + ' – ' + T('urteil.' + a.urteil);
       return { achsen: 'x = ' + a[0] + ',  y = ' + a[1] + ',  z = ' + a[2], koord: 'a = ' + a[0], abstand: String(a[0]), g: 'S(' + a.join(' | ') + ')', durch: 'S(' + a.join(' | ') + ')', spiegel: 'P′(' + a.join(' | ') + ')' }[d.art] || ebene(a);
     }
+    if (t.app === 's29_lage') {
+      const art = t.task.data.art;
+      if (art === 'geraden' || art === 'ebenen') return T('urteil.' + a);
+      if (art === 'spunkt') return 'S(' + a.join(' | ') + ')';
+      if (art === 'sgerade' || art === 'koordebene') return 'x = (' + a.slice(0, 3).join('; ') + ') + t · (' + a.slice(3).join('; ') + ')';
+      return art === 'eg' ? ebene(a) : 'a = ' + a[0];
+    }
     if (t.app === 's25_integrale' && t.modus === 'stamm') return formel('F(x)=' + String(a).replace(/^F(\(x\)|\\left\(x\\right\))?=/, ''));
     if (t.app === 's27_vierfeldertafel' && t.modus === 'ausfuellen') return a.slice(0, 3).join(' / ') + ';  ' + a.slice(3, 6).join(' / ') + ';  ' + a.slice(6).join(' / ');
     if (t.app === 's28_graphen') return t.modus === 'ablesen' ? 'x = ' + String(a).replace('-', '−') : t.task.choices && /^[ABC]$/.test(a) ? 'Graph ' + a : String(a);
@@ -80,7 +87,7 @@
     }
   }
   function zeigeWert(t, a) {
-    const w = anzeige(t, a), el = h('b', { class: 'pa-wert' });
+    const w = mitTexten(t.app, () => anzeige(t, a)), el = h('b', { class: 'pa-wert' });      // auch in der Auswertung mit den Texten der App
     if (w.formel) LA.mathfield.renderStatic(el, w.formel); else el.textContent = w;
     return el;
   }
@@ -225,7 +232,7 @@
     function ergebnis(erg, sum, r) {
       const ext = LA.ext.resultActions({ shell, summary: sum, round: r, locked: !!p.lock }), frei = !p.lock && !LA.data.build.scorm;      // Links nur, wo die Nachbar-Apps erreichbar sind
       const zeile = z => {
-        const art = z.ans === undefined ? 'offen' : z.ok ? 'ok' : 'falsch', ziel = LA.teile[z.t.app].app.modes[z.t.modus] ? z.t.modus : { flaeche: 'tangente', mup: 'aufgabe', kterm: 'term' }[z.t.modus];
+        const art = z.ans === undefined ? 'offen' : z.ok ? 'ok' : 'falsch', ziel = LA.teile[z.t.app].app.modes[z.t.modus] ? z.t.modus : { flaeche: 'tangente', mup: 'aufgabe', kterm: 'term', ebene: 'aufgabe' }[z.t.modus];
         return h('li', { class: 'pa-erg is-' + art }, h('span', { class: 'pa-was' }, h('b', { text: z.a.nr + ' ' + 'ab'[z.i] + ')  ' + T('pa.von', { k: z.ok ? z.t.be : 0, n: z.t.be }) }), h('span', { text: T('pa.g.' + z.a.gebiet) })),
           h('button', { type: 'button', class: 'btn btn-small', text: T('pa.ansehen'), 'aria-label': T('pa.ansehen.nr', { n: z.a.nr + ' ' + 'ab'[z.i] }), onclick: () => ansehen(z, erg, sum, r) }),
           frei && !z.ok ? h('a', { class: 'btn btn-small', href: `${z.t.app}.html?modus=${ziel}&stufe=${z.t.stufe}`, text: T('pa.ueben') }) : null);
