@@ -10,14 +10,14 @@ require('./app.js');
 const LA = globalThis.LA, M = LA.app.modes, K = LA.app.kern;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
-const codes = Object.keys(manifest.errorCodes), glatt = s => s.replace(/ /g, ' ');
+const umformCodes = new Set(), codes = Object.keys(manifest.errorCodes), glatt = s => s.replace(/ /g, ' ');
 /** Wert einer Seite, unabhängig vom Kern gerechnet; 720 ist durch alle Nenner der Generatoren teilbar */
 const wert = (ts, x) => ts.reduce((s, t) => s + t.k * (t.in ? wert(t.in, x) : t.x ? x / (t.d || 1) : 1), 0);
 const diff = (eq, x) => wert(eq.l, x) - wert(eq.r, x), nah = (a, b) => Math.abs(a - b) < 1e-6;
 /** Hat eq genau die Lösungsmenge von e = { x } | { fall }? Lineare Funktion: zwei Stellen genügen. */
 const passt = (eq, e) => (e.fall === 'alle' ? nah(diff(eq, 0), 0) && nah(diff(eq, 7), 0) : e.fall === 'keine' ? nah(diff(eq, 0), diff(eq, 7)) && !nah(diff(eq, 0), 0) : nah(diff(eq, e.x), 0) && !nah(diff(eq, e.x + 1), 0));
 const sauber = s => assert.ok(typeof s === 'string' && s && !/[{}]|undefined|NaN|null|--|\+ −|− −|\+ −|s20\./.test(s), 'Text: ' + s);
-const RUNDEN = manifest.modes.filter(m => !m.free);
+const RUNDEN = manifest.modes.filter(m => ['entdecken', 'ueben'].includes(m.id));
 const alle = (fn, je) => { for (const m of RUNDEN) for (const level of m.levels) for (const lp of ['F', 'S', 'Fuchs']) { const rng = LA.rng.mulberry32(level * 13 + lp.length); for (let i = 0; i < (je || 400); i++) fn(M[m.id].generate(level, lp, rng), m.id, level, lp, rng); } };
 /** alle erlaubten Schritte einer Gleichung */
 const schritte = eq => {
@@ -110,7 +110,7 @@ test('Fragen: genau eine richtige Antwort, falsche Auswahl ist wirklich falsch, 
     const e = K.fertig(eq);
     if (e && e.fall) { const f = K.frageFall(eq); assert.strictEqual(f.optionen.filter(o => !o.code).length, 1); pruefeTip(f, 'SONDERFALL', f.frage); }
   }, 200);
-  assert.deepStrictEqual([...gesehen].sort(), codes.slice().sort());
+  [...gesehen].forEach(c => umformCodes.add(c));
 });
 
 test('Einzelfälle: Schreibweise, Klammern, Brüche, Aufheben', () => {
@@ -138,6 +138,76 @@ test('Eigene Gleichungen: Lesen, Ablehnen, Lösen', () => {
   for (const [s, f] of [['3x+5', 'gleich'], ['=3', 'gleich'], ['1=2=x', 'gleich'], ['x^2=4', 'form'], ['3y=6', 'form'], ['1,5x=3', 'form'], ['2(x+1=4', 'form'], ['3x 5=1', 'form'], ['5=5', 'ohnex'], ['x=3', 'fertig'], ['3x=10', 'bruch'], ['x/0=1', 'form'], ['0x=1', 'form'], ['(x+1)(x+2)=0', 'form'], ['3/4x=6', 'form'], ['1000x=1', 'form'], ['<b>=x', 'form']]) assert.strictEqual(K.lies(s).fehler, 's20.lies.' + f, s);
   assert.deepStrictEqual(K.liste(' 3x=6 ;\n\n2x=4;'), ['3x=6', '2x=4']);
 });
+
+/* ---------- weitere Aspekte ---------- */
+const jede = (id, fn, je) => { const m = manifest.modes.find(x => x.id === id); for (const level of m.levels) for (const lp of ['F', 'S', 'Fuchs']) { const rng = LA.rng.mulberry32(level * 17 + lp.length); for (let i = 0; i < (je || 500); i++) { const t = M[id].generate(level, lp, rng); t.hints.forEach(z => sauber(z.text)); sauber(t.prompt); sauber(M[id].praise(t)); sauber(M[id].label(t)); fn(t, level, lp); } } };
+const merke = c => { assert.ok(codes.includes(c), c); umformCodes.add(c); };
+const minus = w => String(w).replace('-', '−');
+/** Seite eines angezeigten Gleichungstextes ausrechnen, ohne den Kern */
+const rechne = (s, x) => Function('return ' + glatt(s).replace(/−/g, '-').replace(/(\d*)x(?:\/(\d+))?/g, (_, k, d) => (k || 1) + '*(' + x + ')/' + (d || 1)).replace(/(\d)\(/g, '$1*(').replace(/^\(|(?<![\d*])\((?=\()/g, '('))();
+const loestText = (s, x) => { const [l, r] = s.split(' = '); return nah(rechne(l, x), rechne(r, x)); };
+
+test('Waage: Lösung stimmt, Mengen passen auf die Schalen, Fehlertypen', () => jede('waage', (t, level) => {
+  const { eq, x, falsch } = t.data;
+  assert.ok(passt(eq, { x }) && t.solution === x && x > 1); assert.ok(M.waage.check(t, String(x)).ok);
+  for (const s of ['l', 'r']) { assert.ok(eq[s].every(z => z.k > 0)); assert.ok(eq[s].filter(z => !z.x).reduce((a, z) => a + z.k, 0) <= 18); assert.ok(eq[s].filter(z => z.x).reduce((a, z) => a + z.k, 0) <= 4); }
+  assert.strictEqual(eq.l.concat(eq.r).filter(z => z.x).length, level === 3 ? 2 : 1);
+  for (const [w] of falsch) { const r = M.waage.check(t, w); assert.strictEqual(r.ok, false); merke(r.errorCode); sauber(r.tip); }
+  sauber(M.waage.check(t, 99).tip);
+}));
+
+test('Probe: Werte und Urteil unabhängig nachgerechnet, beide Fälle kommen vor', () => {
+  const zaehl = { ja: 0, nein: 0 };
+  jede('probe', t => {
+    const d = t.data, [l, r] = d.start.split(' = '), fs = K.fragenProbe(d);
+    assert.ok(nah(rechne(l, d.p), d.L) && nah(rechne(r, d.p), d.R), d.start + ' bei ' + d.p);
+    zaehl[d.L === d.R ? 'ja' : 'nein']++;
+    for (const f of fs.slice(0, -1)) {
+      sauber(f.frage); sauber(f.danach); sauber(f.tip('RECHENFEHLER')); assert.strictEqual(f.pruefe(''), null);
+      const w = f.danach.split(' = ').pop(); assert.ok(f.pruefe(w).ok);
+      for (let v = -300; v <= 300; v++) { const e = f.pruefe(minus(v)); if (e.code) { merke(e.code); if (e.code !== 'RECHENFEHLER') sauber(f.tip(e.code)); } else assert.strictEqual(minus(v), w); }
+    }
+    const f = fs[fs.length - 1], gut = f.optionen.filter(o => !o.code); assert.strictEqual(gut.length, 1); assert.strictEqual(gut[0].label.includes('keine'), !loestText(d.start, d.p)); merke('PROBE_GEDEUTET'); sauber(f.tip('PROBE_GEDEUTET'));
+  }, 60);
+  assert.ok(zaehl.ja > 200 && zaehl.nein > 200, JSON.stringify(zaehl));
+});
+
+test('Fehler finden: genau eine falsche Zeile, alle anderen folgen richtig; Verbesserung eindeutig', () => {
+  let ohne = 0; const arten = new Set();
+  jede('fehler', (t, level) => {
+    const d = t.data, x = K.loese(d.eq).x, z = d.zeilen, [suche, besser] = K.fragenFehler(d), ende = Number(d.ende.replace('−', '-'));
+    assert.ok(z.length >= 3 && z.length <= 10); z.forEach(q => sauber(q.text));
+    z.forEach((q, i) => assert.strictEqual(loestText(q.text, x), !d.falsch || i < d.falsch, d.start + ' Zeile ' + (i + 1) + ': ' + q.text));      // vor dem Fehler passt die Lösung, danach nicht mehr
+    if (d.falsch) z.slice(d.falsch).forEach(q => assert.ok(loestText(q.text, ende), 'Folgezeilen passen zum falschen Ergebnis: ' + q.text));
+    for (let i = 0; i < z.length; i++) { const r = suche.pruefe(i); assert.strictEqual(!!r.ok, i === d.falsch); if (r.code) { merke(r.code); sauber(suche.tip(r.code)); } }
+    if (!d.falsch) { ohne++; assert.ok(level > 1); assert.strictEqual(besser, undefined); return; }
+    arten.add(d.art); sauber(besser.frage);
+    const gut = besser.optionen.filter(o => !o.code); assert.strictEqual(gut.length, 1); assert.strictEqual(new Set(besser.optionen.map(o => o.label)).size, besser.optionen.length); assert.ok(besser.optionen.length >= 2);
+    besser.optionen.forEach(o => { assert.strictEqual(loestText(o.label, x), !o.code, d.start + ': ' + o.label); if (o.code) { merke(o.code); sauber(besser.tip(o.code)); } });
+  });
+  assert.ok(ohne > 300);
+  assert.deepStrictEqual([...arten].sort(), ['KLAMMER_NUR_ERSTER', 'KLAMMER_VORZEICHEN', 'MAL_STATT_TEILEN', 'STRICH_STATT_PUNKT', 'TEILEN_STATT_MAL', 'VORZEICHEN_SEITENWECHSEL', 'VORZEICHEN_TEILEN', 'VORZEICHEN_ZUSAMMENFASSEN']);
+});
+
+test('Aufstellen: Zahlen des Textes nachgerechnet, genau eine passende Gleichung, alle Geschichten kommen vor', () => {
+  const gesehen = new Set();
+  const PRUEF = {      // [Zahlen in der Reihenfolge des Textes], x → stimmt die Geschichte?
+    taxi: ([b, a, c], x) => b + a * x === c, sparen: ([b, a, c], x) => b + a * x === c, zahl: ([a, b, c], x) => x * a + b === c, hefte: ([a, b, c], x) => a * x + b === c,
+    zahlminus: ([a, b, c], x) => x * a - b === c, gutschein: ([a, b, c], x) => a * x - b === c, band: ([a, b, c], x) => a * x - b === c,
+    sparenbeide: ([b, a, e, m], x) => b + a * x === e + m * x, tarif: ([b, a, e, m], x) => b + a * x === e + m * x, zahlbeide: ([a, b, m, e], x) => a * x + b === m * x + e,
+    zahlklammer: ([b, a, c], x) => (x + b) * a === c, kino: ([a, b, c], x) => a * (x + b) === c, rechteck: ([b, c], x) => 2 * (x + x + b) === c };
+  jede('aufstellen', t => {
+    const d = t.data, zahlen = d.text.match(/\d+/g).map(Number), [f1, f2] = K.fragenAufstellen(d);
+    [d.text, d.gesucht, d.antwort].forEach(sauber); gesehen.add(d.schluessel);
+    assert.ok(PRUEF[d.schluessel](zahlen, d.x), d.text + ' x = ' + d.x); assert.ok(loestText(d.start, d.x), d.start);
+    const gut = f1.optionen.filter(o => !o.code); assert.strictEqual(gut.length, 1); assert.strictEqual(gut[0].label, d.start); assert.ok(f1.optionen.length >= 3); assert.strictEqual(new Set(f1.optionen.map(o => o.label)).size, f1.optionen.length);
+    f1.optionen.filter(o => o.code).forEach(o => { merke(o.code); sauber(f1.tip(o.code)); assert.ok(!loestText(o.label, d.x), 'Ablenker ist falsch: ' + o.label); });
+    assert.ok(f2.pruefe(minus(d.x)).ok); assert.strictEqual(f2.pruefe('999').code, 'RECHENFEHLER'); sauber(f2.tip('RECHENFEHLER'));
+  });
+  assert.deepStrictEqual([...gesehen].sort(), Object.keys(PRUEF).sort());
+});
+
+test('Jeder Fehlercode des Manifests kommt in einer Übung vor', () => assert.deepStrictEqual([...umformCodes].sort(), codes.slice().sort()));
 
 test('Erklärungen: Manifest und App-Inhalt passen zusammen', () => {
   for (const e of manifest.erklaerungen) {

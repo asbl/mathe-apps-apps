@@ -34,7 +34,7 @@ async function run(browser) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S&leise=1');
-  eq(await page.locator('.mode-title').allTextContents(), ['Umformen entdecken', 'Selbst umformen', 'Eigene Gleichungen'], 'drei Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Waage: Was ist im Paket?', 'Probe: Passt die Zahl?', 'Umformen entdecken', 'Selbst umformen', 'Fehler im Rechenweg finden', 'Gleichungen aufstellen', 'Eigene Gleichungen'], 'sieben Übungen');
 
   section('Entdecken: ziehen, Rechnung auf beiden Seiten');
   await start(page, Q + '&modus=entdecken&stufe=1&seed=1');
@@ -201,6 +201,81 @@ async function run(browser) {
     eq((await letzter(page) || {}).ok, true, lp + ' Stufe ' + st);
   }
 
+  section('Waage');
+  const daten = () => page.evaluate(() => JSON.parse(JSON.stringify(Object.assign({ loesungszahl: LA.shell.task.solution }, LA.shell.task.data))));
+  const oeffne = async (q, wahl) => { await page.goto(URL0 + q); if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click(); await page.waitForSelector(wahl); };
+  const suche = async (q, wahl, pred) => { for (let i = 1; i < 200; i++) { await oeffne(q + '&seed=' + i, wahl); const d = await daten(); if (pred(d)) return d; } throw new Error('Aufgabe nicht gefunden: ' + q); };
+  const ziffern = async z => { for (const c of String(z)) await page.locator('.np-key', { hasText: new RegExp('^' + c + '$') }).click(); await page.locator('.np-ok').click(); };
+  const knopfText = t => page.locator('.gu-option', { hasText: genau(t) });
+  let d = await suche(Q + '&modus=waage&stufe=3', '.gu-paket', z => z.falsch.some(f => f[1] === 'TEILEN_VERGESSEN'));
+  await shotAll(page, 'waage');
+  const pakete = await page.locator('.gu-paket').count(), klein = Math.min(...['l', 'r'].map(s => d.eq[s].find(t => t.x).k));
+  for (let i = 0; i < klein; i++) await page.locator('.gu-paket').first().click();
+  eq(await page.locator('.gu-paket').count(), pakete - 2 * klein, 'Pakete verschwinden auf beiden Seiten');
+  await page.locator('.gu-paket').first().click();
+  ok((await info(page)).includes('kippt die Waage'), 'nur auf einer Seite: Hinweis');
+  while (await page.locator('.gu-kugeln').count() === 2) await page.locator('.gu-kugeln').first().click();
+  ok(/^\d?x = \d+$|^\d+ = \d?x$/.test(await page.locator('.gu-zahl').textContent()), 'Gleichung läuft mit: ' + await page.locator('.gu-zahl').textContent());
+  await ziffern(d.falsch.find(f => f[1] === 'TEILEN_VERGESSEN')[0]);
+  eq(await errs(page), ['TEILEN_VERGESSEN'], 'alle Pakete zusammen statt eines');
+  await ziffern(d.x);
+  eq((await letzter(page)).ok, true, 'gelöst');
+
+  section('Probe');
+  d = await suche(Q + '&modus=probe&stufe=1', '.gu-anzeige', z => z.L !== z.R && z.p > 0 && z.p < 10);
+  const [k0, b0] = d.eq.l.map(t => t.k);
+  await tippe(page, String(k0 * 10 + d.p + b0));
+  eq(await errs(page), ['EINSETZEN_ZIFFER'], '3x als 34 gelesen');
+  await shotAll(page, 'probe');
+  await tippe(page, String(d.L));
+  eq(await page.locator('.gu-schritt').count(), 1, 'Rechnung wird festgehalten');
+  await shotAll(page, 'probe_urteil');
+  await knopfText('x = ' + d.p + ' ist eine Lösung').click();
+  eq(await errs(page), ['EINSETZEN_ZIFFER', 'PROBE_GEDEUTET'], 'falsch gedeutet');
+  await knopfText('x = ' + d.p + ' ist keine Lösung').click();
+  eq((await letzter(page)).ok, true, 'gelöst');
+
+  section('Fehler finden');
+  d = await suche(Q + '&modus=fehler&stufe=4', '.gu-zeilenknopf', z => z.falsch > 1 && z.falsch < z.zeilen.length - 1);
+  await shotAll(page, 'fehler');
+  await page.locator('.gu-zeilenknopf[data-zeile="' + (d.falsch + 1) + '"]').click();
+  eq(await errs(page), ['FOLGEFEHLER'], 'Folgezeile gewählt');
+  await page.locator('.gu-zeilenknopf[data-zeile="' + d.falsch + '"]').click();
+  eq(await page.locator('.is-fehler').count(), 1, 'falsche Zeile markiert');
+  await shotAll(page, 'fehler_verbessern');
+  await page.locator('.gu-option').nth(d.optionen.findIndex(o => !o.code)).click();
+  eq((await letzter(page)).ok, true, 'verbessert');
+  d = await suche(Q + '&modus=fehler&stufe=2', '.gu-zeilenknopf', z => z.falsch === 0);
+  await page.locator('.gu-zeilenknopf').first().click();
+  eq(await errs(page), ['ZEILE_STIMMT'], 'richtige Zeile beschuldigt');
+  await knopfText('Alles richtig').click();
+  eq((await letzter(page)).ok, true, 'Rechenweg ohne Fehler erkannt');
+
+  section('Aufstellen');
+  for (const [st, wer] of [[1, 'taxi'], [4, 'rechteck'], [3, 'tarif']]) {
+    d = await suche(Q + '&modus=aufstellen&stufe=' + st, '.gu-option', z => z.schluessel === wer);
+    if (st !== 1) await shotAll(page, 'aufstellen_' + wer);
+    const f = d.optionen.findIndex(o => o.code);
+    await page.locator('.gu-option').nth(f).click();
+    eq(await errs(page), [d.optionen[f].code], wer + ': falscher Ansatz erkannt');
+    await page.locator('.gu-option').nth(d.optionen.findIndex(o => !o.code)).click();
+    await tippe(page, String(d.x));
+    eq((await letzter(page)).ok, true, wer + ' gelöst');
+    ok((await bubble(page)).includes(String(d.x)), 'Antwortsatz: ' + await bubble(page));
+  }
+
+  section('Aufruf wie in Classroom: mit Beispiel, Hilfe bis zur Lösung');
+  for (const [modus, st, wahl] of [['waage', 1, '.gu-paket'], ['probe', 4, '.gu-anzeige'], ['entdecken', 5, '.gu-term'], ['ueben', 6, '.gu-term'], ['fehler', 5, '.gu-zeilenknopf'], ['aufstellen', 2, '.gu-option']]) {
+    await page.goto(URL0 + '?modus=' + modus + '&profil=F&lock=1&embed=1&leise=1&beispiel=1&stufe=' + st + '&seed=2');
+    eq(await page.locator('.stage.is-example').count(), 1, modus + ': gelöstes Beispiel zuerst');
+    await shotAll(page, 'beispiel_' + modus);
+    await page.locator('.bubble-actions .btn').click(); await page.waitForSelector(wahl);
+    await page.evaluate(() => LA.shell.react(LA.shell.round.help())); await page.evaluate(() => LA.shell.react(LA.shell.round.help()));
+    await shotAll(page, 'hilfe_' + modus);
+    await page.getByRole('button', { name: 'Verstanden' }).click();
+    eq(await page.evaluate(() => LA.shell.round.done), 1, modus + ': weiter nach der Lösung');
+  }
+
   section('Eigene Gleichungen und Link');
   await page.goto(URL0 + '?embed=1&profil=S&leise=1&modus=eigene');
   await page.waitForSelector('.gu-text');
@@ -233,7 +308,7 @@ async function run(browser) {
   section('Erklärungen');
   await page.goto(URL0 + '?embed=1&profil=S&leise=1');
   await page.locator('.erk-home').click();
-  eq(await page.locator('.erk-open').count(), 4, 'vier Erklärungen');
+  eq(await page.locator('.erk-open').count(), 6, 'sechs Erklärungen');
   await page.locator('.erk-open[data-erk="klammer"]').click(); await page.locator('.erk-next').click();
   eq(await texte(page.locator('.erk .gu-zeile')), ['3(x + 2)', '3 · x + 3 · 2', '3x + 6'], 'Klammer Schritt 2');
   eq(page.errors, [], 'keine Fehler in der Konsole');
@@ -262,6 +337,11 @@ async function run(browser) {
   await stelle(page, '-6(x-9)+8=20');
   await bild('klammer');
   ok(await imBild('.gu-term'), 'Klammer passt aufs Handy');
+  for (const [q, wahl, n] of [['waage&stufe=3', '.gu-paket,.gu-kugeln,.np-ok', 'waage'], ['fehler&stufe=4', '.gu-zeilenknopf,.gu-option', 'fehler'], ['aufstellen&stufe=3', '.gu-option', 'aufstellen'], ['probe&stufe=4', '.gu-taste,.gu-ok', 'probe']]) {
+    await page.goto(URL0 + Q + '&seed=3&modus=' + q); await page.waitForSelector(wahl.split(',')[0]); await bild(n);
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ': nicht breiter als das Handy');
+    await page.locator(wahl).last().scrollIntoViewIfNeeded(); ok(await page.locator(wahl).last().isVisible(), n + ': bedienbar');
+  }
   eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 }
