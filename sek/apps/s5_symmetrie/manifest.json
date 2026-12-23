@@ -1,0 +1,49 @@
+{
+  "id": "s5",
+  "file": "s5_symmetrie.html",
+  "title": "Symmetrie erkennen",
+  "subtitle": "Symmetrieachsen und Punktsymmetrie in Zeichen und Mustern",
+  "klassen": [5, 6, 7, 8],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "vorschau": {"modus": "auswahl", "stufe": 2, "seed": 1},
+  "topic": "Symmetrie",
+  "subject": "mathematik",
+  "topic_id": "symmetrie",
+  "subtopic": "achsen-und-punktsymmetrie",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s4"],
+  "modes": [
+    {"id": "achsen", "title": "Symmetrieachsen zählen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "einordnen", "title": "Figuren einordnen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "auswahl", "title": "Zeichen auswählen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Muster ergänzen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "PUNKT_ALS_ACHSE": "Punktsymmetrie als Achsensymmetrie gedeutet",
+    "ACHSE_ALS_PUNKT": "Achsensymmetrie als Punktsymmetrie gedeutet",
+    "ACHSE_UEBERSEHEN": "nicht alle Symmetrieachsen gefunden",
+    "ACHSE_DOPPELT": "Achsen doppelt gezählt",
+    "ACHSE_ZU_VIEL": "eine Achse zu viel angenommen",
+    "NUR_EINE_SYMMETRIE": "nur eine von zwei Symmetrien erkannt",
+    "PUNKT_UEBERSEHEN": "Punktsymmetrie nicht erkannt",
+    "SYMMETRIE_ERFUNDEN": "Symmetrie angegeben, wo keine ist",
+    "PUNKT_ACHSE_VERWECHSELT": "Achsen- und Punktsymmetrie verwechselt",
+    "ANZAHL_NICHT_GEPRUEFT": "Anzahl der Achsen nicht beachtet",
+    "NICHT_ALLE": "nur einen Teil der Lösungen angegeben",
+    "ACHSE_STATT_PUNKT": "gespiegelt statt um den Punkt gedreht"
+  },
+  "competences": [
+    {"id": "achsen", "title": "Ich kann alle Symmetrieachsen einer Figur finden.", "modes": ["achsen"], "hefte": {"standard": [], "F": []}},
+    {"id": "einordnen", "title": "Ich kann Achsen- und Punktsymmetrie unterscheiden.", "modes": ["einordnen"], "hefte": {"standard": [], "F": []}},
+    {"id": "auswahl", "title": "Ich kann aus mehreren Zeichen die mit einer bestimmten Symmetrie auswählen.", "modes": ["auswahl"], "hefte": {"standard": [], "F": []}},
+    {"id": "muster", "title": "Ich kann Muster achsen- oder punktsymmetrisch ergänzen.", "modes": ["muster"], "hefte": {"standard": [], "F": []}}
+  ]
+}

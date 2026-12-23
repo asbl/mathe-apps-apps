@@ -1,0 +1,57 @@
+{
+  "id": "s4",
+  "file": "s4_winkel.html",
+  "title": "Winkel in Figuren",
+  "subtitle": "Geraden, Parallelen, Dreiecke und Vierecke",
+  "klassen": [5, 6, 7, 8],
+  "leitidee": "Raum und Form",
+  "regal": "geo",
+  "vorschau": {"modus": "kombi", "stufe": 3, "seed": 1},
+  "topic": "Winkel",
+  "subject": "mathematik",
+  "topic_id": "winkel",
+  "subtopic": "winkel-in-figuren",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s11", "s8"],
+  "modes": [
+    {"id": "geraden", "title": "Geraden und Parallelen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "dreiecke", "title": "Winkel im Dreieck", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vierecke", "title": "Winkel im Viereck", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kombi", "title": "Mehrere Schritte", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NEBEN_SCHEITEL": "Neben- und Scheitelwinkel verwechselt",
+    "ZU_90": "zu 90° statt zu 180° ergänzt",
+    "ZU_360": "mit 360° statt 180° gerechnet",
+    "ZU_180": "rechten Winkel nicht beachtet",
+    "STUFEN_NEBEN": "an Parallelen gleiche und ergänzende Winkel verwechselt",
+    "WINKELSUMME_UNPASSEND": "Winkelsumme im Dreieck angewendet, wo keines ist",
+    "DIFFERENZ": "Winkel subtrahiert statt addiert",
+    "FALSCHER_WECHSELWINKEL": "falschen Wechselwinkel übernommen",
+    "NICHT_VON_180": "bekannte Winkel addiert, aber nicht von 180° abgezogen",
+    "NUR_EINER": "einen Winkel oder Schritt ausgelassen",
+    "NICHT_HALBIERT": "nötiges Halbieren vergessen",
+    "BASISWINKEL_VERWECHSELT": "Basiswinkel und Winkel an der Spitze verwechselt",
+    "AUSSENWINKEL": "Außenwinkel wie einen Innenwinkel behandelt",
+    "NEBENWINKEL_NUR": "nur den Nebenwinkel berechnet",
+    "NICHT_VON_360": "bekannte Winkel addiert, aber nicht von 360° abgezogen",
+    "SUMME_180": "Winkelsumme des Dreiecks im Viereck benutzt",
+    "GLEICH_GESETZT": "Diagonale als Winkelhalbierende gedeutet",
+    "NACHBAR_GEGENUEBER": "benachbarte und gegenüberliegende Winkel verwechselt",
+    "ANDERER_WINKEL": "einen anderen Winkel der Figur angegeben",
+    "HOEHE_STATT_HALBIERENDE": "Winkelhalbierende als Höhe gedeutet"
+  },
+  "competences": [
+    {"id": "geraden", "title": "Ich kann Neben-, Scheitel-, Stufen- und Wechselwinkel nutzen.", "modes": ["geraden"], "hefte": {"standard": [], "F": []}},
+    {"id": "dreiecke", "title": "Ich kann Winkel in Dreiecken mit der Winkelsumme bestimmen.", "modes": ["dreiecke"], "hefte": {"standard": [], "F": []}},
+    {"id": "vierecke", "title": "Ich kann Winkel in Vierecken bestimmen.", "modes": ["vierecke"], "hefte": {"standard": [], "F": []}},
+    {"id": "kombi", "title": "Ich kann Winkel in zusammengesetzten Figuren schrittweise berechnen.", "modes": ["kombi"], "hefte": {"standard": [], "F": []}}
+  ]
+}

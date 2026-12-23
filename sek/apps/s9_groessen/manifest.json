@@ -1,0 +1,56 @@
+{
+  "id": "s9",
+  "file": "s9_groessen.html",
+  "title": "Größen, Zeit und Runden",
+  "subtitle": "Einheiten umwandeln, Zeitspannen berechnen und Zahlen runden",
+  "klassen": [5, 6, 7, 8],
+  "leitidee": "Größen und Messen",
+  "regal": "groessen",
+  "vorschau": {"modus": "ergaenzen", "stufe": 2, "seed": 1},
+  "topic": "Größen und Messen",
+  "subject": "mathematik",
+  "topic_id": "groessen-und-messen",
+  "subtopic": "einheiten-zeit-und-runden",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s1", "s8"],
+  "modes": [
+    {"id": "umwandeln", "title": "Einheiten umwandeln", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Größen ergänzen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vergleichen", "title": "Größen vergleichen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeit", "title": "Zeitspannen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "runden", "title": "Runden", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "ZEIT_DEZIMAL": "mit 100 statt 60 Minuten gerechnet",
+    "NENNER_ALS_MINUTEN": "Nenner als Minutenzahl gedeutet",
+    "GANZE_VERGESSEN": "ganze Stunden vergessen",
+    "ANEINANDER": "Zahlen aneinandergeschrieben",
+    "ADDIERT": "verschiedene Einheiten addiert",
+    "FAKTOR_FALSCH": "falsche Umrechnungszahl",
+    "MAL_GETEILT_VERTAUSCHT": "multipliziert statt dividiert oder umgekehrt",
+    "EINHEIT_GROSS": "Antwort in der falschen Einheit",
+    "NUR_ZIEL": "nur die Zielgröße angegeben",
+    "EINHEIT_NICHT_BEACHTET": "nur die Zahlen verglichen",
+    "STUNDE_FALSCH": "um eine Stunde verrechnet",
+    "NUR_MINUTEN": "nur die Minuten verglichen",
+    "VERRECHNET": "Minuten verrechnet",
+    "ABGESCHNITTEN": "abgeschnitten statt gerundet",
+    "IMMER_AUF": "aufgerundet statt abgerundet",
+    "FALSCHE_STELLE": "auf die falsche Stelle gerundet",
+    "NULLEN_FEHLEN": "Nullen nach dem Runden weggelassen"
+  },
+  "competences": [
+    {"id": "umwandeln", "title": "Ich kann Längen, Massen und Zeiten in andere Einheiten umwandeln.", "modes": ["umwandeln"], "hefte": {"standard": [], "F": []}},
+    {"id": "ergaenzen", "title": "Ich kann Größen auf eine Zielgröße ergänzen.", "modes": ["ergaenzen"], "hefte": {"standard": [], "F": []}},
+    {"id": "vergleichen", "title": "Ich kann Größen mit verschiedenen Einheiten vergleichen.", "modes": ["vergleichen"], "hefte": {"standard": [], "F": []}},
+    {"id": "zeit", "title": "Ich kann mit Uhrzeiten und Zeitspannen rechnen.", "modes": ["zeit"], "hefte": {"standard": [], "F": []}},
+    {"id": "runden", "title": "Ich kann Zahlen auf eine angegebene Stelle runden.", "modes": ["runden"], "hefte": {"standard": [], "F": []}}
+  ]
+}

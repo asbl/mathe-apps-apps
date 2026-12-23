@@ -1,0 +1,52 @@
+{
+  "id": "s7",
+  "file": "s7_wahrscheinlichkeit.html",
+  "title": "Wahrscheinlichkeit",
+  "subtitle": "Einmal und zweimal ziehen, Gegenwahrscheinlichkeit, Pfadregeln",
+  "klassen": [6, 7, 8],
+  "leitidee": "Daten und Zufall",
+  "regal": "knobeln",
+  "vorschau": {"modus": "zweimal", "stufe": 3, "seed": 1},
+  "topic": "Daten und Zufall",
+  "subject": "mathematik",
+  "topic_id": "daten-und-zufall",
+  "subtopic": "wahrscheinlichkeit",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s1", "s10"],
+  "modes": [
+    {"id": "einmal", "title": "Einmal ziehen", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gegen", "title": "Gegenwahrscheinlichkeit", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zweimal", "title": "Zweimal drehen", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ohne", "title": "Zweimal ziehen ohne Zurücklegen", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "TEIL_ZU_REST": "Teil mit dem Rest statt mit allen verglichen",
+    "NUR_FARBEN": "alle Sorten als gleich wahrscheinlich angenommen",
+    "GEGENEREIGNIS": "Wahrscheinlichkeit des Gegenteils angegeben",
+    "EINS_VON_ALLEN": "nur eine passende Möglichkeit gezählt",
+    "VERZAEHLT": "eine Möglichkeit zu viel oder zu wenig gezählt",
+    "NENNER_VERRECHNET": "Zähler und Nenner einfach verrechnet",
+    "EINS_VERGESSEN": "nur eine der bekannten Wahrscheinlichkeiten abgezogen",
+    "ADDIERT": "entlang des Pfads addiert statt multipliziert",
+    "NUR_EIN_ZUG": "nur den ersten Schritt beachtet",
+    "OHNE_ZURUECKLEGEN": "Zurücklegen nicht beachtet",
+    "EIN_PFAD": "nur einen von mehreren Pfaden berechnet",
+    "MEHRFACH_VERGESSEN": "mehrfach vorkommende Felder nur einmal gezählt",
+    "MIT_ZURUECKLEGEN": "wie mit Zurücklegen gerechnet",
+    "NENNER_BLEIBT": "Nenner beim zweiten Zug nicht verringert",
+    "ZAEHLER_BLEIBT": "Zähler beim zweiten Zug nicht verringert"
+  },
+  "competences": [
+    {"id": "einmal", "title": "Ich kann Wahrscheinlichkeiten bei gleich wahrscheinlichen Ergebnissen angeben.", "modes": ["einmal"], "hefte": {"standard": [], "F": []}},
+    {"id": "gegen", "title": "Ich kann fehlende Wahrscheinlichkeiten bestimmen.", "modes": ["gegen"], "hefte": {"standard": [], "F": []}},
+    {"id": "zweimal", "title": "Ich kann bei zwei unabhängigen Schritten die Pfadregeln anwenden.", "modes": ["zweimal"], "hefte": {"standard": [], "F": []}},
+    {"id": "ohne", "title": "Ich kann Wahrscheinlichkeiten beim Ziehen ohne Zurücklegen berechnen.", "modes": ["ohne"], "hefte": {"standard": [], "F": []}}
+  ]
+}

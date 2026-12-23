@@ -1,0 +1,63 @@
+{
+  "id": "s3",
+  "file": "s3_zuordnungen.html",
+  "title": "Zuordnungen und Dreisatz",
+  "subtitle": "Proportional, antiproportional, Verhältnisse und Geschwindigkeit",
+  "klassen": [6, 7, 8],
+  "leitidee": "Zahlen und Operationen",
+  "regal": "rechnen",
+  "vorschau": {"modus": "tabelle", "stufe": 2, "seed": 1},
+  "topic": "Zuordnungen",
+  "subject": "mathematik",
+  "topic_id": "zuordnungen",
+  "subtopic": "zuordnungen-und-dreisatz",
+  "layout": "side",
+  "components": ["uebung"],
+  "related": ["s2"],
+  "modes": [
+    {"id": "proportional", "title": "Dreisatz: je mehr, desto mehr", "phase": 2, "ab": "I", "klassen": [6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "antiproportional", "title": "Dreisatz: je mehr, desto weniger", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tabelle", "title": "Tabellen ergänzen", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "erkennen", "title": "Art der Zuordnung erkennen", "phase": 2, "ab": "I", "klassen": [7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "verhaeltnis", "title": "Verhältnisse", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tempo", "title": "Geschwindigkeit", "phase": 2, "ab": "II", "klassen": [7, 8], "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "leicht"},
+    {"id": 2, "title": "mittel"},
+    {"id": 3, "title": "knifflig"}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "ADDITIV": "Unterschiede addiert statt multipliziert",
+    "NUR_EINS": "nur den Wert für eins angegeben",
+    "ANTIPROPORTIONAL": "proportionale Zuordnung antiproportional gerechnet",
+    "NICHT_GETEILT": "den Wert für eins nicht berechnet",
+    "MAL_STATT_DURCH": "multipliziert statt dividiert",
+    "NUR_VERLADEN": "verladene Menge statt der gefragten Größe angegeben",
+    "FALSCHE_RICHTUNG": "zugefügt statt entnommen",
+    "REST": "mit dem verbleibenden Teil gerechnet",
+    "GANZE_MENGE": "Dauer für die ganze Menge angegeben",
+    "PROPORTIONAL": "antiproportionale Zuordnung proportional gerechnet",
+    "NUR_GESAMT": "nur die Gesamtmenge angegeben",
+    "MENGE_VERGESSEN": "Anzahl der Packungen nicht beachtet",
+    "ZEIT_VERGESSEN": "veränderte Zeit nicht beachtet",
+    "TYP_VERWECHSELT": "proportional und antiproportional verwechselt",
+    "KEINE_ZUORDNUNGSART": "eine Zuordnung ohne festen Quotienten oder festes Produkt eingeordnet",
+    "VERHAELTNIS_UMGEKEHRT": "Reihenfolge im Verhältnis vertauscht",
+    "ANTEIL_STATT_VERHAELTNIS": "Teil zu Teil und Teil zum Ganzen verwechselt",
+    "ANDERER_TEIL": "den anderen Teil angegeben",
+    "MAL_MINUTEN": "Weg mit den Minuten multipliziert",
+    "PRO_MINUTE": "Weg pro Minute statt pro Stunde angegeben",
+    "MINUTEN_PRO_KM": "Zeit pro Kilometer angegeben",
+    "MINUTEN_ALS_DEZIMAL": "Minuten als Hundertstelstunden behandelt"
+  },
+  "competences": [
+    {"id": "proportional", "title": "Ich kann proportionale Zuordnungen mit dem Dreisatz berechnen.", "modes": ["proportional"], "hefte": {"standard": [], "F": []}},
+    {"id": "antiproportional", "title": "Ich kann antiproportionale Zuordnungen berechnen.", "modes": ["antiproportional"], "hefte": {"standard": [], "F": []}},
+    {"id": "tabelle", "title": "Ich kann fehlende Werte in Zuordnungstabellen bestimmen.", "modes": ["tabelle"], "hefte": {"standard": [], "F": []}},
+    {"id": "erkennen", "title": "Ich kann proportionale und antiproportionale Zuordnungen unterscheiden.", "modes": ["erkennen"], "hefte": {"standard": [], "F": []}},
+    {"id": "verhaeltnis", "title": "Ich kann mit Verhältnissen wie 4 : 3 rechnen.", "modes": ["verhaeltnis"], "hefte": {"standard": [], "F": []}},
+    {"id": "tempo", "title": "Ich kann Durchschnittsgeschwindigkeiten in km/h berechnen.", "modes": ["tempo"], "hefte": {"standard": [], "F": []}}
+  ]
+}
