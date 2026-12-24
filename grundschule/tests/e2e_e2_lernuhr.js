@@ -112,7 +112,8 @@ async function run(browser, name) {
   await type(page, t.data.h);
   eq(await bubble(page), AGAIN, 'nicht umgerechnet');
   await type(page, t.data.h - 12);
-  eq(await bubble(page), `Richtig. ${t.data.h} Uhr ist ${t.data.h - 12} Uhr nachmittags.`, 'umgerechnet');
+  const zeit = (t.data.vars && t.data.vars.zeit) || (t.data.h < 18 ? 'nachmittags' : 'abends');   // wie die App: ab 18 Uhr „abends“
+  eq(await bubble(page), `Richtig. ${t.data.h} Uhr ist ${t.data.h - 12} Uhr ${zeit}.`, 'umgerechnet');
 
   section('5 Später und früher');
   t = await seek(page, '?embed=1&profil=S&modus=spaeter&stufe=4', x => x.data.t % 60 + x.data.dd >= 60 && Math.floor(x.data.t / 60) < 12);

@@ -253,7 +253,8 @@ async function run(browser, name) {
   for (let i = 0; i < k; i++) if (i !== 1) { await pic(page, 0, i).click(); await pic(page, 1, i).click(); }
   if (full) await shotAll(page, 's0_linien');
   await done(page);
-  ok((await bubble(page)).includes(Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PLW(d.pa) : PLW(d.pb)) + ' bleiben übrig'), 'Lob nennt den Rest: ' + await bubble(page));
+  const restText = await page.evaluate(s => (window.LA && LA.einzahl ? LA.einzahl(s) : s), Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PLW(d.pa) : PLW(d.pb)) + ' bleiben übrig');   // Einzahl-Regel der Engine mit anwenden
+  ok((await bubble(page)).includes(restText), 'Lob nennt den Rest: ' + await bubble(page));
   eq(await page.locator('.a9-pic.is-alone').count(), Math.abs(d.a - d.b), 'übrig gebliebene Bilder sind markiert');
   // Modusfreigabe: Zeichen setzen bietet Stufe 3 erst an, wenn „Wer hat mehr?“ in Stufe 3 sicher ist
   ctx2 = await newContext(browser); const p2 = await newPage(ctx2);
