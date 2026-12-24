@@ -84,3 +84,7 @@
 .b8-kgo{ min-height:52px; min-width:7rem; }
 .b8-score{ font-weight:700; }
 @media (prefers-reduced-motion:reduce){ .b8-item{ transition:none; } }
+
+/* Stufen 7–8: Textgeschichten (Klasse 5) */
+.b8-text{ flex:none; max-width:36rem; margin:0; padding:.7rem 1rem; border:.16rem solid var(--line, #d5dade); border-radius:.8rem; background:#fff; font-size:1.3rem; line-height:1.4; }
+.b8-termcard{ text-align:center; font-size:1.7rem; font-weight:700; white-space:nowrap; }

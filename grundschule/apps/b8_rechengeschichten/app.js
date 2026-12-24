@@ -1,5 +1,6 @@
 /* B8 Rechenbilder und Rechengeschichten – App-Karte B8 in LERNAPPS_ERWEITERUNG.md.
    Übungsformen: passiert · zeichen · rueckwaerts · stellen · erzaehlen · zusammen · mehr · kino (zu zweit) · erfinder (Fuchs)
+   Stufen 7–8 (Klasse 5, bis 100 und 1000, nur Text): legen · passt · geschichte
    Szenen (Parkplatz, Bus, Teich, Baum, Teller) mit Vorher – Handlung – Nachher. Der Zustand ist eine reine Funktion der Zeit t ∈ [0, 1]:
    vorwärts t → 1, rückwärts t → 0; so ist der Rückwärtslauf exakt invers (Abnahme). Animation höchstens 3 Sekunden. */
 (function (g) {
@@ -146,7 +147,7 @@
       this.opBtns = this.o.ops.map(op => { const b = h('button', { type: 'button', class: 'btn b8-op', 'data-op': op, 'aria-label': op === '+' ? T('op.plus') : T('op.minus'), text: op }); b.addEventListener('click', () => this.setOp(op)); return b; });
       this.row = h('div', { class: 'b8-eq', role: 'group', 'aria-label': T('eq.label') }, this.slots.a, this.slots.op, this.slots.b, h('span', { class: 'b8-is', text: '=' }), this.slots.c);
       rowHost.append(this.row, h('div', { class: 'b8-ops', role: 'group', 'aria-label': T('eq.ops') }, this.opBtns));
-      this.pad = new LA.Numpad(padHost, { maxLen: 2, onChange: txt => { if (this.active !== 'op') { this.v[this.active] = txt; this.draw(); } }, onOk: () => this.ok() });
+      this.pad = new LA.Numpad(padHost, { maxLen: this.o.maxLen || 2, onChange: txt => { if (this.active !== 'op') { this.v[this.active] = txt; this.draw(); } }, onOk: () => this.ok() });
       EqBuilder.last = this;
       this.draw();
     }
@@ -193,7 +194,7 @@
   const later = (fn, ms) => { cur.timers.push(setTimeout(fn, ms)); };
   /** Eingabe über den Gleichungsbaukasten: Ziffernblock im Eingabebereich, „Fertig“ = OK, wenn alles ausgefüllt ist */
   function eqInput(entry, submit) {
-    const eq = new EqBuilder(cur.eqHost, entry, { onOk: v => submit(v) });
+    const eq = new EqBuilder(cur.eqHost, entry, { onOk: v => submit(v), maxLen: cur.maxLen });
     cur.eq = eq; cur.parts.push(eq);
     return { mark: k => { eq.mark(k); cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); }, retry: () => {}, solution: t => eq.set(t.solution), lock: () => { eq.lock(true); cur.locked = true; } };
   }
@@ -638,8 +639,127 @@
     return all.filter((x, i) => all.findIndex(y => eqText(y) === eqText(x)) === i);
   }
 
+  /* =====================================================================================================
+     10–12  Stufen 7–8 (Klasse 5): Textgeschichten ohne Szene. Zwei Teile p, q und das Ganze w = p + q.
+     ===================================================================================================== */
+  /** ganz = das Ganze ist gesucht, sonst ein Teil. signal: ein Wort lockt zum falschen Rechenzeichen. */
+  const KINDS = {
+    dazu: { ganz: true }, zusammen: { ganz: true }, vorher: { ganz: true, signal: true },
+    weg: { ganz: false }, fehlen: { ganz: false }, mehr: { ganz: false, signal: true }, dazuwie: { ganz: false, signal: true }
+  };
+  const kindsOf = ganz => Object.keys(KINDS).filter(k => KINDS[k].ganz === ganz);
+  /** Zahlen: Stufe 7 bis 100, Stufe 8 bis 1000; „Kleine Schritte“ rechnet mit Vielfachen von 5 */
+  function parts(level, lp, rng) {
+    const step = lp === 'F' ? (level === 7 ? 5 : 50) : level === 7 ? 1 : 5, lo = level === 7 ? 15 : 120, zr = level === 7 ? 100 : 1000;
+    for (;;) {
+      const p = step * rng.int(Math.ceil(lo / step), Math.floor((zr - lo) / step)), q = step * rng.int(Math.ceil(lo / step), Math.floor((zr - lo) / step));
+      if (p + q <= zr && p !== q) return { p, q, w: p + q };
+    }
+  }
+  /** Geschichte einer Art: a und b sind die beiden bekannten Zahlen */
+  function tell(kind, n) {
+    const v = KINDS[kind].ganz ? { a: n.p, b: n.q } : { a: n.w, b: n.p };
+    return { text: T('tx.' + kind, v), spoken: TS('tx.' + kind, v), a: v.a, b: v.b };
+  }
+  const textBox = text => h('p', { class: 'b8-text', text });
+  const eqOf = (a, op, b, c) => ({ a, op, b, c });
+
+  const legen = {
+    generate(level, lp, rng) {
+      const n = parts(level, lp, rng), kind = rng.pick(kindsOf(rng.chance(0.5))), K = KINDS[kind], st = tell(kind, n);
+      const sol = K.ganz ? eqOf(n.p, '+', n.q, n.w) : eqOf(n.w, MINUS, n.p, n.q);
+      const v = { a: st.a, b: st.b, w: n.w, eq: eqText(sol) };
+      return { key: 'le' + kind + n.p + ':' + n.q, kind, prompt: T('le.p'), spoken: TS('le.p') + ' ' + st.spoken, data: { p: n.p, q: n.q, w: n.w, ganz: K.ganz, signal: !!K.signal, story: st.text, max: String(10 ** (level - 5)).length, vars: v },
+        answerType: 'component', solution: sol, hints: [hint(1, K.ganz ? 'le.h1.ganz' : 'le.h1.teil', v, {}), hint(2, 'le.h2', v, { show: true })], meta: { ab: 'II', competence: 'operation' } };
+    },
+    /** Jede Aufgabe der Familie zählt: Plus, getauschtes Plus, Ergänzen und beide Minusaufgaben. */
+    check(task, ans) {
+      const d = task.data, v = ans || {};
+      if (v.a == null || v.b == null || v.c == null || !v.op) return res(false);
+      if (familyOf(d.p, d.q).some(x => eqText(x) === eqText(v))) return res(true);
+      const known = d.ganz ? [d.p, d.q] : [d.w, d.p], wrong = d.ganz ? MINUS : '+';
+      if (v.op === wrong && known.includes(v.a) && known.includes(v.b)) return d.signal ? res(false, 'SCHLUESSELWORT', { tip: T('tip.wort') }) : res(false, 'OP_FALSCH');
+      if (v.op === MINUS && v.b - v.a === v.c) return res(false, 'REIHENFOLGE');
+      return res(false);
+    },
+    brief: ans => eqText(ans || {}),
+    solve: task => Object.assign({}, task.solution),
+    label: task => 'Aufgabe zur Geschichte: ' + task.data.story,
+    praise: task => T('le.ok', task.data.vars),
+    render(stage, task, ctx) {
+      mount(stage, ctx);
+      cur.maxLen = task.data.max;
+      cur.wrap.append(textBox(task.data.story));
+      cur.eqHost = h('div', { class: 'b8-eqhost' }); cur.wrap.append(cur.eqHost);
+    },
+    input: (entry, task, submit) => eqInput(entry, submit),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.eq.set(task.solution); cur.eq.lock(true); } },
+    resultText: resultText('legen')
+  };
+
+  /** Karten zum Antippen; alle passenden wählen */
+  function cardsRender(stage, task, ctx, head, texts, cls) {
+    mount(stage, ctx);
+    cur.sel = [];
+    const btns = texts.map((t, i) => { const b = h('button', { type: 'button', class: 'b8-story-card ' + cls, 'aria-pressed': 'false', text: t }); b.addEventListener('click', () => { if (cur.locked) return; cur.sel = cur.sel.includes(i) ? cur.sel.filter(x => x !== i) : cur.sel.concat(i); cur.draw(); if (LA.shell.noread) say(t); }); return b; });
+    cur.draw = () => { btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.sel.includes(i))); b.classList.toggle('is-sel', cur.sel.includes(i)); }); LA.app.sel = cur.sel.slice(); };
+    cur.wrap.append(head, h('div', { class: 'b8-cards', role: 'group' }, btns));
+    cur.draw();
+  }
+  const cardsMode = {
+    check(task, ans) {
+      const a = (ans || []).slice().sort((x, y) => x - y), s = task.solution;
+      if (a.length === s.length && a.every((x, i) => x === s[i])) return res(true);
+      const bad = a.filter(i => !s.includes(i)).map(i => task.data.cards[i]);
+      if (bad.some(c => c.nix)) return res(false, 'KEINE_RECHNUNG');
+      return res(false, bad.length ? 'OP_FALSCH' : undefined);
+    },
+    brief: (ans, task) => (ans || []).map(i => task.data.cards[i].text).join('; ') || 'nichts gewählt',
+    solve: task => task.solution.slice(),
+    input: (entry, task, submit) => LA.inputs.done(entry, submit, () => cur.sel.slice().sort((a, b) => a - b), { markEl: cur.wrap, onLock: () => { cur.locked = true; } }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.locked = true; cur.sel = task.solution.slice(); cur.draw(); } }
+  };
+  const rightOf = cards => cards.map((c, i) => (c.ok ? i : -1)).filter(i => i >= 0);
+
+  /* Welche Rechnungen passen zur Geschichte? Je zwei von vier. */
+  const passt = Object.assign({}, cardsMode, {
+    generate(level, lp, rng) {
+      const n = parts(level, lp, rng), kind = rng.pick(kindsOf(rng.chance(0.5))), K = KINDS[kind], st = tell(kind, n), { p, q, w } = n;
+      const fits = K.ganz ? [`${p} + ${q}`, `${q} + ${p}`, `□ ${MINUS} ${q} = ${p}`] : [`${w} ${MINUS} ${p}`, `${p} + □ = ${w}`, `${w} ${MINUS} □ = ${p}`];
+      const not = K.ganz ? [`${Math.max(p, q)} ${MINUS} ${Math.min(p, q)}`, `${p} + □ = ${q}`, `${p} ${MINUS} □ = ${q}`] : [`${w} + ${p}`, `□ ${MINUS} ${p} = ${w}`, `${w} + □ = ${p}`];
+      const cards = rng.shuffle(rng.shuffle(fits).slice(0, 2).map(text => ({ text, ok: true })).concat(rng.shuffle(not).slice(0, 2).map(text => ({ text, ok: false }))));
+      const v = { list: cards.filter(c => c.ok).map(c => c.text).join(' und ') };
+      return { key: 'ps' + kind + p + ':' + q, kind, prompt: T('ps.p'), spoken: TS('ps.p') + ' ' + st.spoken, data: { p, q, w, ganz: K.ganz, story: st.text, cards, vars: v }, answerType: 'component', solution: rightOf(cards),
+        hints: [hint(1, 'ps.h1', v, {}), hint(2, 'ps.h2', v, { show: true })], meta: { ab: 'II', competence: 'operation' } };
+    },
+    label: task => 'Passende Rechnungen: ' + task.data.story,
+    praise: task => T('ps.ok', task.data.vars),
+    render(stage, task, ctx) { cardsRender(stage, task, ctx, textBox(task.data.story), task.data.cards.map(c => c.text), 'b8-termcard'); },
+    resultText: resultText('passt')
+  });
+
+  /* Welche Geschichten passen zur Rechnung? Zwei von vier; dabei eine, zu der man nichts rechnen kann. */
+  const geschichte = Object.assign({}, cardsMode, {
+    generate(level, lp, rng) {
+      const n = parts(level, lp, rng), ganz = rng.chance(0.4), { p, q, w } = n;
+      const term = ganz ? `${p} + ${q}` : `${w} ${MINUS} ${p}`;
+      const card = (kind, nums, ok) => Object.assign({ kind, ok }, tell(kind, nums));
+      const good = rng.shuffle(kindsOf(ganz)).slice(0, 2).map(k => card(k, n, true));
+      // dieselben Zahlen, aber die andere Rechnung
+      const other = ganz ? card(rng.pick(kindsOf(false)), { p: Math.min(p, q), q: Math.abs(p - q), w: Math.max(p, q) }, false) : card(rng.pick(['dazu', 'zusammen']), { p: w, q: p, w: w + p }, false);
+      const nv = ganz ? { a: p, b: q } : { a: w, b: p }, nix = { kind: 'nix', ok: false, nix: true, text: T('tx.nix', nv), spoken: TS('tx.nix', nv) };
+      const cards = rng.shuffle(good.concat(other, nix)), v = { term };
+      return { key: 'gs' + p + (ganz ? '+' : '-') + q + cards.map(c => c.kind[0]).join(''), kind: ganz ? 'plus' : 'minus', prompt: T('gs.p', v), spoken: TS('gs.p', v), data: { p, q, w, ganz, term, cards, vars: v }, answerType: 'component', solution: rightOf(cards),
+        hints: [hint(1, 'gs.h1', v, {}), hint(2, ganz ? 'gs.h2.plus' : 'gs.h2.minus', v, { show: true })], meta: { ab: 'II', competence: 'operation' } };
+    },
+    label: task => 'Passende Geschichten zu ' + task.data.term,
+    praise: task => T('gs.ok', task.data.vars),
+    render(stage, task, ctx) { cardsRender(stage, task, ctx, h('div', { class: 'b8-eqcard', text: task.data.term }), task.data.cards.map(c => c.text), 'b8-textcard'); },
+    resultText: resultText('geschichte')
+  });
+
   LA.app = {
-    modes: { passiert, zeichen, rueckwaerts, stellen, erzaehlen, zusammen, mehr, kino: { free: kino }, erfinder },
-    SCENES, plan, itemAt, visibleAt, checkEq, eqText, familyOf, numbers, typesFor, MINUS
+    modes: { passiert, zeichen, rueckwaerts, stellen, erzaehlen, zusammen, mehr, legen, passt, geschichte, kino: { free: kino }, erfinder },
+    SCENES, plan, itemAt, visibleAt, checkEq, eqText, familyOf, numbers, typesFor, KINDS, MINUS
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

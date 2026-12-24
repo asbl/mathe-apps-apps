@@ -33,7 +33,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq((await page.locator('.mode-title').allTextContents()).length, 8, 'Standard: 8 Übungen');
+  eq((await page.locator('.mode-title').allTextContents()).length, 11, 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Geschichten-Erfinder'), 'Fuchs: Geschichten-Erfinder');
@@ -159,6 +159,29 @@ async function run(browser, name) {
   eq(await page.evaluate(() => [LA.app.kino.round, LA.app.kino.good]), [1, 1], 'Kind B legt die Aufgabe richtig');
   await page.locator('.b8-kgo').click();
   eq(await page.evaluate(() => [LA.app.kino.who, LA.app.kino.phase]), [1, 'build'], 'Rollen getauscht');
+
+  section('Stufen 7–8: Textgeschichten (Klasse 5)');
+  const legen3 = async v => { for (const k of ['a', 'b', 'c']) { await page.locator(`.b8-slot[data-k="${k}"]`).click(); for (let i = 0; i < 4; i++) await page.keyboard.press('Backspace'); for (const x of String(v[k])) await key(page, x); } await page.locator(`.b8-op[data-op="${v.op}"]`).click(); await page.locator('.np-ok').click(); };
+  t = await seek(page, '?embed=1&profil=S&modus=legen&stufe=8', x => !x.data.ganz && x.data.signal);
+  d = t.data;
+  if (full) await shotAll(page, 'text_legen');
+  await legen3({ a: d.w, op: '+', b: d.p, c: d.w + d.p });
+  eq(await errs(page), ['SCHLUESSELWORT'], 'dem Wort gefolgt');
+  await legen3({ a: d.p, op: '+', b: d.q, c: d.w });
+  ok((await bubble(page)).startsWith('Richtig'), 'Ergänzungsaufgabe zählt: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=passt&stufe=7', x => !x.data.ganz);
+  if (full) await shotAll(page, 'text_passt');
+  for (const i of [0, 1, 2, 3]) await page.locator('.b8-termcard').nth(i).click();
+  await done(page);
+  eq(await errs(page), ['OP_FALSCH'], 'unpassende Rechnung dabei');
+  for (const i of [0, 1, 2, 3].filter(i => !t.solution.includes(i))) await page.locator('.b8-termcard').nth(i).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig'), 'zwei Rechnungen passen');
+  t = await seek(page, '?embed=1&profil=F&modus=geschichte&stufe=8', x => !x.data.ganz);
+  if (full) await shotAll(page, 'text_geschichte');
+  for (const i of t.solution) await page.locator('.b8-textcard').nth(i).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig'), 'zwei Geschichten passen');
 
   section('9 Geschichten-Erfinder (Fuchs)');
   t = await seek(page, '?embed=1&profil=Fuchs&modus=erfinder&stufe=5', x => x.kind === 'ohneweg');
