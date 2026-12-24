@@ -1,4 +1,5 @@
-/* S9 Größen, Zeit und Runden – umwandeln, ergänzen, vergleichen, Zeitspannen, runden.
+/* S9 Größen, Zeit und Runden – umwandeln, ergänzen, vergleichen, Zeitspannen, runden,
+   Flächeneinheiten verstehen, umwandeln und vergleichen.
    Aufgabenbeschreibung nach core/components/uebung.js. */
 (function (g) {
   'use strict';
@@ -70,5 +71,61 @@
       h1: T('gr.h1.rund'), h2: T(auf ? 'gr.h2.auf' : 'gr.h2.ab', { z: rest, v: zahl(v) }), weg: [zahl(n) + ' ≈ ' + zahl(v)], daten: { n, st } };
   }
 
-  LA.app = { modes: { umwandeln: U.modus('umwandeln', umwandeln, { fallen: { ANEINANDER: 0.3 } }), ergaenzen: U.modus('ergaenzen', ergaenzen), vergleichen: U.modus('vergleichen', vergleichen), zeit: U.modus('zeit', zeit, { fallen: { ZEIT_DEZIMAL: 0.4, NUR_MINUTEN: 0.4 } }), runden: U.modus('runden', runden) } };
+  /* ---------- 6–8 Flächeneinheiten (verstehen, umwandeln, vergleichen) ---------- */
+  // Größe jeder Einheit in mm²; Nachbareinheiten unterscheiden sich um 100
+  const FL = { 'mm²': 1, 'cm²': 100, 'dm²': 1e4, 'm²': 1e6, a: 1e8, ha: 1e10, 'km²': 1e12 };
+  const mit = (x, e) => zahl(x) + ' ' + e;
+  const kurz = liste => liste.filter(([w]) => w != null && String(w).length < 10);
+  // Gegenstände mit ungefährer Größe
+  const DINGE = [['nadel', 2, 'mm²'], ['linse', 20, 'mm²'], ['nagel', 1, 'cm²'], ['marke', 6, 'cm²'], ['handy', 90, 'cm²'], ['hand', 1, 'dm²'], ['heft', 6, 'dm²'], ['platz', 60, 'dm²'], ['tuer', 2, 'm²'], ['zimmer', 60, 'm²'], ['turnhalle', 400, 'm²'], ['bauplatz', 5, 'a'], ['schulhof', 30, 'a'], ['feld', 4, 'ha'], ['wald', 50, 'ha'], ['stadt', 100, 'km²'], ['hessen', 21000, 'km²']];
+  const EINHEITEN = Object.keys(FL);
+  /** Quadrat aus 10 × 10 Kästchen; die ersten v sind gefärbt (zeilenweise) */
+  function raster(v) {
+    let s = '';
+    for (let i = 0; i < 100; i++) { const x = 6 + (i % 10) * 21, y = 6 + Math.floor(i / 10) * 21; s += `<rect class="${i < v ? 'ub-v' : 'ub-leer'}" x="${x}" y="${y}" width="21" height="21"/>`; }
+    return U.svg(222, 222, s, T('fl.bild', { v }));
+  }
+  function flverstehen(level, lp, rng) {
+    if (level === 1) {
+      const [gr, kl] = rng.pick([['dm²', 'cm²'], ['cm²', 'mm²'], ['m²', 'dm²']]), reihen = rng.int(1, 8), rest = rng.int(1, 9), v = 10 * reihen + rest;
+      return { key: 'r' + gr + v, frage: T('fl.q.farbe', { e: kl }), text: T('fl.s.quadrat', { gr, kl }), bild: raster(v), antwort: { typ: 'zahl', wert: v, komma: false }, falsch: [[reihen + rest, 'REIHE_ALS_EINS'], [100 - v, 'WEISS_GEZAEHLT']],
+        h1: T('fl.h1.farbe'), h2: T('fl.h2.farbe', { r: reihen, z: 10 * reihen, rest, v, e: kl }), weg: [reihen + ' · 10 + ' + rest + ' = ' + v], daten: { art: 'raster', v, reihen, rest } };
+    }
+    if (level === 2) {
+      const [o, n, e] = rng.pick(DINGE), i = EINHEITEN.indexOf(e), andere = rng.shuffle(EINHEITEN.filter((x, j) => x !== e && Math.abs(j - i) <= 3));
+      return { key: 'd' + o, frage: T('fl.q.einheit'), text: T('fl.o.' + o, { n: zahl(n) }), antwort: { typ: 'wahl', wert: e }, falsch: andere.map(x => [x, 'EINHEIT_WAHL']),
+        h1: T('fl.h1.einheit'), h2: T('fl.h2.einheit', { m: T('fl.m.' + EINHEITEN.indexOf(e)), e }), form: 'einheit', daten: { art: 'ding', o } };
+    }
+    const [gr, kl] = rng.pick([['m', 'dm'], ['dm', 'cm'], ['cm', 'mm']]), a = rng.int(1, 6), b = rng.int(2, 19) * 5, v = 10 * a * b;
+    return { key: 's' + gr + a + '-' + b, frage: T('fl.q.rechteck', { e: kl + '²' }), text: T('fl.s.rechteck', { a: mit(a, gr), b: mit(b, kl) }), antwort: { typ: 'zahl', wert: v, komma: false },
+      falsch: [[a * b, 'SEITE_NICHT_UMGERECHNET'], [2 * (10 * a + b), 'UMFANG'], [10 * a + b, 'ADDIERT']], h1: T('fl.h1.rechteck', { gr, kl }), h2: T('fl.h2.rechteck', { a: mit(10 * a, kl), b: mit(b, kl), v: mit(v, kl + '²') }),
+      weg: [mit(a, gr) + ' = ' + mit(10 * a, kl), 10 * a + ' · ' + b + ' = ' + zahl(v)], daten: { art: 'seiten', a, b, gr, kl } };
+  }
+
+  const FLPAARE = { 1: [['cm²', 'mm²'], ['dm²', 'cm²'], ['m²', 'dm²']], 2: [['a', 'm²'], ['ha', 'a'], ['km²', 'ha'], ['m²', 'dm²'], ['dm²', 'cm²']], 3: [['m²', 'cm²'], ['dm²', 'mm²'], ['ha', 'm²'], ['km²', 'a']] };
+  function flumwandeln(level, lp, rng) {
+    const [gr, kl] = rng.pick(FLPAARE[level]), f = FL[gr] / FL[kl], runter = rng.chance(0.5);
+    if (level === 2 && rng.chance(0.3)) {       // gemischte Angabe: 3 m² 5 dm²
+      const x = rng.int(2, 9), y = rng.int(2, 95), v = x * f + y;
+      return { key: 'g' + x + gr + y, frage: T('gr.q.um', { e: kl }), term: mit(x, gr) + ' ' + mit(y, kl), antwort: { typ: 'zahl', wert: v }, falsch: [[Number('' + x + y), 'ANEINANDER'], [x + y, 'ADDIERT'], [x * 10 + y, 'FLAECHE_FAKTOR'], [x * 1000 + y, 'FLAECHE_FAKTOR']],
+        h1: T('gr.h1.gemischt', { gr, f: zahl(f), kl }), h2: T('gr.h2.gemischt', { a: zahl(x * f), y, v: zahl(v), kl }), weg: [mit(x * f, kl) + ' + ' + mit(y, kl) + ' = ' + mit(v, kl)], form: 'gemischt', daten: { gr, kl, gross: x + y / f, runter: true } };
+    }
+    const gross = level === 1 ? rng.int(2, 30) : level === 2 ? rng.int(2, 60) : rng.pick([rng.int(2, 9), rng.int(1, 99) / 10, rng.int(1, 19) / 4]), klein = rund(gross * f), v = runter ? klein : gross;
+    const falsch = [[rund(runter ? gross / f : klein * f), 'MAL_GETEILT_VERTAUSCHT']];
+    if (level === 3) falsch.push([rund(runter ? gross * 100 : klein / 100), 'EIN_SCHRITT'], [rund(v * 10), 'FLAECHE_FAKTOR']);
+    else falsch.push([rund(runter ? gross * 10 : klein / 10), 'FLAECHE_FAKTOR'], [rund(runter ? gross * 1000 : klein / 1000), 'FLAECHE_FAKTOR']);
+    return { key: gross + gr + kl + runter, frage: T('gr.q.um', { e: runter ? kl : gr }), term: runter ? mit(gross, gr) : mit(klein, kl), antwort: { typ: 'zahl', wert: v }, falsch: kurz(falsch),
+      h1: T(runter ? 'gr.h1.runter' : 'gr.h1.rauf', { gr, f: zahl(f), kl }), h2: T('gr.h2.um', { v: zahl(v), e: runter ? kl : gr }), weg: [(runter ? zahl(gross) + ' · ' : zahl(klein) + ' : ') + zahl(f) + ' = ' + zahl(v)], form: (runter ? 'runter' : 'rauf'), daten: { gr, kl, gross, runter } };
+  }
+
+  function flvergleichen(level, lp, rng) {
+    const [gr, kl] = rng.pick(level === 3 ? [['cm²', 'mm²'], ['dm²', 'cm²'], ['m²', 'dm²'], ['m²', 'cm²'], ['ha', 'm²']] : FLPAARE[level]), f = FL[gr] / FL[kl];
+    const gross = level === 3 ? rng.int(2, 95) / 10 : rng.int(2, 9), echt = rund(gross * f), falle = rund(gross * 10), ziel = rng.pick([-1, 0, 1]);
+    const klein = ziel === 0 ? echt : Math.sign(falle - echt) === ziel && rng.chance(0.7) ? falle : rund(echt + ziel * echt / 5);
+    const links = rng.chance(0.5), G = mit(gross, gr), K = mit(klein, kl), zeichen = (x, y) => { const c = Math.sign(rund(x - y)) * (links ? 1 : -1); return c > 0 ? '>' : c < 0 ? '<' : '='; }, v = zeichen(echt, klein), mitZehn = zeichen(falle, klein);
+    return { key: G + K + links, frage: T('gr.q.vgl'), term: (links ? G + '  ☐  ' + K : K + '  ☐  ' + G), antwort: { typ: 'wahl', wert: v, liste: ['<', '=', '>'] }, falsch: ['<', '=', '>'].map(z => [z, z === mitZehn ? 'FLAECHE_FAKTOR' : 'EINHEIT_NICHT_BEACHTET']),
+      h1: T('gr.h1.vgl', { kl }), h2: T('gr.h2.vgl', { G, w: zahl(echt), kl, v }), weg: [G + ' = ' + mit(echt, kl)], form: 'flaeche', daten: { gr, kl, gross, klein, links } };
+  }
+
+  LA.app = { modes: { umwandeln: U.modus('umwandeln', umwandeln, { fallen: { ANEINANDER: 0.3 } }), ergaenzen: U.modus('ergaenzen', ergaenzen), vergleichen: U.modus('vergleichen', vergleichen), zeit: U.modus('zeit', zeit, { fallen: { ZEIT_DEZIMAL: 0.4, NUR_MINUTEN: 0.4 } }), runden: U.modus('runden', runden), flverstehen: U.modus('flverstehen', flverstehen), flumwandeln: U.modus('flumwandeln', flumwandeln), flvergleichen: U.modus('flvergleichen', flvergleichen) } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
