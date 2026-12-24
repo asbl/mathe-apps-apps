@@ -26,7 +26,10 @@
     {"id": "tabelle", "title": "Mit Tabellen rechnen", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "rueckwaerts", "title": "Rückwärts rechnen", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "fehlt", "title": "Was musst du noch wissen?", "ab": "III", "levels": [6], "profiles": ["Fuchs"]},
-    {"id": "widerspruch", "title": "Stimmt etwas nicht?", "ab": "III", "levels": [6], "profiles": ["Fuchs"]}
+    {"id": "widerspruch", "title": "Stimmt etwas nicht?", "ab": "III", "levels": [6], "profiles": ["Fuchs"]},
+    {"id": "wer", "title": "Wer gibt wem?", "phase": 2, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "satzpaar", "title": "Kleines Wort, andere Rechnung", "phase": 2, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "netz", "title": "Info-Netz", "phase": 2, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Bildgeschichten bis 20", "zr": 20},
@@ -34,7 +37,8 @@
     {"id": 3, "title": "Zwei Rechnungen", "zr": 100},
     {"id": 4, "title": "Infotafeln und Tabellen", "zr": 100},
     {"id": 5, "title": "Bis 1000 mit Größen", "zr": 1000},
-    {"id": 6, "title": "Bis 1 000 000, alle Größen", "zr": 1000000, "klasse": 4}
+    {"id": 6, "title": "Bis 1 000 000, alle Größen", "zr": 1000000, "klasse": 4},
+    {"id": 7, "title": "Genau lesen", "zr": 1000, "klasse": 5}
   ],
   "settings": {"rechner": false},
   "settingsInfo": {"rechner": {"label": "Taschenrechner in Stufe 6 (bis 1 000 000) zuschalten"}},
@@ -45,12 +49,15 @@
     "EINHEIT_FEHLT": "Einheit im Antwortsatz fehlt oder ist falsch",
     "ZUORDNUNG_ADDITIV": "Zuordnung additiv statt multiplikativ fortgesetzt (3 → 6, 7 → 10)",
     "VORWAERTS": "beim Rückwärtsrechnen die Rechenschritte vorwärts statt umgekehrt angewendet",
-    "WIDERSPRUCH": "Widerspruch in der Geschichte übersehen"
+    "WIDERSPRUCH": "Widerspruch in der Geschichte übersehen",
+    "RICHTUNG_VERTAUSCHT": "Geben und Bekommen vertauscht („Ihrem Bruder gibt sie“)",
+    "KLEINES_WORT": "kleines Wort überlesen (mehr, je, mal so viele)",
+    "NETZ_RECHENART": "im Info-Netz falsche Rechenart gewählt"
   },
   "competences": [
-    {"id": "verstehen", "title": "Situation, Angaben und Frage verstehen", "modes": ["zuordnen", "wichtig", "frage", "kapitaen", "skizze", "fehlt", "widerspruch"],
+    {"id": "verstehen", "title": "Situation, Angaben und Frage verstehen", "modes": ["zuordnen", "wichtig", "frage", "kapitaen", "skizze", "fehlt", "widerspruch", "wer", "satzpaar"],
      "hefte": {"standard": ["K1.sachaufgaben_und_daten", "K2.sachaufgaben_mit_infotafeln"], "F": ["K1.sachaufgaben_und_daten", "K2.sachaufgaben_mit_infotafeln"]}},
-    {"id": "loesen", "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)", "modes": ["fra", "zwei", "gross", "tabelle", "rueckwaerts"],
+    {"id": "loesen", "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)", "modes": ["fra", "zwei", "gross", "tabelle", "rueckwaerts", "netz"],
      "hefte": {"standard": ["K2.sachaufgaben_mit_infotafeln", "K3.sachrechnen_und_zahlenraetsel", "K3.sachrechnen_mal_geteilt"], "F": ["K2.sachaufgaben_mit_infotafeln"]}},
     {"id": "erfinden", "title": "Rechengeschichten erfinden", "modes": ["erfinden"],
      "hefte": {"standard": ["K1.sachaufgaben_und_daten"], "F": []}},

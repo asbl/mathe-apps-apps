@@ -21,8 +21,11 @@ Datei: `dist/e6_sachaufgaben.html` · Klassen 1–3 · Komponenten: `cover` · D
 | 12 | `rueckwaerts` Rückwärts rechnen | Pfeilkette mit Umkehraufgaben (Zahlenrätsel, Sparschwein) | 6 | alle |
 | 13 | `fehlt` Was musst du noch wissen? 🦊 | Aufgaben mit fehlenden Angaben | 6 | Fuchs |
 | 14 | `widerspruch` Stimmt etwas nicht? 🦊 | Geschichten mit (oder ohne) Widerspruch | 6 | Fuchs |
+| 15 | `wer` Wer gibt wem? | Richtung antippen und rechnen (Satzbau mit sie/ihr, er/ihm) | 7 | alle |
+| 16 | `satzpaar` Kleines Wort, andere Rechnung | zu zwei fast gleichen Texten je eine Rechnung | 7 | alle |
+| 17 | `netz` Info-Netz | Zahlen, Rechenzeichen, Zwischen- und Endergebnis in ein Netz eintragen | 7 | alle |
 
-Stufen (`stufe=`): 1 Bildgeschichten bis 20 · 2 Text bis 100, eine Rechnung · 3 zwei Rechnungen · 4 Infotafeln · 5 bis 1000 mit Größen. · 6 bis 1 000 000, alle Größen (neu, Kl. 4).
+Stufen (`stufe=`): 1 Bildgeschichten bis 20 · 2 Text bis 100, eine Rechnung · 3 zwei Rechnungen · 4 Infotafeln · 5 bis 1000 mit Größen. · 6 bis 1 000 000, alle Größen (neu, Kl. 4) · 7 Genau lesen (Kl. 5).
 
 ## Datenbank der Sachsituationen (`data.js`)
 
@@ -60,6 +63,7 @@ Dazu kommen fünf überflüssige Sätze (z. B. „Ida ist 9 Jahre alt.“), sech
 - `SCHLUESSELWORT`: Rechenart nach dem Signalwort gewählt (Typen W und U), auch beim Zuordnen, bei der Skizze und beim Erfinden.
 - `ALLE_ZAHLEN`: alle Zahlen markiert oder verrechnet, auch die überflüssige; Kapitänsaufgabe für lösbar gehalten.
 - `ANTWORT_FEHLT`: bei zwei Schritten nur das Zwischenergebnis genannt; Geschichte mit einer Frage, die nicht zur Rechnung passt.
+- Stufe 7: `RICHTUNG_VERTAUSCHT`, `KLEINES_WORT`, `NETZ_RECHENART`.
 - `EINHEIT_FEHLT`: Zahl richtig, Einheit nicht oder falsch gewählt.
 
 ## Abweichungen und bekannte Grenzen

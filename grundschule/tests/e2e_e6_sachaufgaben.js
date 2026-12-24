@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'e6_sachaufgaben.html');
-groups.push(['.round .coach', '.prompt-row'], ['.round .coach', '.numpad'], ['.round .coach', '.choices'], ['.e6-story', '.e6-answer'], ['.e6-answer', '.e6-units'], ['.e6-story', '.e6-cards'], ['.e6-table', '.e6-story'], ['.e6-story', '.e6-pic'], ['.e6-term', '.e6-brickrow']);
+groups.push(['.round .coach', '.prompt-row'], ['.round .coach', '.numpad'], ['.round .coach', '.choices'], ['.e6-story', '.e6-answer'], ['.e6-answer', '.e6-units'], ['.e6-story', '.e6-cards'], ['.e6-table', '.e6-story'], ['.e6-story', '.e6-pic'], ['.e6-term', '.e6-brickrow'], ['.e6-story', '.e6-net'], ['.e6-net', '.numpad'], ['.e6-net', '.prompt-row'], ['.e6-pair', '.entry']);
 
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { key: t.key, kind: t.kind, solution: JSON.parse(JSON.stringify(t.solution)), rep: !!t.rep, data: JSON.parse(JSON.stringify(t.data)), type: t.answerType, hints: t.hints.map(h => h.text), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
 const keys = async (page, n) => { for (const d of String(n)) await page.locator('.np-key', { hasText: new RegExp('^' + d + '$') }).click(); };
@@ -32,7 +32,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Bild – Text – Aufgabe', 'Was ist wichtig?', 'Welche Frage passt?', 'Frage – Rechnung – Antwort', 'Zwei Rechenschritte', 'Skizze hilft', 'Kapitänsaufgaben', 'Rechengeschichte erfinden', 'Sachaufgaben bis 1 000 000', 'Mit Tabellen rechnen', 'Rückwärts rechnen'], 'Standard: 11 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Bild – Text – Aufgabe', 'Was ist wichtig?', 'Welche Frage passt?', 'Frage – Rechnung – Antwort', 'Zwei Rechenschritte', 'Skizze hilft', 'Kapitänsaufgaben', 'Rechengeschichte erfinden', 'Sachaufgaben bis 1 000 000', 'Mit Tabellen rechnen', 'Rückwärts rechnen', 'Wer gibt wem?', 'Kleines Wort, andere Rechnung', 'Info-Netz'], 'Standard: 14 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Schätz-Forscher'), 'Fuchs: Schätz-Forscher');
@@ -236,6 +236,46 @@ async function run(browser, name) {
   eq(await errs(page), ['WIDERSPRUCH'], 'Widerspruch übersehen');
   await choose(page, tg, 'nein');
   ok((await bub()).startsWith('Richtig erkannt'), 'Widerspruch erkannt');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('Klasse 5: Wer gibt wem?');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await start(page, '?embed=1&profil=S&modus=wer&stufe=7&seed=3');
+  let k = await task(page);
+  if (full) await shotAll(page, 'k5_wer');
+  const put = async vals => { for (let i = 0; i < vals.length; i++) { await page.locator('.slot').nth(i).click(); await keys(page, vals[i]); } await page.locator('.np-ok').click(); };
+  await page.locator('.e6-unit').nth(1 - k.solution.dir).click(); await put([k.solution.n]);
+  eq(await errs(page), ['RICHTUNG_VERTAUSCHT'], 'Richtung vertauscht erkannt');
+  await page.locator('.e6-unit').nth(k.solution.dir).click(); await put([k.solution.n]);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Richtung und Ergebnis: ' + await bubble(page));
+
+  section('Klasse 5: Kleines Wort, andere Rechnung');
+  for (const seed of [1, 2, 3, 5]) {
+    await start(page, '?embed=1&profil=S&modus=satzpaar&stufe=7&seed=' + seed);
+    k = await task(page);
+    if (full && seed === 1) await shotAll(page, 'k5_satzpaar');
+    await page.locator('.e6-rowa').nth(k.solution[1]).click(); await page.locator('.e6-rowb').nth(k.solution[0]).click(); await done(page);
+    eq(await errs(page), ['KLEINES_WORT'], 'A und B vertauscht');
+    await page.locator('.e6-rowa').nth(k.solution[0]).click(); await page.locator('.e6-rowb').nth(k.solution[1]).click(); await done(page);
+    ok((await bubble(page)).startsWith('Richtig.'), 'Satzpaar: ' + await bubble(page));
+  }
+
+  section('Klasse 5: Info-Netz');
+  const OP = ['+', '−', '·'];
+  for (const seed of [1, 2, 4, 7]) {
+    await start(page, '?embed=1&profil=S&modus=netz&stufe=7&seed=' + seed);
+    k = await task(page);
+    eq(await page.locator('.e6-net .slot').count(), 5, 'fünf Lücken im Netz');
+    if (full && seed === 1) await shotAll(page, 'k5_netz');
+    for (let r = 0; r < 2; r++) for (let i = 0; i <= OP.indexOf(k.solution.ops[r]); i++) await page.locator('.e6-op').nth(r).click();
+    // die Lücken stehen im Netz nicht in Eingabereihenfolge: über die Beschriftung ansprechen
+    for (let i = 0; i < 5; i++) { await page.locator('.e6-net .slot[aria-label="' + k.data.labels[i] + '"]').click(); await keys(page, k.solution.nums[i]); }
+    await page.locator('.np-ok').click();
+    ok((await bubble(page)).startsWith('Richtig.'), 'Info-Netz: ' + await bubble(page));
+    if (full && seed === 1) await shotAll(page, 'k5_netz_richtig');
+  }
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
