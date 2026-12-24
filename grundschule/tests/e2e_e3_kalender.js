@@ -114,7 +114,8 @@ async function run(browser, name) {
   ok((await bubble(page)).startsWith('Richtig.'), 'Tage gezählt: ' + await bubble(page));
   t = await seek(page, '?embed=1&profil=S&modus=tage&stufe=2', x => x.data.kind === 'wochen');
   await day(page, t.solution).click(); await done(page);
-  ok((await bubble(page)).startsWith('Richtig. In ' + t.data.w + ' Wochen'), 'Datum in ' + t.data.w + ' Wochen: ' + await bubble(page));
+  const inWochen = await page.evaluate(s => (window.LA && LA.einzahl ? LA.einzahl(s) : s), 'Richtig. In ' + t.data.w + ' Wochen');   // „1 Woche“ statt „1 Wochen“
+  ok((await bubble(page)).startsWith(inWochen), 'Datum in ' + t.data.w + ' Wochen: ' + await bubble(page));
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('8 Kalender-Fuchs');
