@@ -13,7 +13,9 @@ const N = 6000;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
-const MAX = { 1: 6, 2: 6, 3: 10, 4: 10, 5: 10, 6: 20 };
+const MAX = { 1: 6, 2: 6, 3: 10, 4: 10, 5: 10, 6: 20, 7: 100, 8: 1000 };
+/* Rechnet eine Geschichtenkarte nach: welche Rechnung verlangt ihre Art? */
+const termOf = c => (A.KINDS[c.kind].ganz ? [c.a, '+', c.b] : [c.a, MINUS, c.b]);
 const eq = (a, op, b, c) => ({ a, op, b, c });
 
 const VERIFY = {
@@ -67,6 +69,31 @@ const VERIFY = {
     assert.strictEqual(M.mehr.check(t, eq(d.small, MINUS, d.big, d.d)).errorCode, 'REIHENFOLGE');
     return d.kind[0] + d.d;
   },
+  legen(t, level) {
+    const d = t.data; int(d.p, 15, MAX[level]); int(d.q, 15, MAX[level]); assert.strictEqual(d.w, d.p + d.q); assert.ok(d.w <= MAX[level]);
+    for (const x of A.familyOf(d.p, d.q)) assert.ok(M.legen.check(t, x).ok, 'jede Aufgabe der Familie zählt');
+    const [a, b] = d.ganz ? [d.p, d.q] : [d.w, d.p], wrong = d.ganz ? eq(Math.max(a, b), MINUS, Math.min(a, b), Math.abs(a - b)) : eq(a, '+', b, a + b);
+    assert.strictEqual(M.legen.check(t, wrong).errorCode, d.signal ? 'SCHLUESSELWORT' : 'OP_FALSCH');
+    assert.ok(d.story.includes(String(a)) && d.story.includes(String(b)));
+    return t.kind;
+  },
+  passt(t, level) {
+    const d = t.data; assert.strictEqual(d.cards.length, 4); assert.strictEqual(new Set(d.cards.map(c => c.text)).size, 4); assert.strictEqual(t.solution.length, 2);
+    /* jede Karte nachrechnen: passt sie, ergibt sich aus ihr dieselbe gesuchte Zahl wie aus der Geschichte */
+    const gesucht = d.ganz ? d.w : d.q;
+    d.cards.forEach(c => { const m = /^(\S+) (\+|−) (\S+?)(?: = (\S+))?$/.exec(c.text), [, l, op, r, e] = m; const f = x => (op === '+' ? +l + +r : +l - +r);
+      const x = e === undefined ? f() : l === '□' ? (op === '−' ? +e + +r : +e - +r) : r === '□' ? (op === '−' ? +l - +e : +e - +l) : NaN;
+      assert.strictEqual(x === gesucht, c.ok, c.text + ' zu ' + d.story); });
+    assert.strictEqual(M.passt.check(t, [0, 1, 2, 3]).errorCode, 'OP_FALSCH'); assert.ok(!M.passt.check(t, t.solution.slice(1)).ok);
+    return t.kind;
+  },
+  geschichte(t) {
+    const d = t.data; assert.strictEqual(d.cards.length, 4); assert.strictEqual(t.solution.length, 2);
+    const want = d.ganz ? d.p + d.q : d.w - d.p;
+    d.cards.forEach(c => { if (c.nix) return assert.ok(!c.ok); const [a, op, b] = termOf(c), value = op === '+' ? a + b : a - b; assert.ok(value > 0, c.text); assert.strictEqual(c.ok, value === want && (op === '+') === d.ganz, c.text + ' zu ' + d.term); });
+    assert.strictEqual(M.geschichte.check(t, t.solution.concat(d.cards.findIndex(c => c.nix))).errorCode, 'KEINE_RECHNUNG');
+    return t.kind + d.cards.findIndex(c => c.nix);
+  },
   erfinder(t) {
     const d = t.data;
     if (t.kind === 'familie') {
@@ -79,8 +106,8 @@ const VERIFY = {
     return 'o' + d.cards.map(c => c.id[0]).sort().join('');
   }
 };
-const COMP = { passiert: null, zeichen: 'operation', rueckwaerts: 'umkehr', stellen: 'plus', erzaehlen: 'operation', zusammen: 'plus', mehr: 'minus', erfinder: 'forschen' };
-const LIMIT = { zeichen: 0.36, zusammen: 0.36, erfinder: 0.6, rueckwaerts: 0.3 };
+const COMP = { passiert: null, zeichen: 'operation', rueckwaerts: 'umkehr', stellen: 'plus', erzaehlen: 'operation', zusammen: 'plus', mehr: 'minus', legen: 'operation', passt: 'operation', geschichte: 'operation', erfinder: 'forschen' };
+const LIMIT = { zeichen: 0.36, zusammen: 0.36, erfinder: 0.6, rueckwaerts: 0.3, geschichte: 0.3 };
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
   const mode = M[meta.id];
@@ -155,7 +182,7 @@ test('Manifest: Bilder freigegeben, Vorlesetexte, Fehlercodes', () => {
   const sm = require(path.join(root, 'assets', 'symbole', 'manifest.json'));
   for (const s of manifest.symbole) assert.ok(sm[s] && sm[s].approved === true, 'Bild freigegeben: ' + s);
   for (const m of manifest.modes) assert.ok(m.spoken, 'Vorlesetext für die Kachel ' + m.id);
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes).sort(), ['OP_FALSCH', 'REIHENFOLGE', 'SCHLUESSELWORT', 'UMKEHR_FALSCH', 'VERGLEICH_ADDIERT']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes).sort(), ['KEINE_RECHNUNG', 'OP_FALSCH', 'REIHENFOLGE', 'SCHLUESSELWORT', 'UMKEHR_FALSCH', 'VERGLEICH_ADDIERT']);
   for (const type of Object.keys(A.SCENES)) for (const k of ['start', 'add', 'remove', 'q', 'qnoch', 'decoy']) assert.ok(texts['sc.' + type + '.' + k], 'Text ' + type + '.' + k);
 });
 

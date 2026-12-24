@@ -4,6 +4,15 @@ Die App baut Grundvorstellungen von Plus und Minus auf. Plus heißt hinzufügen 
 ## Unterricht
 Die Szenen (Parkplatz, Bus, Teich, Baum, Teller) nutzen die Bilder von symbole.urff.app wie in den Heften. Jede Szene lässt sich mit den Film-Knöpfen beliebig oft vorwärts, rückwärts und angehalten ansehen; rückwärts läuft der Film genau umgekehrt. Die App ist vollständig ohne Lesen bedienbar: Geschichten und Aufgaben werden vorgelesen, Zahlen werden mit dem Ziffernblock gelegt. Bei „Geschichte erzählen“ können die Kinder ihre Geschichte auch aufnehmen, wenn die Lehrkraft Sprachaufnahmen eingeschaltet hat.
 
+## Übung: legen
+Ab Klasse 5 (Stufen 7 und 8, bis 100 und 1000): Zu einer kurzen Geschichte legen die Kinder eine passende Aufgabe. Jede Aufgabe der Familie zählt, auch die Ergänzungsaufgabe. In manchen Geschichten lockt ein Wort zum falschen Rechenzeichen („kamen dazu“, obwohl man minus rechnet).
+
+## Übung: passt
+Zwei von vier Rechnungen passen zur Geschichte, zum Beispiel 80 − 35 und 35 + □ = 80. Daran lässt sich besprechen, wie Ergänzen und Wegnehmen zusammenhängen.
+
+## Übung: geschichte
+Zu einer Rechnung passen zwei von vier Geschichten. Eine der falschen lässt sich gar nicht ausrechnen.
+
 ## Übung: passiert
 Die Kinder sehen einen kurzen Film (zum Beispiel: 5 Autos stehen auf dem Parkplatz, 2 fahren weg) und legen die Aufgabe mit Zahlen und Rechenzeichen. Bei Plus darf getauscht werden. Die erste Hilfe zeigt Vorher und Nachher als Standbilder nebeneinander.
 
