@@ -18,6 +18,8 @@ const kn = (d, lp, maxN) => { inRange(d.k, lp === 'F' ? 4 : 5, 2); inRange(d.n, 
 /** alle Texte einer Aufgabe, die das Kind sehen kann */
 const allTexts = (t, mode) => { const sol = mode.solve(t), r = mode.check(t, sol); return [t.prompt, r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label), t.data.story || [], (t.data.rows || []).flat(), t.data.vars ? Object.values(t.data.vars).map(String) : []); };
 
+/** Faktoren der Klasse-5-Bildaufgaben */
+const factors = (d, lp) => { inRange(d.k, lp === 'F' ? 5 : lp === 'Fuchs' ? 10 : 8, lp === 'Fuchs' ? 3 : 2); inRange(d.n, lp === 'F' ? 6 : lp === 'Fuchs' ? 10 : 8, lp === 'Fuchs' ? 3 : 2); assert.notStrictEqual(d.k, d.n); };
 const VERIFY = {
   gleich(t, level, lp) {
     const d = t.data; inRange(d.k, 5, 2); inRange(d.n, 6, 2);
@@ -49,6 +51,37 @@ const VERIFY = {
     } else assert.deepStrictEqual(t.solution, [d.k, d.n, d.k * d.n]);
     return t.kind + d.k % 2;
   },
+  bilder(t, level, lp) {
+    const d = t.data; factors(d, lp); assert.strictEqual(d.cards.length, 4);
+    const fits = c => c.g.length === d.k && c.g.every(x => x === d.n);          // unabhängig entschieden: k gleiche Teile mit je n
+    assert.deepStrictEqual(t.solution, d.cards.map((c, i) => (fits(c) ? i : -1)).filter(i => i >= 0)); assert.strictEqual(t.solution.length, 2);
+    assert.strictEqual(new Set(t.solution.map(i => d.cards[i].typ)).size, 2, 'die passenden Bilder sind verschiedene Darstellungen');
+    for (const c of d.cards) { assert.ok(c.g.every(x => x >= 1 && x <= 11) && c.g.length <= 11); assert.ok(!(c.g.length === d.n && c.g.every(x => x === d.k)), 'kein Tausch-Bild als falsche Karte'); }
+    assert.ok(d.cards.some(c => !c.ok && new Set(c.g).size > 1), 'eine Karte mit ungleichen Gruppen');
+    assert.ok(!M.bilder.check(t, [0, 1, 2, 3]).ok && !M.bilder.check(t, []).ok);
+    return 'i' + t.solution.join('');
+  },
+  sprung(t, level, lp) { const d = t.data; factors(d, lp); assert.deepStrictEqual(t.solution, [d.k, d.n, d.k * d.n]); assert.deepStrictEqual(d.rows.map(r => r), Object.assign([['_', '·', '_', '=', '_']], { maxLen: 3 }).map(r => r)); return 'n' + d.n; },
+  aendern(t, level, lp) {
+    const d = t.data, m = /^(\d+) · (\d+)$/, [, k, n] = m.exec(d.vars.alt).map(Number), [, k2, n2] = m.exec(d.vars.neu).map(Number);
+    assert.strictEqual(t.solution, Math.abs(k2 * n2 - k * n)); assert.strictEqual(Math.abs(k2 - k) + Math.abs(n2 - n), 1, 'genau eine Reihe oder Spalte');
+    assert.ok(k >= 2 && n >= 2 && k2 >= 2 && n2 <= 10 && k2 <= 10 && k !== n);
+    assert.strictEqual(M.aendern.check(t, t.solution === k ? n : k).errorCode, 'REIHE_VERWECHSELT');
+    return d.op;
+  },
+  term(t, level, lp) {
+    const d = t.data; inRange(d.k, lp === 'F' ? 6 : 10, 2); inRange(d.n, lp === 'F' ? 12 : 30, 3);
+    assert.ok(new RegExp('\\b' + d.k + '\\b').test(d.story) && new RegExp('\\b' + d.n + '\\b').test(d.story) && /je|[Pp]ro |In jeder /.test(d.story), d.story);
+    assert.deepStrictEqual(t.solution, [d.k, d.n, d.k * d.n]); assert.ok(String(d.k * d.n).length <= d.rows.maxLen);
+    return t.kind;
+  },
+  welche(t, level, lp) {
+    const d = t.data; factors(d, lp); assert.strictEqual(d.cards.length, 4); assert.strictEqual(new Set(d.cards.map(c => c.text)).size, 4);
+    const groups = /je |jeweils|Pro |In jeder /;                                      // nur passende Geschichten sprechen von gleich großen Gruppen
+    assert.deepStrictEqual(t.solution, d.cards.map((c, i) => (groups.test(c.text) ? i : -1)).filter(i => i >= 0), d.cards.map(c => c.text).join(' | '));
+    assert.strictEqual(t.solution.length, 2);
+    return 'i' + t.solution.join('');
+  },
   tausch(t, level, lp) { const d = t.data; kn(d, lp); assert.deepStrictEqual(t.solution, [d.n, d.k]); assert.ok(!M.tausch.check(t, [d.k, d.n]).ok, 'ungedrehte Aufgabe zählt nicht'); return 'n' + d.n; },
   forscher(t) {
     const d = t.data, k = t.kind, div = x => { let c = 0; for (let i = 1; i <= x; i++) if (x % i === 0) c++; return c; };
@@ -60,8 +93,8 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { gleich: 'gruppen', gruppen: 'gruppen', legen: 'gruppen', bild: 'term', passt: 'term', tausch: 'term', geschichte: 'geschichte', forscher: 'forschen' };
-const LIMIT = { gruppen: 0.36, legen: 0.36, passt: 0.42, tausch: 0.36, geschichte: 0.36, bild: 0.36, gleich: 0.36 };      // kleine Zahlräume: wenige Klassen (z. B. 3 Gruppenzahlen im F-Profil)
+const COMP = { gleich: 'gruppen', gruppen: 'gruppen', legen: 'gruppen', bild: 'term', passt: 'term', tausch: 'term', geschichte: 'geschichte', forscher: 'forschen', bilder: 'term', sprung: 'term', aendern: 'term', term: 'geschichte', welche: 'geschichte' };
+const LIMIT = { gruppen: 0.36, legen: 0.36, passt: 0.42, tausch: 0.36, geschichte: 0.36, bild: 0.36, gleich: 0.36, aendern: 0.40 };      // kleine Zahlräume: wenige Klassen (z. B. 3 Gruppenzahlen im F-Profil)
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -80,7 +113,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
         assert.ok(r.ok, 'check lehnt die Musterlösung ab: ' + t.key);
         const texts = [t.prompt, mode.label(t), r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label));
         for (const x of texts) assert.ok(typeof x === 'string' && x.length > 0 && !/[{}]|undefined|NaN|null/.test(x), `Text fehlerhaft (${t.key}): ${x}`);
-        for (const x of allTexts(t, mode)) assert.ok(!String(x).includes('·'), 'Malpunkt vor der Freischaltung: ' + x);
+        if (level < 5) for (const x of allTexts(t, mode)) assert.ok(!String(x).includes('·'), 'Malpunkt vor der Freischaltung: ' + x);
         assert.deepStrictEqual(t.hints.map(h => h.stage), [1, 2]);
         if (mode.brief) assert.ok(String(mode.brief(sol, t)).length > 0);
         if (t.answerType === 'number') { assert.ok(String(t.solution).length <= t.maxLen); assert.ok(!mode.check(t, t.solution + 1).ok); }
@@ -149,7 +182,22 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.deepStrictEqual(['nein', 'ja'].map(a => code(M.passt.check(t, a))), [true, null]);
   t = find('forscher', 2, 'Fuchs', x => x.kind === 'arten' && x.data.total === 12);
   assert.deepStrictEqual([t.solution, t.data.vars.list], [6, '1 mal 12, 2 mal 6, 3 mal 4, 4 mal 3, 6 mal 2, 12 mal 1']);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['UNGLEICH_GRUPPEN', 'FAKTOR_ROLLE', 'ADDIERT_FAKTOREN'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['UNGLEICH_GRUPPEN', 'FAKTOR_ROLLE', 'ADDIERT_FAKTOREN', 'REIHE_VERWECHSELT'].includes(c));
+});
+
+test('Klasse 5: immer Malpunkt, Tausch gilt, Fehlertypen', () => {
+  LA.app.setPoint(false);
+  assert.deepStrictEqual([5, 6].map(lv => LA.app.style(lv)), ['punkt', 'punkt']);
+  const rng = LA.rng.mulberry32(8), code = r => (r.ok ? true : r.errorCode || null);
+  for (const [id, lv] of [['sprung', 5], ['term', 6]]) {
+    const t = M[id].generate(lv, 'S', rng), { k, n } = t.data;
+    assert.deepStrictEqual([[k, n, k * n], [n, k, k * n], [k, n, k + n]].map(a => code(M[id].check(t, a))), [true, true, 'ADDIERT_FAKTOREN']);
+    assert.deepStrictEqual(M[id].check(t, [n, k, k * n]).obs, ['FAKTOR_ROLLE']);
+  }
+  for (let i = 0; i < 300; i++) {
+    const t = M.welche.generate(6, 'S', rng), bad = t.data.cards.findIndex(c => c.typ === 'dazu' || c.typ === 'ort');
+    assert.strictEqual(code(M.welche.check(t, [t.solution[0], bad])), 'ADDIERT_FAKTOREN');
+  }
 });
 
 test('Gruppen: Rechnen', () => {

@@ -1,6 +1,6 @@
 # C1 Malaufgaben verstehen
 
-Datei: `dist/c1_malaufgaben.html` · Klasse 2 · Komponenten: `groups`, `cover`
+Datei: `dist/c1_malaufgaben.html` · Klasse 2 und 5 · Komponenten: `groups`, `cover`
 
 ## Übungsformen
 
@@ -15,13 +15,19 @@ Datei: `dist/c1_malaufgaben.html` · Klasse 2 · Komponenten: `groups`, `cover`
 | 7 | `tausch` Tausch sehen | Punktefeld drehen, neue Malaufgabe eintragen | 2, 3 | alle |
 | 8 | `markt` Markt-Spiel 👥 | zwei Würfel je Kind (Tüten × Äpfel je Tüte), die Kinder setzen <, = oder > | 2 | alle |
 | 9 | `forscher` Gleich viele, aber anders 🦊 | Wie viele Arten? (mit Ausprobieren) · Begründe (Primzahl) · Finde alle · Wie viele je Gruppe? · Welche Zahl hat mehr Arten? | 2 | Fuchs |
+| 10 | `bilder` Welche Bilder passen? | 2 von 4 Bildern zu einer Aufgabe (Punktefeld, Gruppen, Zahlenstrahl) | 5 | alle |
+| 11 | `sprung` Sprünge am Zahlenstrahl | gleich lange Sprünge → `_ · _ = _` | 5 | alle |
+| 12 | `aendern` Was ändert sich? | eine Reihe/Spalte mehr oder weniger: wie viele Punkte? | 5 | alle |
+| 13 | `term` Aufgabe zur Geschichte | Sachsituation mit je/pro → `_ · _ = _` | 6 | alle |
+| 14 | `welche` Welche Geschichte passt? | 2 von 4 Geschichten zu einer Aufgabe | 6 | alle |
 
-Stufen (`stufe=`): 1 Gleich viele und Gruppen · 2 Plus und Mal (Sprechweise „3 mal 4“) · 3 Malzeichen · 4 Rechengeschichten.
+Stufen (`stufe=`): 1 Gleich viele und Gruppen · 2 Plus und Mal (Sprechweise „3 mal 4“) · 3 Malzeichen · 4 Rechengeschichten · 5 Bilder und Sprünge (Klasse 5) · 6 Mal in Geschichten (Klasse 5).
 
 ## Malzeichen
 
 Solange die Einstellung „Malzeichen ist eingeführt“ aus ist (Voreinstellung), steht überall „mal“ – auch auf Stufe 3 und 4, in Hilfen
 und im Lob. Mit Freischaltung erscheint der Malpunkt ab Stufe 3; Stufe 1 und 2 bleiben bei „mal“.
+Die Klasse-5-Stufen 5 und 6 zeigen immer den Malpunkt.
 
 ## Sprechweise und Tausch
 
@@ -31,7 +37,7 @@ gilt die Antwort als richtig (Tausch gilt), bekommt aber einen Hinweis und die B
 
 ## Diagnose
 
-`UNGLEICH_GRUPPEN`, `FAKTOR_ROLLE`, `ADDIERT_FAKTOREN` (3 mal 4 = 7).
+`UNGLEICH_GRUPPEN`, `FAKTOR_ROLLE`, `ADDIERT_FAKTOREN` (3 mal 4 = 7), `REIHE_VERWECHSELT` (Stufe 5).
 
 ## Abnahme C1 (aus der App-Karte)
 

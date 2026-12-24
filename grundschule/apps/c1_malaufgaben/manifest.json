@@ -7,7 +7,7 @@
   "subtopic": "malaufgaben-verstehen",
   "topic": "Multiplikation",
   "subtitle": "Gleiche Gruppen, Plus und Mal, Rechengeschichten",
-  "klassen": [2],
+  "klassen": [2, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "groups"],
@@ -20,6 +20,11 @@
     {"id": "passt", "title": "Passt das?", "phase": 2, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "geschichte", "title": "Rechengeschichte", "phase": 2, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "tausch", "title": "Tausch sehen", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bilder", "title": "Welche Bilder passen?", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sprung", "title": "Sprünge am Zahlenstrahl", "phase": 2, "ab": "I", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "aendern", "title": "Was ändert sich?", "phase": 1, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "term", "title": "Aufgabe zur Geschichte", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "welche", "title": "Welche Geschichte passt?", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "markt", "title": "Markt-Spiel", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Gleich viele, aber anders", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
@@ -27,24 +32,27 @@
     {"id": 1, "title": "Gleich viele und Gruppen", "zr": 36},
     {"id": 2, "title": "Plus und Mal", "zr": 36},
     {"id": 3, "title": "Malzeichen", "zr": 36},
-    {"id": 4, "title": "Rechengeschichten", "zr": 36}
+    {"id": 4, "title": "Rechengeschichten", "zr": 36},
+    {"id": 5, "title": "Bilder und Sprünge", "zr": 100, "klasse": 5},
+    {"id": 6, "title": "Mal in Geschichten", "zr": 300, "klasse": 5}
   ],
   "handbuchBild": {"markt": {"klicks": ["button:has-text(\"Würfeln\")"]}},
   "settings": {"malzeichen": false},
   "settingsInfo": {
-    "malzeichen": {"label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“"}
+    "malzeichen": {"label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“ (Stufen 5 und 6 zeigen immer den Malpunkt)"}
   },
   "errorCodes": {
     "UNGLEICH_GRUPPEN": "ungleiche Gruppen als Malaufgabe angenommen",
     "FAKTOR_ROLLE": "Anzahl der Gruppen und Gruppengröße vertauscht",
-    "ADDIERT_FAKTOREN": "Faktoren addiert (3 mal 4 = 7)"
+    "ADDIERT_FAKTOREN": "Faktoren addiert (3 mal 4 = 7)",
+    "REIHE_VERWECHSELT": "beim Verändern Reihenlänge und Reihenzahl verwechselt"
   },
   "competences": [
     {"id": "gruppen", "title": "Gleiche Gruppen herstellen und legen", "modes": ["gleich", "gruppen", "legen"],
      "hefte": {"standard": ["K2.gleich_viele_plus_und_mal", "K2.malaufgaben_in_bildern", "K2.verteilen_und_aufteilen"], "F": ["K2.gleich_viele_plus_und_mal", "K2.malaufgaben_in_bildern", "K2.verteilen_und_aufteilen"]}},
-    {"id": "term", "title": "Plus- und Malaufgabe zu Bildern finden, Tauschaufgaben sehen", "modes": ["bild", "passt", "tausch"],
+    {"id": "term", "title": "Plus- und Malaufgabe zu Bildern finden, Tauschaufgaben sehen", "modes": ["bild", "passt", "tausch", "bilder", "sprung", "aendern"],
      "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": ["K2.malaufgaben_verstehen"]}},
-    {"id": "geschichte", "title": "Rechengeschichten zu Malaufgaben", "modes": ["geschichte"],
+    {"id": "geschichte", "title": "Rechengeschichten zu Malaufgaben", "modes": ["geschichte", "term", "welche"],
      "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}},
     {"id": "forschen", "title": "Zerlegungen in gleiche Gruppen untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}}

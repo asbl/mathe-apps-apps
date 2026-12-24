@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'c1_malaufgaben.html');
-groups.push(['.gr-pic', '.gr-ctrl'], ['.c1-mat .gr', '.c1-term'], ['.c1-term', '.c1-story'], ['.c1-zone', '.stage'], ['.slots', '.numpad'], ['.c1-row', '.c1-market > .btn']);
+groups.push(['.gr-pic', '.gr-ctrl'], ['.c1-mat .gr', '.c1-term'], ['.c1-term', '.c1-story'], ['.c1-zone', '.stage'], ['.slots', '.numpad'], ['.c1-cards', '.entry'], ['.c1-field', '.entry'], ['.c1-line', '.entry'], ['.c1-term', '.c1-cards'], ['.c1-row', '.c1-market > .btn']);
 
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { key: t.key, kind: t.kind, solution: JSON.parse(JSON.stringify(t.solution)), rep: !!t.rep, data: JSON.parse(JSON.stringify(t.data)), type: t.answerType, hints: t.hints.map(h => h.text), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
 const keys = async (page, n) => { for (const d of String(n)) await page.locator('.np-key', { hasText: new RegExp('^' + d + '$') }).click(); };
@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Gleich viele machen', 'Gruppen legen', 'Bild und Aufgabe', 'Aufgabe legen', 'Passt das?', 'Rechengeschichte', 'Tausch sehen', 'Markt-Spiel'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Gleich viele machen', 'Gruppen legen', 'Bild und Aufgabe', 'Aufgabe legen', 'Passt das?', 'Rechengeschichte', 'Tausch sehen', 'Welche Bilder passen?', 'Sprünge am Zahlenstrahl', 'Was ändert sich?', 'Aufgabe zur Geschichte', 'Welche Geschichte passt?', 'Markt-Spiel'], 'Standard: 13 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Gleich viele, aber anders'), 'Fuchs: Gleich viele, aber anders');
@@ -160,6 +160,57 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'tausch_gedreht');
   await slots(page, [d.n, d.k]);
   eq(await bubble(page), `Richtig. ${d.k} mal ${d.n} = ${d.n} mal ${d.k} = ${d.k * d.n}. Beim Drehen bleiben es gleich viele.`, 'Tauschaufgabe');
+
+  section('Klasse 5: Welche Bilder passen?');
+  await start(page, '?embed=1&profil=S&modus=bilder&stufe=5&seed=3');
+  t = await task(page); d = t.data;
+  eq([await page.locator('.c1-card').count(), await page.locator('.c1-term').textContent()], [4, `${d.k} · ${d.n}`], 'vier Bilder, Aufgabe mit Malpunkt');
+  if (full) await shotAll(page, 'k5_bilder');
+  const wrong = [0, 1, 2, 3].filter(i => !t.solution.includes(i));
+  for (const i of wrong) await page.locator('.c1-card').nth(i).click();
+  await done(page);
+  ok((await errs(page)).length === 1 && (await bubble(page)) === AGAIN, 'falsche Bilder gewählt');
+  for (const i of wrong.concat(t.solution)) await page.locator('.c1-card').nth(i).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'passende Bilder: ' + await bubble(page));
+
+  section('Klasse 5: Sprünge am Zahlenstrahl');
+  await start(page, '?embed=1&profil=S&modus=sprung&stufe=5&seed=3');
+  t = await task(page); d = t.data;
+  eq(await page.locator('.c1-arc').count(), d.k, 'ein Bogen je Sprung');
+  if (full) await shotAll(page, 'k5_sprung');
+  await slots(page, [d.k, d.n, d.k * d.n]);
+  eq(await bubble(page), `Richtig. ${d.k} Sprünge mit der Länge ${d.n}: ${d.k} · ${d.n} = ${d.k * d.n}.`, 'Lob');
+
+  section('Klasse 5: Was ändert sich?');
+  for (const op of ['reihe', 'spalte', 'weg']) {
+    t = await seek(page, '?embed=1&profil=S&modus=aendern&stufe=5', x => x.kind === op);
+    d = t.data;
+    eq(await page.locator('.c1-field .c1-dot').count(), d.k * d.n, 'altes Punktefeld (' + op + ')');
+    await type(page, t.solution);
+    ok((await bubble(page)).startsWith('Richtig.'), op + ': ' + await bubble(page));
+    eq(await page.locator(op === 'weg' ? '.c1-dot.is-gone' : '.c1-dot.is-new').count(), t.solution, 'geänderte Reihe ist markiert');
+    if (full) await shotAll(page, 'k5_aendern_' + op);
+  }
+
+  section('Klasse 5: Aufgabe zur Geschichte');
+  t = await seek(page, '?embed=1&profil=S&modus=term&stufe=6', x => x.data.k * x.data.n >= 100);
+  d = t.data;
+  eq(await page.locator('.c1-story').textContent(), d.story, 'Geschichte sichtbar');
+  if (full) await shotAll(page, 'k5_term');
+  await slots(page, [d.k, d.n, d.k * d.n]);
+  eq(await bubble(page), `Richtig. ${d.k} · ${d.n} = ${d.k * d.n}.`, 'dreistelliges Ergebnis eintippbar');
+
+  section('Klasse 5: Welche Geschichte passt?');
+  await start(page, '?embed=1&profil=S&modus=welche&stufe=6&seed=4');
+  t = await task(page);
+  if (full) await shotAll(page, 'k5_welche');
+  for (const i of t.solution) await page.locator('.c1-card').nth(i).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'passende Geschichten: ' + await bubble(page));
+  await page.locator('.c1-card').nth(0).click();
+  eq(await page.locator('.c1-card.is-sel').count(), 2, 'nach der Rückmeldung bleibt die Auswahl stehen');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('9 Gleich viele, aber anders');
   await start(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=2&seed=2&runde=24');
