@@ -20,7 +20,8 @@ Stufen (`stufe=`): 1 HZE · E ohne Übertrag · 2 mit Übertrag · 3 bis 10 000 
 
 ## Rechenschema
 
-- Karopapier: erster Faktor, Malpunkt, zweiter Faktor in einer Zeile; je Ziffer des zweiten Faktors eine Zeile, die unter ihrer Ziffer endet (eingerückt, ohne Nullen; mit Nullen wird auch angenommen); Strich und Summe.
+- Karopapier: erster Faktor, Malpunkt, zweiter Faktor in einer Zeile; je Ziffer des zweiten Faktors eine Zeile, die unter ihrer Ziffer endet (eingerückt, ohne Nullen; mit Nullen wird auch angenommen); Strich und Summe. Das Schema beginnt mit der vordersten Ziffer; Zeilen mit den Einern zuerst gelten auch und werden nach dem Lösen stellengerecht gezeigt.
+- Schon beim ersten Fehler nennt die App den erkannten Fehlertyp oder die erste falsche Zeile bzw. Stelle von rechts (`check.tip`).
 - Überträge stehen klein über der Ziffer des ersten Faktors und werden nach Gebrauch durchgestrichen (schulinterne Festlegung X6). Sie werden in Hilfe und Lösung gezeigt; eingetragen werden die Zeilen und das Ergebnis.
 - Malkreuz (aus C5) mit Teilen beider Faktoren; die Zeilen sind gleich gefärbt wie die Zeilen im Schema.
 

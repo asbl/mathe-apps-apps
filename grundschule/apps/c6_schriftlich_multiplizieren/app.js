@@ -35,6 +35,11 @@
   }
   /** Zeilenwert im Schema: eingerückt ohne Nullen (Zeile endet unter ihrer Ziffer); mit Nullen wird auch angenommen */
   const rowOk = (r, x) => x === r.plain || x === r.value || (r.d === 0 && (x === 0 || x == null));
+  /** Beide Schreibweisen gelten: Zeilen von links (wie im Schema) oder mit den Einern zuerst – hier in die Reihenfolge des Schemas gebracht */
+  function ordered(m, rows) {
+    const hits = xs => xs.filter((x, i) => rowOk(m.rows[i], x)).length, back = rows.slice().reverse();
+    return hits(back) > hits(rows) ? { rows: back, reversed: true } : { rows, reversed: false };
+  }
   /* typische Fehler (für die Diagnose, den Detektiv und die Tests) */
   const noCarry = (a, d) => Number(digits(a).map(x => (x * d) % 10).reverse().join(''));
   function carryFirst(a, d) {                    // Übertrag zuerst addiert, dann multipliziert: (4 + 2) · 7 statt 4 · 7 + 2
@@ -66,6 +71,25 @@
       if (r && r.d > 0) { const v = rowsAns[bad], sub = judgeMul(a, r.d, null, v % 10 ** r.k === 0 && v >= 10 ** r.k ? v / 10 ** r.k : v); if (sub && sub !== 'ADD_ZEILEN') return sub; }
     }
     return undefined;
+  }
+  /** Erste falsche Stelle von rechts, z. B. „Die letzten 2 Ziffern stimmen. Prüfe jetzt die Hunderter.“ */
+  function placeTip(x, target) {
+    const xs = digits(x), ts = digits(target);
+    let i = 0;
+    while (i < ts.length && xs[i] === ts[i]) i++;
+    if (i === ts.length) return T('tip.zuviel');
+    return (i ? T(i === 1 ? 'tip.stimmt1' : 'tip.stimmt', { n: i }) + ' ' : '') + T(i ? 'tip.weiter' : 'tip.stelle', { st: STELLE[i] });
+  }
+  /** Rückmeldung zum Fehler: erkannter Fehlertyp oder erste falsche Stelle; bei mehreren Zeilen die erste falsche Zeile */
+  function tipFor(a, b, rows, sum, code) {
+    const m = model(a, b), typed = c => (['UEBERTRAG_VERGESSEN', 'UEBERTRAG_VOR_MULT', 'NULL_MULT'].includes(c) ? T('tip.' + c) : null);
+    if (!m.multi) return code === 'ZEILE_NICHT_VERSCHOBEN' ? T('tip.zehner', { b }) : typed(code) || placeTip(sum, m.p);
+    const bad = rows.findIndex((x, i) => !rowOk(m.rows[i], x));
+    if (bad < 0) return code === 'ZEILE_NICHT_VERSCHOBEN' ? T('tip.ZEILE_NICHT_VERSCHOBEN') : T('tip.summe') + ' ' + placeTip(sum, m.p);
+    const r = m.rows[bad], x = rows[bad], head = T('tip.zeile', { a: F(a), d: r.d });
+    if (r.d === 0) return head + ' ' + T('tip.NULL_MULT');
+    const v = x % 10 ** r.k === 0 && x >= 10 ** r.k ? x / 10 ** r.k : x;
+    return head + ' ' + (typed(judgeMul(a, r.d, null, v)) || placeTip(v, r.plain));
   }
   /** Sprechweise eines Schritts: „7 mal 4 Zehner sind 28 Zehner (plus 2): schreibe 8, merke 2 Hunderter“ */
   const sayStep = s => T((s.c ? 'say.c' : 'say') + (s.m ? '' : '.0'), { x: s.x, d: s.d, st: STELLE[s.i], p: s.p, c: s.c, w: s.w, m: s.m, nx: STELLE[s.i + 1] || '' });
@@ -121,7 +145,7 @@
       put(rr, '1 / ' + (end + 1), content, 'c6-rowslot ' + cls);
     };
     const last = c0 + 1 + as.length + bs.length;
-    if (m.multi) m.rows.forEach((rw, i) => { line(r, last - rw.k, slots.rows[i], 'c6-row' + i); r++; });
+    if (m.multi) m.rows.forEach((rw, i) => { line(r, last - rw.k, slots.rows[i], 'c6-row' + (m.rows.length - 1 - rw.k)); r++; });
     if (m.multi) { put(r, '1 / span ' + W, null, 'c6-line'); r++; }
     line(r, last, slots.sum, 'c6-sumslot');
     return grid;
@@ -158,9 +182,10 @@
   const round1 = n => { const p = 10 ** (String(n).length - 1); return Math.floor((n + p / 2) / p) * p; };
   function calcCheck(task, ans) {
     const d = task.data, a = ans || [], m = model(d.a, d.b);
-    const rows = m.multi ? a.slice(0, m.rows.length) : null, sum = a[a.length - 1];
-    if (sum === d.p && (!m.multi || m.rows.every((r, i) => rowOk(r, a[i])))) return res(true);
-    return res(false, judgeMul(d.a, d.b, rows, sum));
+    const o = m.multi ? ordered(m, a.slice(0, m.rows.length)) : { rows: null }, sum = a[a.length - 1];
+    if (sum === d.p && (!m.multi || o.rows.every((x, i) => rowOk(m.rows[i], x)))) return res(true, null, o.reversed ? { reversed: true } : null);
+    const code = judgeMul(d.a, d.b, o.rows, sum);
+    return res(false, code, { tip: tipFor(d.a, d.b, o.rows, sum, code) });
   }
   function calcRender(task, ctx, opts) {
     const d = task.data, m = model(d.a, d.b), o = opts || {};
@@ -177,6 +202,12 @@
     const d = task.data, m = model(d.a, d.b);
     cur.schemeHost.replaceChildren(scheme(m, { rows: m.rows.map(r => r.plain), sum: d.p }, { carry: true, used: true }));
   }
+  /** Mit den Einern begonnen: die Zeilen in dieser Reihenfolge stellengerecht zeigen */
+  function showReversed(task) {
+    const d = task.data, m = model(d.a, d.b);
+    m.rows.reverse();
+    cur.schemeHost.replaceChildren(scheme(m, { rows: m.rows.map(r => r.plain), sum: d.p }));
+  }
   const calcBase = id => ({
     check: calcCheck,
     brief: ans => (ans || []).join(' | '),
@@ -189,6 +220,7 @@
       if (a.kreuz && !cur.box.querySelector('.c6-kreuz')) cur.box.prepend(malkreuz(task.data.a, task.data.b, true));
       if (a.show) showSolution(task);
     },
+    afterOk(task, ctx, entry, result) { if (result.check.reversed) showReversed(task); },
     resultText: resultText(id)
   });
 
@@ -247,7 +279,7 @@
     generate(level, lp, rng) { const t = calcTask('ue', level, lp, rng, 'p.ueberschlag'); t.solution = [t.data.est].concat(t.solution); t.meta.ab = 'II'; t.hints[0] = hint(1, 'h1.ue', t.data.vars, {}); return t; },
     check(task, ans) {
       const d = task.data, a = ans || [];
-      if (a[0] !== d.est) return res(false, 'UEBERSCHLAG_FALSCH');
+      if (a[0] !== d.est) return res(false, 'UEBERSCHLAG_FALSCH', { tip: T('tip.UEBERSCHLAG_FALSCH') });
       return calcCheck(Object.assign({}, task, { solution: task.solution.slice(1) }), a.slice(1));
     },
     render(stage, task, ctx) {
@@ -394,19 +426,19 @@
     zeilen: {
       steps: () => [
         { id: 'start', text: T('erk.c6.1'), lines: [{ text: '347 · 12 = ?' }] },
-        { id: 'einer', text: T('erk.c6.2'), lines: [{ text: '347 · 2 = 694' }] },
-        { id: 'zeile', text: T('erk.c6.3'), lines: [{ text: '347 · 1 = 347 – falsch eingerückt!', err: true }, { text: 'richtig: 347 · 10 = 3470, eine Stelle nach links' }] },
+        { id: 'zeile', text: T('erk.c6.2'), lines: [{ text: '347 ganz rechts – falsch eingerückt!', err: true }, { text: 'richtig: 347 endet unter der 1, das sind 347 · 10 = 3470' }] },
+        { id: 'einer', text: T('erk.c6.3'), lines: [{ text: '347 · 2 = 694' }] },
         { id: 'uebertrag', text: T('erk.c6.4'), lines: [{ text: '347 · 6 = 2082: 8 schreiben, 2 übertragen' }] },
-        { id: 'summe', text: T('erk.c6.5'), lines: [{ text: '694 + 3470 = 4164' }] },
+        { id: 'summe', text: T('erk.c6.5'), lines: [{ text: '3470 + 694 = 4164' }] },
         { id: 'null', text: T('erk.c6.6'), lines: [{ text: '347 · 20 = 6940 – die 0 anhängen' }] },
-        { id: 'merke', text: T('erk.c6.7'), lines: [{ text: '2. Zeile eine Stelle nach links, Übertrag nicht vergessen, dann addieren' }] }
+        { id: 'merke', text: T('erk.c6.7'), lines: [{ text: 'Jede Zeile endet unter ihrer Ziffer, Übertrag nicht vergessen, dann addieren' }] }
       ],
       mount: explainMount('347 · 12 = ?')
     }
   };
 
   LA.app = {
-    sayStep, row, model, judgeMul, noCarry, carryFirst, zeroAsOne, zeroAsOneA, noShift, wrongFor, gen, round1,      // für Tests
+    sayStep, row, model, judgeMul, tipFor, noCarry, carryFirst, zeroAsOne, zeroAsOneA, noShift, wrongFor, gen, round1,      // für Tests
     explanations,
     modes: { malkreuz: malkreuzMode, begleitet, selbst, zeilen, ueberschlag, kleckse, detektiv, duell: { free: duell }, forscher }
   };

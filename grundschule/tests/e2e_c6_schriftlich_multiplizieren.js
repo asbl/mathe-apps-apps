@@ -73,6 +73,14 @@ async function run(browser, name) {
   eq(await errs(page), ['ZEILE_NICHT_VERSCHOBEN'], 'Zeilen beim Addieren nicht eingerückt');
   await fill(page, t.solution);
   ok((await bubble(page)).includes(' '), 'Ergebnis mit schmalem Leerzeichen: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=zeilen&stufe=5', x => new Set(String(x.data.b)).size === 2);
+  d = t.data;
+  await fill(page, [t.solution[1], t.solution[0], d.p + 10]);
+  ok((await bubble(page)).startsWith('Deine Zeilen stimmen.'), 'Einer zuerst, Summe falsch: ' + await bubble(page));
+  await fill(page, [t.solution[1], t.solution[0], d.p]);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Zeilen mit den Einern zuerst gelten');
+  eq(await page.evaluate(() => ['.c6-row1.c6-sold', '.c6-row0.c6-sold'].map(q => [...document.querySelectorAll('.c6-scheme ' + q)].map(e => e.textContent).join(''))), [String(t.solution[1]), String(t.solution[0])], 'Zeilen stellengerecht gezeigt');
+  if (full) await shotAll(page, 'zeilen_einer_zuerst');
   t = await seek(page, '?embed=1&profil=S&modus=zeilen&stufe=4', () => true);
   d = t.data;
   await fill(page, [d.p / 10]);
