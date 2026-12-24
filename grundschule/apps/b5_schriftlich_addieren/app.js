@@ -271,7 +271,13 @@
         lock: () => { cur.locked = true; if (cur.f) cur.f.setInteractive(false); }
       };
     },
-    applyHint(hi, task) { if ((hi.action || {}).show) { cur.toCalc(task.data.rsum); showSolution(task); cur.f.setInteractive(false); cur.locked = true; } },
+    applyHint(hi, task) {
+      if (!(hi.action || {}).show) return;
+      const d = task.data;
+      if (cur.toCalc) cur.toCalc(d.rsum);
+      else { cur.wrap.append(h('p', { class: 'b5-est b5-note', text: T('ue.chip', { est: d.rsum }) })); scheme({ rows: d.nums.map(String), width: d.width }); }      // vorgerechnetes Beispiel: noch keine Eingabe
+      showSolution(task); cur.f.setInteractive(false); cur.locked = true;
+    },
     resultText: resultText('ueberschlag')
   };
 

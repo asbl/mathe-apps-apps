@@ -197,6 +197,10 @@
     cur.eq = eq; cur.parts.push(eq);
     return { mark: k => { eq.mark(k); cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); }, retry: () => {}, solution: t => eq.set(t.solution), lock: () => { eq.lock(true); cur.locked = true; } };
   }
+  /** Lösung zeigen und sperren. Im vorgerechneten Beispiel gibt es noch keine Eingabe: dort steht die Gleichung als Karte. */
+  function showEq(v) {
+    if (cur.eq) { cur.eq.set(v); cur.eq.lock(true); } else cur.eqHost.replaceChildren(h('div', { class: 'b8-eqcard', text: eqText(v) }));
+  }
   /** Zahlen einer Plus- oder Minusszene je Stufe */
   function numbers(level, op, lp, rng) {
     const max = level === 6 ? 20 : level === 1 || level === 2 ? 6 : 10, small = lp === 'F' ? 3 : max === 20 ? 9 : 5;
@@ -257,7 +261,7 @@
   function filmHint(hi, task) {
     const a = hi.action || {}, d = task.data;
     if (a.stills && !cur.stills) showStills(d);
-    if (a.show) { hideStills(); if (cur.eq) { cur.eq.set(task.solution); cur.eq.lock(true); } cur.sc.set(0); cur.sc.play(1); }
+    if (a.show) { hideStills(); showEq(task.solution); cur.sc.set(0); cur.sc.play(1); }
   }
 
   /* =====================================================================================================
@@ -315,7 +319,7 @@
       later(() => cur.sc.play(1), 600);
     },
     input: (entry, task, submit) => eqInput(entry, submit),
-    applyHint(hi, task) { const a = hi.action || {}; if (a.back) { cur.sc.set(1); cur.sc.play(-1); } if (a.show) { cur.eq.set(task.solution); cur.eq.lock(true); cur.sc.set(1); cur.sc.play(-1); } },
+    applyHint(hi, task) { const a = hi.action || {}; if (a.back) { cur.sc.set(1); cur.sc.play(-1); } if (a.show) { showEq(task.solution); cur.sc.set(1); cur.sc.play(-1); } },
     resultText: resultText('rueckwaerts')
   };
 
@@ -466,7 +470,7 @@
       cur.eqHost = h('div', { class: 'b8-eqhost' }); cur.wrap.append(cur.eqHost);
     },
     input: (entry, task, submit) => eqInput(entry, submit),
-    applyHint(hi, task) { if (task.data.kind === 'szene') return filmHint(hi, task); if ((hi.action || {}).show) { cur.eq.set(task.solution); cur.eq.lock(true); } },
+    applyHint(hi, task) { if (task.data.kind === 'szene') return filmHint(hi, task); if ((hi.action || {}).show) showEq(task.solution); },
     resultText: resultText('zusammen')
   };
 
@@ -524,7 +528,7 @@
     applyHint(hi, task) {
       const a = hi.action || {};
       if (a.mark) cur.svg.querySelectorAll('.b8-cube, .b8-marble').forEach(el => { const i = +el.dataset.i; el.classList.toggle('is-extra', i >= task.data.small); });
-      if (a.show) { cur.eq.set(task.solution); cur.eq.lock(true); }
+      if (a.show) showEq(task.solution);
     },
     resultText: resultText('mehr')
   };
