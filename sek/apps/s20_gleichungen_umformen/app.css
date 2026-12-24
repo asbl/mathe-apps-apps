@@ -68,7 +68,7 @@
 .gu-material{ flex:none; width:100%; margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
 .gu-eq-fest{ display:block; margin:0; text-align:center; }
 .gu-zahl{ font-size:1.5rem; font-weight:700; text-align:center; }
-.gu-geschichte{ max-width:32rem; padding:.7rem 1rem; border:.14rem solid var(--line); border-left:.5rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.15rem; }
+.gu-geschichte{ max-width:32rem; padding:.7rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.15rem; }
 .gu-gesucht{ font-weight:700; text-align:center; }
 .gu-log{ flex:none; width:100%; display:flex; flex-direction:column; align-items:center; gap:.25rem; }
 .gu-schritt{ padding:.15rem .8rem; border-radius:.6rem; background:var(--accent-soft); font-weight:700; text-align:center; }

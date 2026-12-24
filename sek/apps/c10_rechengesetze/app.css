@@ -2,9 +2,9 @@
 .rg-mat{ width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem 1.6rem; padding:.4rem; }
 .stage{ overflow:auto; justify-content:safe center; }
 .rg-col{ display:flex; flex-direction:column; align-items:center; gap:.6rem; }
-.rg-term{ padding:.35rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
-.rg-known{ border-left-color:#8a939b; color:#3b4247; font-size:1.6rem; }
-.rg-klammer{ border-left-color:#3f72af; color:#3f72af; }
+.rg-term{ padding:.35rem 1.2rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
+.rg-known{ border-color:#8a939b; color:#3b4247; font-size:1.6rem; }
+.rg-klammer{ border-color:#3f72af; color:#3f72af; }
 .rg-mat.rg-side-by-side{ flex-wrap:nowrap; }
 .rg-field{ flex:1 1 auto; min-width:0; width:min(24rem, 100%); max-height:38vh; height:auto; }
 @media (orientation: portrait){ .rg-field{ max-height:26vh; } }

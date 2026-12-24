@@ -6,8 +6,8 @@
 .c4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
 .c4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
-.c4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:pre; }
-.c4-story{ max-width:26rem; margin:0; padding:.8rem 1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.5rem; line-height:1.4; }
+.c4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:pre; }
+.c4-story{ max-width:26rem; margin:0; padding:.8rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.5rem; line-height:1.4; }
 .c4-item{ width:1.3rem; height:1.3rem; border-radius:50%; border:.09rem solid rgba(0,0,0,.55); background:#e08a00; flex:0 0 auto; }
 .c4-item.c4-gap{ margin-right:.45rem; }
 .c4-pool{ display:flex; flex-wrap:wrap; align-content:flex-start; gap:.2rem; width:100%; max-width:27rem; min-height:3.4rem; padding:.5rem .6rem; border:.14rem dashed var(--line); border-radius:.7rem; background:#fff; }

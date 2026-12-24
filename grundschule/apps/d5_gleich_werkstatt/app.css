@@ -15,7 +15,7 @@
 .d5-chip.c0{ fill:#ef4444; } .d5-chip.c1{ fill:#3b82f6; } .d5-chip.c2{ fill:#f59e0b; } .d5-chip.c3{ fill:#22c55e; }
 .d5-sym{ text-anchor:middle; dominant-baseline:central; }
 .d5-eq{ margin:0; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; min-height:2rem; }
-.d5-term{ padding:.4rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 2rem); font-weight:700; white-space:nowrap; }
+.d5-term{ padding:.4rem 1.4rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:max(20px, 2rem); font-weight:700; white-space:nowrap; }
 .d5-tools{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
 .d5-side{ display:flex; gap:.4rem; }
 .d5-cards{ display:grid; grid-template-columns:repeat(3, auto); gap:.5rem; }

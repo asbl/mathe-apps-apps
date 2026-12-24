@@ -8,7 +8,7 @@
 .a8-mat .pv-comp{ --pv-u:1.05px; }
 .a8-mat .pv-comp.pv-ze{ --pv-u:1.15px; }
 .round.has-pad .a8-mat .pv-comp{ --pv-u:.92px; }
-.a8-code{ padding:.4rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.6rem; font-weight:700; letter-spacing:.04em; }
+.a8-code{ padding:.4rem 1.2rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.6rem; font-weight:700; letter-spacing:.04em; }
 .a8-found{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .4rem; }
 .a8-found .tag{ color:var(--ink); font-weight:700; }
 .stage{ overflow:auto; gap:.4rem; justify-content:safe center; }

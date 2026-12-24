@@ -6,7 +6,7 @@
 .b5-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
 .b5-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
-.b5-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.b5-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
 .b5-est{ flex:1 1 100%; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
 .b5-note{ margin:0; font-weight:700; text-align:center; }
 .b5-chip{ min-height:3rem; padding:.2rem .9rem; font-weight:700; }

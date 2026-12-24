@@ -7,7 +7,7 @@
 .b2-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .b2-mat.b2-table{ padding:0; gap:.3rem; }
 .stage{ overflow:auto; justify-content:safe center; }
-.b2-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.4rem; font-weight:700; white-space:nowrap; }
+.b2-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.4rem; font-weight:700; white-space:nowrap; }
 .b2-term.b2-small{ font-size:1.7rem; padding:.15rem .9rem; }
 
 /* Spiegel- und Teilungsfeld */

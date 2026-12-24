@@ -6,7 +6,7 @@
 .c5-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
 .c5-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
-.c5-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.1rem; font-weight:700; white-space:nowrap; }
+.c5-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2.1rem; font-weight:700; white-space:nowrap; }
 
 /* Malkreuz */
 .c5-crossbox{ display:flex; flex-direction:column; align-items:flex-end; gap:.5rem; }

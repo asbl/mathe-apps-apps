@@ -74,7 +74,7 @@
 .g1-bar.c0{ fill:#3b82f6; } .g1-bar.c1{ fill:#f59e0b; }
 .g1-pict{ text-anchor:middle; }
 .g1-cut{ stroke:#b91c1c; stroke-width:3; fill:none; }
-.g1-big{ padding:.3rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 2.2rem); font-weight:700; }
+.g1-big{ padding:.3rem 1.4rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:max(20px, 2.2rem); font-weight:700; }
 .g1-unit{ margin:0; font-size:max(20px, 1.1rem); }
 .g1-stacks{ display:flex; gap:1rem; align-items:flex-end; }
 .g1-stack{ display:flex; flex-direction:column; align-items:center; gap:.2rem; }

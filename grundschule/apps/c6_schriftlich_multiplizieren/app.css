@@ -7,7 +7,7 @@
 .c6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
 .stage{ overflow:auto; justify-content:safe center; }
 .c6-views{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem; }
-.c6-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
+.c6-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
 /* Karopapier */
 .c6-scheme{ --c6-cell:2.3rem; display:grid; grid-template-columns:repeat(var(--c6-w), var(--c6-cell)); grid-auto-rows:minmax(var(--c6-cell), auto); padding:.3rem; border-radius:.4rem; background-color:#fff;
   background-image:linear-gradient(#cfe0ef 1px, transparent 1px), linear-gradient(90deg, #cfe0ef 1px, transparent 1px); background-size:var(--c6-cell) var(--c6-cell); }
