@@ -30,7 +30,30 @@ const sit = (s, level, lp) => {
   if (s.step) assert.ok(s.step.r1 !== s.r);
   return s;
 };
+const ev = x => { const p = x.split(' '); let acc = null, sum = 0, op = '+', prod = null; const terms = []; let cur = +p[0]; for (let i = 1; i < p.length; i += 2) { if (p[i] === '·') cur *= +p[i + 1]; else { terms.push([op, cur]); op = p[i]; cur = +p[i + 1]; } } terms.push([op, cur]); return terms.reduce((s, [o, v]) => (o === '−' ? s - v : s + v), 0); };
 const VERIFY = {
+  wer(t) {
+    const d = t.data, v = d.vars, nums = d.text.match(/\d+/g).map(Number); assert.strictEqual(nums.length, 3);
+    const gibtX = /(Ihrem|Seiner) /.test(d.text); assert.strictEqual(t.solution.dir, gibtX ? 0 : 1, 'Richtung unabhängig aus dem Satz: ' + d.text);
+    const [a, b, c] = nums, frage = d.q.includes(' ' + v.Y + ' ') ? 1 : 0, gibt = (frage === 0) === gibtX;
+    assert.strictEqual(t.solution.n, (frage ? b : a) + (gibt ? -c : c)); assert.ok(t.solution.n > 0 && t.solution.n < 200);
+    assert.strictEqual(M.wer.check(t, { dir: 1 - t.solution.dir, n: t.solution.n }).errorCode, 'RICHTUNG_VERTAUSCHT');
+    return t.kind;
+  },
+  satzpaar(t) {
+    const d = t.data, { a, b, k } = d.nums, soll = { mehr: [a + b, a + (a + b)], weniger: [a + b, a + (a - b)], mal: [a + k, a * k], je: [a + b, k * a + b] }[t.kind];
+    assert.deepStrictEqual(t.solution.map(i => ev(d.options[i])), soll); assert.strictEqual(new Set(d.options).size, 4); assert.ok(d.a !== d.b);
+    assert.strictEqual(M.satzpaar.check(t, [t.solution[1], t.solution[0]]).errorCode, 'KLEINES_WORT');
+    return t.kind + t.solution[0];
+  },
+  netz(t) {
+    const d = t.data, [a, b, c, r1, r2] = t.solution.nums, f = (x, o, y) => (o === '+' ? x + y : o === '−' ? x - y : x * y);
+    assert.strictEqual(r1, f(a, t.solution.ops[0], b)); assert.strictEqual(r2, f(r1, t.solution.ops[1], c)); assert.ok(r2 > 0 && r1 < 1000);
+    const im = (d.text.match(/\d+/g) || []).map(Number).filter(n => !(t.kind === 'zoo' && n === 5)); assert.deepStrictEqual(im.slice().sort((x, y) => x - y), [a, b, c, d.noise].sort((x, y) => x - y), d.text);
+    assert.strictEqual(M.netz.check(t, { nums: [a, b, d.noise, r1, r2], ops: t.solution.ops }).errorCode, 'ALLE_ZAHLEN');
+    assert.strictEqual(M.netz.check(t, { nums: t.solution.nums, ops: ['·', '·'] }).errorCode, 'NETZ_RECHENART');
+    return t.kind;
+  },
   zuordnen(t, level, lp) {
     const s = sit(t.data.s, level, lp), labels = t.choices.map(c => c.label);
     assert.ok(labels.length >= 2 && labels.length <= 3 && new Set(labels).size === labels.length);
@@ -116,9 +139,9 @@ VERIFY.widerspruch = (t) => {
   const v = t.data.vars, ok = { klasse: v.m + v.j === v.t, geld: v.g - v.a - v.b === v.r, zeit: v.s + v.d === v.e, alter: v.a - v.b === v.c, kugeln: v.r + v.b === v.t }[t.kind];
   assert.strictEqual(t.solution, ok ? 'ja' : 'nein', 'Widerspruch nachgerechnet'); return t.kind + t.solution;
 };
-const COMP = { zuordnen: 'verstehen', wichtig: 'verstehen', frage: 'verstehen', fra: 'loesen', zwei: 'loesen', skizze: 'verstehen', kapitaen: 'verstehen', erfinden: 'erfinden', fermi: 'forschen', gross: 'loesen', tabelle: 'loesen', rueckwaerts: 'loesen', fehlt: 'verstehen', widerspruch: 'verstehen' };
+const COMP = { wer: 'verstehen', satzpaar: 'verstehen', netz: 'loesen', zuordnen: 'verstehen', wichtig: 'verstehen', frage: 'verstehen', fra: 'loesen', zwei: 'loesen', skizze: 'verstehen', kapitaen: 'verstehen', erfinden: 'erfinden', fermi: 'forschen', gross: 'loesen', tabelle: 'loesen', rueckwaerts: 'loesen', fehlt: 'verstehen', widerspruch: 'verstehen' };
 /* Stufe 3 kennt nur zwei Aufgabentypen (Z und Y), Stufe 1 vier */
-const LIMIT = { zuordnen: 0.30, wichtig: 0.55, frage: 0.55, fra: 0.55, zwei: 0.55, skizze: 0.36, kapitaen: 0.30, gross: 0.2, tabelle: 0.2, rueckwaerts: 0.36, fehlt: 0.2, widerspruch: 0.15 };
+const LIMIT = { satzpaar: 0.2, zuordnen: 0.30, wichtig: 0.55, frage: 0.55, fra: 0.55, zwei: 0.55, skizze: 0.36, kapitaen: 0.30, gross: 0.2, tabelle: 0.2, rueckwaerts: 0.36, fehlt: 0.2, widerspruch: 0.15 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -196,7 +219,7 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.deepStrictEqual([18, 22, 26, 3].map(n => code(M.fra.check(t, { n, unit: null }))), [true, 'ANTWORT_FEHLT', 'ALLE_ZAHLEN', null]);
   t = mk('P', { unit: '€', x: 9 });
   assert.deepStrictEqual([{ n: 22, unit: '€' }, { n: 22, unit: null }, { n: 22, unit: 'm' }, { n: 31, unit: '€' }].map(a => code(M.fra.check(t, a))), [true, 'EINHEIT_FEHLT', 'EINHEIT_FEHLT', 'ALLE_ZAHLEN']);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SCHLUESSELWORT', 'ALLE_ZAHLEN', 'ANTWORT_FEHLT', 'EINHEIT_FEHLT', 'ZUORDNUNG_ADDITIV', 'VORWAERTS', 'WIDERSPRUCH'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SCHLUESSELWORT', 'ALLE_ZAHLEN', 'ANTWORT_FEHLT', 'EINHEIT_FEHLT', 'ZUORDNUNG_ADDITIV', 'VORWAERTS', 'WIDERSPRUCH', 'RICHTUNG_VERTAUSCHT', 'KLEINES_WORT', 'NETZ_RECHENART'].includes(c));
   assert.strictEqual(A.fill('{N} hat {a} und {M} {b}.', { N: 'Ida', M: 'Ben', a: 3, b: 4 }), 'Ida hat 3 und Ben 4.');
 });
 

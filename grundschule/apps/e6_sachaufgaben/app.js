@@ -1,5 +1,6 @@
 /* E6 Sachaufgaben-Werkstatt – App-Karte E6 in LERNAPPS.md. Die Sachsituationen stehen in data.js (LA_E6_DB).
-   Übungsformen: zuordnen · wichtig · frage · fra (Frage – Rechnung – Antwort) · zwei · skizze · kapitaen · erfinden · fermi */
+   Übungsformen: zuordnen · wichtig · frage · fra (Frage – Rechnung – Antwort) · zwei · skizze · kapitaen · erfinden · fermi
+   Klasse 5 (Stufe 7, genau lesen): wer · satzpaar · netz */
 (function (g) {
   'use strict';
   const LA = g.LA;
@@ -588,5 +589,145 @@
     resultText: resultText('widerspruch')
   };
 
-  LA.app = { setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; }, modes: { zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi, gross, tabelle, rueckwaerts, fehlt, widerspruch }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE, GROSS };
+  /* =====================================================================================================
+     Klasse 5 (Stufe 7) Genau lesen: Wer gibt wem? · Kleines Wort, andere Rechnung · Info-Netz
+     ===================================================================================================== */
+  // Paare mit passendem Geschlecht, damit die Sätze mit „Ihrem … gibt sie“ / „Seiner … gibt er“ stimmen
+  const PAARE = [['Paula', 'm', 'Bruder', 'Jonas'], ['Mia', 'm', 'Freund', 'Ben'], ['Lina', 'm', 'Onkel', 'Ali'], ['Tom', 'f', 'Schwester', 'Zoe'], ['Noah', 'f', 'Freundin', 'Elif'], ['Ben', 'f', 'Tante', 'Ida']];
+  const chips = (items, onPick, cls) => {
+    const btns = items.map((text, i) => h('button', { type: 'button', class: 'btn e6-unit ' + (cls || ''), 'aria-pressed': 'false', text, onclick: () => { if (!cur.locked) { onPick(i); } } }));
+    return { el: h('div', { class: 'e6-units', role: 'group' }, btns), draw: sel => btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === sel)); b.classList.toggle('is-sel', i === sel); }) };
+  };
+  const wer = {
+    generate(level, lp, rng) {
+      const [X, g, rel, Y] = rng.pick(PAARE), ware = rng.pick(['geld', 'sticker']), verb = ware === 'geld' && rng.chance(0.5) ? 'leiht' : 'gibt';
+      const c = rng.int(2, lp === 'F' ? 9 : 25), a = rng.int(c + 5, lp === 'F' ? 40 : 90), b = rng.int(c + 5, lp === 'F' ? 40 : 90), dir = rng.int(0, 1), who = rng.int(0, 1);      // dir 0: X gibt Y · 1: Y gibt X
+      const v = { X, Y, rel, verb, a, b, c, e: T('wg.e.' + ware) };
+      const satz = T('wg.s.' + g + (dir === 0 ? '.an' : '.von'), v), text = [T('wg.hat', Object.assign({ n: X, z: a }, v)), T('wg.hat', Object.assign({ n: Y, z: b }, v)), satz].join(' ');
+      const q = T('wg.q.' + ware, { n: who ? Y : X }), geber = dir === 0 ? X : Y, nehmer = dir === 0 ? Y : X;
+      const start = who ? b : a, gibt = (who === 0) === (dir === 0), n = gibt ? start - c : start + c;
+      Object.assign(v, { geber, nehmer, n, start, op: gibt ? '−' : '+', who: who ? Y : X });
+      return { key: 'wg' + X + ware + dir + who + a + ':' + b + ':' + c, kind: (dir ? 'von' : 'an') + who, prompt: T('wg.p'), data: { text, q, dirs: [T('wg.dir', { a: X, b: Y }), T('wg.dir', { a: Y, b: X })], dir, wrong: gibt ? start + c : start - c, vars: v }, answerType: 'component', solution: { dir, n },
+        hints: [hint(1, 'wg.h1', v, {}), hint(2, 'wg.h2', v, {})], meta: meta('II', 'verstehen') };
+    },
+    check(task, ans) {
+      const a = ans || {};
+      if (a.dir === task.data.dir && a.n === task.solution.n) return res(true);
+      return res(false, (a.dir != null && a.dir !== task.data.dir) || a.n === task.data.wrong ? 'RICHTUNG_VERTAUSCHT' : undefined);
+    },
+    brief: ans => ((ans || {}).dir == null ? 'keine Richtung' : 'Richtung ' + (ans.dir + 1)) + ', ' + (ans || {}).n,
+    solve: task => task.solution,
+    label: task => 'Wer gibt wem: ' + task.data.text,
+    praise: task => T('wg.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.dir = null; cur.target = h('span', { class: 'e6-slot' });
+      const c = chips(d.dirs, i => { cur.dir = i; c.draw(i); });
+      cur.drawDir = () => c.draw(cur.dir);
+      cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: d.text }), h('p', { class: 'e6-q', text: d.q })), c.el, h('p', { class: 'e6-answer' }, T('wg.antwort', { n: d.vars.who }), cur.target, d.vars.e));
+    },
+    input(entry, task, submit) {
+      const api = cellInput(entry, n => submit({ dir: cur.dir, n }), 3, cur.target);
+      api.solution = t => { api.fillNumber(t.solution.n); cur.dir = t.solution.dir; cur.drawDir(); };
+      const lock = api.lock; api.lock = () => { cur.locked = true; if (lock) lock(); };
+      return api;
+    },
+    resultText: resultText('wer')
+  };
+
+  /* zwei fast gleiche Texte: zu jedem die passende Rechnung */
+  const FAM = ['mehr', 'weniger', 'mal', 'je'];
+  const satzpaar = {
+    generate(level, lp, rng) {
+      const fam = rng.pick(FAM), [X, Y] = rng.shuffle(NAMES);
+      let a, b, k = null, terms;
+      if (fam === 'mehr' || fam === 'weniger') { a = rng.int(20, lp === 'F' ? 60 : 150); b = rng.int(5, a - 5); if (b * 2 === a) b += 1; terms = [a + ' + ' + b, fam === 'mehr' ? a + ' + ' + a + ' + ' + b : a + ' + ' + a + ' − ' + b, a + ' − ' + b, b + ' + ' + b]; }
+      else if (fam === 'mal') { a = rng.int(6, lp === 'F' ? 20 : 45); k = rng.int(3, 5); b = k; terms = [a + ' + ' + k, a + ' · ' + k, a + ' − ' + k, a + ' + ' + a + ' + ' + k]; }
+      else { k = rng.int(2, 6); a = rng.int(7, 12); b = rng.int(2, 5); if (b === k) b = 6;       /* a ≥ 7, also nie a = b */ terms = [a + ' + ' + b, k + ' · ' + a + ' + ' + b, k + ' + ' + a + ' + ' + b, k + ' · ' + b + ' + ' + a]; }
+      const v = { X, Y, a, b, k }, order = rng.shuffle([0, 1, 2, 3]), options = order.map(i => terms[i]), solution = [order.indexOf(0), order.indexOf(1)];
+      const vars = { ta: terms[0], tb: terms[1] };
+      return { key: 'kw' + fam + X + Y + a + ':' + b + ':' + k, kind: fam, prompt: T('kw.p'), data: { a: T('kw.' + fam + '.a', v), b: T('kw.' + fam + '.b', v), q: T('kw.' + fam + '.q', v), options, nums: { a, b, k }, vars }, answerType: 'component', solution,
+        hints: [hint(1, 'kw.h1.' + fam, v, {}), hint(2, 'kw.h2', vars, {})], meta: meta('II', 'verstehen') };
+    },
+    check(task, ans) {
+      const s = task.solution, a = ans || [];
+      if (a[0] === s[0] && a[1] === s[1]) return res(true);
+      return res(false, a[0] === s[1] || a[1] === s[0] ? 'KLEINES_WORT' : undefined);
+    },
+    brief: (ans, task) => ['A', 'B'].map((x, i) => x + ': ' + (ans && ans[i] != null ? task.data.options[ans[i]] : '–')).join(', '),
+    solve: task => task.solution.slice(),
+    label: task => 'Satzpaar: ' + task.data.a + ' / ' + task.data.b,
+    praise: task => T('kw.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.pick = [null, null];
+      const rows = ['a', 'b'].map((x, r) => { const c = chips(d.options, i => { cur.pick[r] = i; c.draw(i); }, 'e6-calcopt e6-row' + x); return { c, el: h('div', { class: 'e6-story e6-pair' }, h('p', { class: 'e6-text' }, h('b', { text: x.toUpperCase() + ': ' }), d[x]), c.el) }; });
+      cur.drawPick = () => rows.forEach((row, r) => row.c.draw(cur.pick[r]));
+      cur.wrap.append(h('p', { class: 'e6-q', text: d.q }), ...rows.map(r => r.el));
+    },
+    input: (entry, task, submit) => LA.inputs.done(entry, submit, () => cur.pick.slice(), { markEl: cur.wrap, onLock: () => { cur.locked = true; } }),
+    applyHint() {},
+    resultText: resultText('satzpaar')
+  };
+
+  /* Info-Netz: gegebene Zahlen aus dem Text holen, Rechenzeichen wählen, Zwischen- und Endergebnis eintragen */
+  const NETZOPS = ['+', '−', '·'];
+  const calc = (x, op, y) => (op === '+' ? x + y : op === '−' ? x - y : x * y);
+  const NETZ = {
+    zoo: { ops: ['−', '−'], nums(lp, rng) { const b = 5 * rng.int(8, 30), c = 5 * rng.int(4, lp === 'F' ? 10 : 20); return [b + c + 5 * rng.int(4, 30), b, c]; } },
+    stifte: { ops: ['·', '−'], nums(lp, rng) { const a = rng.int(3, lp === 'F' ? 6 : 9), b = rng.int(5, 12); return [a, b, rng.int(3, a * b - 3)]; } },
+    saal: { ops: ['·', '+'], nums(lp, rng) { return [rng.int(3, lp === 'F' ? 6 : 12), rng.int(6, lp === 'F' ? 10 : 24), rng.int(4, 30)]; } },
+    markt: { ops: ['+', '−'], nums(lp, rng) { const a = rng.int(12, lp === 'F' ? 40 : 90), b = rng.int(8, 60); return [a, b, rng.int(5, a + b - 5)]; } }
+  };
+  const netz = {
+    generate(level, lp, rng) {
+      const id = rng.pick(Object.keys(NETZ)), K = NETZ[id], N = rng.pick(NAMES);
+      let nums, r1, r2, x;
+      do { nums = K.nums(lp, rng); r1 = calc(nums[0], K.ops[0], nums[1]); r2 = calc(r1, K.ops[1], nums[2]); x = rng.int(6, 31); } while (new Set(nums.concat(x, r1, r2)).size < 6 || r2 < 1 || r1 > 999);
+      const v = { N, a: nums[0], b: nums[1], c: nums[2], x, r1, r2, o1: K.ops[0], o2: K.ops[1] };
+      return { key: 'in' + id + nums.join(':') + N, kind: id, prompt: T('in.p'), data: { text: T('in.' + id + '.t', v), q: T('in.' + id + '.q', v), labels: ['a', 'b', 'c', 'r1', 'r2'].map(k => T('in.' + id + '.' + k)), noise: x, vars: v }, answerType: 'component', solution: { nums: [nums[0], nums[1], nums[2], r1, r2], ops: K.ops.slice() },
+        hints: [hint(1, 'in.h1', v, {}), hint(2, 'in.h2', v, {})], meta: meta('II', 'loesen') };
+    },
+    check(task, ans) {
+      const s = task.solution, a = ans || {}, z = a.nums || [], o = a.ops || [];
+      const first = (z[0] === s.nums[0] && z[1] === s.nums[1]) || (s.ops[0] !== '−' && z[0] === s.nums[1] && z[1] === s.nums[0]);      // bei + und · ist die Reihenfolge frei
+      if (first && [2, 3, 4].every(i => z[i] === s.nums[i]) && o[0] === s.ops[0] && o[1] === s.ops[1]) return res(true);
+      if (z.includes(task.data.noise)) return res(false, 'ALLE_ZAHLEN');
+      return res(false, o[0] !== s.ops[0] || o[1] !== s.ops[1] ? 'NETZ_RECHENART' : undefined);
+    },
+    brief: ans => { const z = (ans || {}).nums || [], o = (ans || {}).ops || []; return z[0] + ' ' + (o[0] || '?') + ' ' + z[1] + ' = ' + z[3] + '; ' + z[3] + ' ' + (o[1] || '?') + ' ' + z[2] + ' = ' + z[4]; },
+    solve: task => task.solution,
+    label: task => 'Info-Netz: ' + task.data.text,
+    praise: task => T('in.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.ops = [null, null]; cur.targets = [];
+      const card = (i, label, cls) => { const t = h('span', { class: 'e6-slot' }); cur.targets[i] = t; return h('div', { class: 'e6-node ' + (cls || '') }, h('span', { class: 'e6-nlabel', text: label }), t); };
+      const opBtn = r => { const b = h('button', { type: 'button', class: 'btn e6-op', 'aria-label': T('in.op', { n: r + 1 }), text: '?', onclick: () => { if (cur.locked) return; cur.ops[r] = NETZOPS[(NETZOPS.indexOf(cur.ops[r]) + 1) % NETZOPS.length]; cur.drawOps(); } }); return b; };
+      const ops = [opBtn(0), opBtn(1)];
+      cur.drawOps = () => ops.forEach((b, r) => { b.textContent = cur.ops[r] || '?'; });
+      const arrow = () => h('span', { class: 'e6-arrow', 'aria-hidden': 'true', text: '→' });
+      cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: d.text }), h('p', { class: 'e6-q', text: d.q })),
+        h('div', { class: 'e6-net' },
+          h('div', { class: 'e6-nrow' }, card(0, d.labels[0]), ops[0], card(1, d.labels[1]), arrow(), card(3, d.labels[3], 'is-mid')),
+          h('div', { class: 'e6-nrow' }, h('div', { class: 'e6-node is-mid is-copy' }, h('span', { class: 'e6-nlabel', text: d.labels[3] }), h('span', { class: 'e6-copy', text: '↑' })), ops[1], card(2, d.labels[2]), arrow(), card(4, d.labels[4], 'is-goal'))));
+    },
+    input(entry, task, submit) {
+      const tpl = [['_', '_', '_', '_', '_']]; tpl.maxLen = 3;
+      const api = LA.inputs.slots(entry, 1, rows => submit({ nums: rows[0], ops: cur.ops.slice() }), null, tpl), box = entry.querySelector('.slots'), slots = [...box.querySelectorAll('.slot')];
+      slots.forEach((s, i) => { s.setAttribute('aria-label', task.data.labels[i]); cur.targets[i].replaceChildren(s); });
+      box.hidden = true;
+      const sol = api.solution, lock = api.lock;
+      api.solution = t => { sol([t.solution.nums]); cur.ops = t.solution.ops.slice(); cur.drawOps(); };
+      api.mark = k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); };
+      api.lock = () => { cur.locked = true; if (lock) lock(); };
+      return api;
+    },
+    resultText: resultText('netz')
+  };
+
+  LA.app = { setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; }, modes: { wer, satzpaar, netz, zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi, gross, tabelle, rueckwaerts, fehlt, widerspruch }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE, GROSS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

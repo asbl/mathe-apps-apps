@@ -45,3 +45,12 @@ Für Füchse: Welche Angabe fehlt, um die Frage zu beantworten?
 
 ## Übung: widerspruch
 Für Füchse: Stimmt die Geschichte – oder passen die Zahlen nicht zusammen?
+
+## Übung: wer
+„Ihrem Bruder gibt sie 3 €“ oder „Ihr Bruder gibt ihr 3 €“: Die Kinder bestimmen die Richtung und rechnen dann. Fragen Sie nach, woran sie erkennen, wer gibt.
+
+## Übung: satzpaar
+Zwei fast gleiche Texte unterscheiden sich in einem kleinen Wort (mehr, weniger, je, mal so viele). Zu jedem wird die Rechnung gewählt. Lassen Sie das Wort benennen, das den Unterschied macht.
+
+## Übung: netz
+Die Kinder holen die wichtigen Zahlen aus dem Text, wählen die Rechenzeichen (Antippen wechselt) und tragen Zwischen- und Endergebnis ein.
