@@ -9,6 +9,7 @@
 .a12-why{ margin:0; padding:.4rem .8rem; border-radius:.6rem; background:var(--hintbg); font-size:1.15rem; }
 .nl-flag.is-ball rect{ rx:20px; fill:#f2b632; }
 .a12-duell{ display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.6rem; }
+.a12-duell .a12-term{ max-width:100%; white-space:normal; text-align:center; text-wrap:balance; }
 .a12-built{ min-height:3rem; font-size:2.2rem; font-weight:700; letter-spacing:.06em; }
 .a12-cards{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
 .a12-digit{ min-width:3.4rem; min-height:3.4rem; font-size:1.8rem; font-weight:700; }

@@ -124,6 +124,8 @@ async function run(browser, name) {
   const du = () => page.evaluate(() => LA.app.duell);
   let s = await du();
   if (full) await shotAll(page, 'duell');
+  const breit = await page.locator('.a12-duell .a12-term').evaluate(el => { const r = el.getBoundingClientRect(), b = el.closest('.a12-duell').getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1 && r.right <= innerWidth && el.scrollWidth <= el.clientWidth + 1; });
+  ok(breit, 'die Zielkarte passt in die Breite');
   // eine passende Zahl suchen (alle Anordnungen der Karten)
   const perms = a => (a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map(r => [x].concat(r))));
   const idx = perms([0, 1, 2, 3, 4]).find(pm => { if (s.digits[pm[0]] === 0) return false; const x = Number(pm.map(i => s.digits[i]).join('')); return Math.floor((x + s.p / 2) / s.p) * s.p === s.target; });
