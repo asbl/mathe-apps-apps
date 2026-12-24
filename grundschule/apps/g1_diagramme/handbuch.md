@@ -33,3 +33,9 @@ Große Werte für ein Diagramm sinnvoll runden (Brücke zu A12).
 
 ## Übung: mittel
 Mittelwert informell: Wenn alle gleich viel hätten – gerecht verteilen.
+
+## Übung: achse
+An der Achse fehlen zwei Zahlen (A und B). Die Kinder bestimmen den Abstand zwischen zwei Linien und rechnen weiter. Große Schritte wie 50 oder 100.
+
+## Übung: zeichnen
+Zu einer Tabelle werden die Säulen eingestellt. Manche Werte liegen genau zwischen zwei Linien (im F-Profil nicht). Fragen Sie nach, wie die Kinder die Höhe gefunden haben.

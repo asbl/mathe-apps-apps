@@ -20,6 +20,19 @@ const catsOk = (cats, n) => { assert.strictEqual(cats.length, n); assert.strictE
 const fits = (values, step, rows) => values.forEach(v => { assert.ok(Number.isInteger(v) && v >= 0 && v <= step * rows, 'Wert ' + v + ' passt auf die Achse bis ' + step * rows); });
 const smallest = (m, rows) => [1, 2, 5, 10].find(s => m <= s * rows);
 const VERIFY = {
+  achse(t, level, lp) {
+    const d = t.data; catsOk(d.cats, 3); fits(d.values, d.step, d.rows); const [p, q] = d.miss; assert.ok(p >= 1 && q > p && q <= d.rows); if (lp === 'F') assert.ok(p > 1, 'F: der erste Schritt bleibt sichtbar');
+    assert.deepStrictEqual(t.solution, [p * d.step, q * d.step]); assert.ok(String(t.solution[1]).length <= d.inputRows.maxLen);
+    assert.strictEqual(M.achse.check(t, [p === p * d.step ? -1 : p, q * d.step]).errorCode, p === p * d.step ? undefined : 'SKALA_SCHRITT');
+    return 'q' + q;
+  },
+  zeichnen(t, level, lp) {
+    const d = t.data; catsOk(d.cats, lp === 'F' ? 3 : 4); fits(d.values, d.step, d.rows); assert.deepStrictEqual(t.solution, d.values); d.values.forEach(v => assert.strictEqual(v % d.snap, 0));
+    if (lp === 'F') assert.strictEqual(d.snap, d.step); else if (d.step % 2 === 0) { assert.strictEqual(d.snap, d.step / 2); const i = d.values.findIndex(v => v % d.step !== 0); assert.ok(i >= 0); const near = d.values.slice(); near[i] += d.snap; assert.strictEqual(M.zeichnen.check(t, near).errorCode, 'ZWISCHENWERT'); }
+    const one = d.values.slice(), j = d.values.findIndex(v => v % d.step === 0); if (j >= 0) { one[j] -= d.snap; assert.strictEqual(M.zeichnen.check(t, one).errorCode, 'EINS_DANEBEN'); }
+    assert.ok(!M.zeichnen.check(t, d.values.map(() => 0)).ok);
+    return 's' + d.step;
+  },
   zaehlen(t, level, lp) {
     const d = t.data, n = d.kinds.length; int(n, 3, 4); assert.strictEqual(new Set(d.kinds).size, n);
     assert.deepStrictEqual(t.solution, d.kinds.map(k => d.items.filter(it => it.k === k).length), 'Anzahl aus dem Bild gezählt'); assert.strictEqual(d.items.length, total(t.solution));
@@ -57,8 +70,9 @@ const VERIFY = {
   },
   skala(t, level, lp) {
     const d = t.data, n = d.cats.length; catsOk(d.cats, n); const m = Math.max(...d.values); assert.strictEqual(d.max, m);
-    assert.strictEqual(t.solution, smallest(m, 10), 'kleinster Schritt, bei dem der größte Wert auf 10 Linien passt'); assert.notStrictEqual(d.start, t.solution); assert.ok([1, 2, 5, 10].includes(d.start));
-    for (const s of [1, 2, 5, 10]) assert.strictEqual(M.skala.check(t, s).ok, s === t.solution); assert.ok(t.hints[1].text.includes('bis ' + t.solution * 10));
+    const steps = level === 5 ? [10, 50, 100, 200] : [1, 2, 5, 10];
+    assert.strictEqual(t.solution, steps.find(s => m <= s * 10), 'kleinster Schritt, bei dem der größte Wert auf 10 Linien passt'); assert.notStrictEqual(d.start, t.solution); assert.ok(steps.includes(d.start)); assert.deepStrictEqual(d.steps, steps);
+    for (const s of steps) assert.strictEqual(M.skala.check(t, s).ok, s === t.solution); assert.ok(t.hints[1].text.includes('bis ' + t.solution * 10));
     return 's' + t.solution;
   },
   forscher(t) {
@@ -86,8 +100,8 @@ VERIFY.kritisch = (t) => {
 };
 VERIFY.grosswerte = (t) => { const d = t.data; assert.strictEqual(d.r, Math.round(d.x / d.place) * d.place); assert.ok(d.x <= 1000000); if (d.down !== d.r) assert.strictEqual(M.grosswerte.check(t, d.down).errorCode, 'RUNDEN_ABGESCHNITTEN'); return t.kind + Math.floor(d.x / 10000) % 4; };
 VERIFY.mittel = (t) => { const d = t.data, sum = d.vals.reduce((a, b) => a + b, 0); assert.strictEqual(sum % d.vals.length, 0); assert.strictEqual(t.solution, sum / d.vals.length); return 'm' + t.solution; };
-const COMP = { zaehlen: 'erfassen', uebertragen: 'darstellen', lesen: 'lesen', fehler: 'lesen', skala: 'darstellen', forscher: 'forschen', kritisch: 'kritisch', grosswerte: 'lesen', mittel: 'mittel' };
-const LIMIT = { kritisch: 0.3, grosswerte: 0.36, mittel: 0.2, lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
+const COMP = { achse: 'darstellen', zeichnen: 'darstellen', zaehlen: 'erfassen', uebertragen: 'darstellen', lesen: 'lesen', fehler: 'lesen', skala: 'darstellen', forscher: 'forschen', kritisch: 'kritisch', grosswerte: 'lesen', mittel: 'mittel' };
+const LIMIT = { achse: 0.4, zeichnen: 0.4, kritisch: 0.3, grosswerte: 0.36, mittel: 0.2, lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -147,7 +161,7 @@ test('Abnahme G1: Skalen mit Schritten > 1 korrekt beschriftet; Fünferbündel',
   assert.deepStrictEqual([CH.bestStep(10, 10), CH.bestStep(11, 10), CH.bestStep(20, 10), CH.bestStep(21, 10), CH.bestStep(50, 10), CH.bestStep(51, 10)], [1, 2, 2, 5, 5, 10]);
   for (let n = 0; n <= 40; n++) { const b = CH.bundles(n); assert.strictEqual(b.bundles * 5 + b.rest, n); assert.ok(b.rest >= 0 && b.rest < 5); }
   assert.deepStrictEqual([CH.bundles(4), CH.bundles(5), CH.bundles(13)], [{ bundles: 0, rest: 4 }, { bundles: 1, rest: 0 }, { bundles: 2, rest: 3 }]);
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['EINS_DANEBEN', 'SKALA_SCHRITT', 'DIAGRAMM_TAEUSCHT', 'RUNDEN_ABGESCHNITTEN', 'MITTEL_SUMME']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['EINS_DANEBEN', 'SKALA_SCHRITT', 'DIAGRAMM_TAEUSCHT', 'RUNDEN_ABGESCHNITTEN', 'MITTEL_SUMME', 'ZWISCHENWERT']);
 });
 
 test('Abnahme G1: Gesamtsummen und Differenzen werden aus den Daten berechnet', () => {

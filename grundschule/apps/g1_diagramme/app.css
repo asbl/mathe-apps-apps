@@ -19,6 +19,9 @@
 .g1-tally{ min-width:7rem; }
 .g1-dot{ display:inline-block; width:.9rem; height:.9rem; margin-right:.4rem; border:.08rem solid #22262a; border-radius:50%; vertical-align:-.05rem; }
 
+/* Achse beschriften: fehlende Zahlen als Buchstaben */
+.g1-mat .ch-tick.g1-miss{ font-weight:700; color:#8a3300; background:#fde8c8; border-radius:.3rem; padding:0 .3rem; }
+
 /* Wimmelbild */
 .g1-scene{ width:100%; display:flex; justify-content:center; }
 .g1-svg{ display:block; width:100%; max-width:34rem; max-height:40vh; border:.14rem solid var(--line); border-radius:.7rem; background:#fbfcfd; }
