@@ -1,5 +1,6 @@
 /* C3 Einmaleins-Tafel und Blitzrechnen – App-Karte C3 in LERNAPPS.md.
-   Übungsformen: tafel · blitz · reihe · umkehr · puzzle · bingo (zu zweit) · rennen (zu zweit, Zeitspiel) · detektiv · forscher */
+   Übungsformen: tafel · blitz · reihe · umkehr · puzzle · bingo (zu zweit) · rennen (zu zweit, Zeitspiel) · detektiv · forscher
+   Klasse 5: Stufe 9 (alle Reihen) · Stufe 10 (6 bis 9) · ableiten */
 (function (g) {
   'use strict';
   const LA = g.LA, MT = LA.MulTable, DF = LA.DotField;
@@ -14,12 +15,17 @@
   /** Aufgaben [r, c], die auf einer Stufe neu dazukommen (mit Tauschaufgaben) */
   function newTasks(level) {
     const out = [];
+    if (level === 10) {                                     // Klasse 5: schwere Reihen, ohne die leichten Faktoren 1 und 10
+      for (let r = 2; r <= 9; r++) for (let c = 2; c <= 9; c++) if (r >= 6 || c >= 6) out.push([r, c]);
+      return out;
+    }
     if (level === 2) { for (let q = 1; q <= 10; q++) out.push([q, q]); return out; }
     for (const c of NEW[level] || []) for (let r = 1; r <= 10; r++) { out.push([r, c]); if (r !== c) out.push([c, r]); }
     return out;
   }
   /** alle bis zur Stufe freigegebenen Aufgaben (ohne Doppelte) */
   function pool(level) {
+    if (level === 10) return newTasks(10);
     const seen = new Set(), out = [];
     for (let l = 1; l <= Math.min(level, 5); l++) for (const t of newTasks(l)) { const k = MT.key(t[0], t[1]); if (!seen.has(k)) { seen.add(k); out.push(t); } }
     return out;
@@ -211,6 +217,44 @@
     applyHint(hi, task) { if ((hi.action || {}).show) { const f = cur.f; f.setInteractive(false); f.reveal(task.data.cells); f.setState({ selected: task.data.cells }); } },
     afterOk(task) { cur.f.reveal(task.data.cells); },
     resultText: resultText('detektiv')
+  };
+
+  /* =====================================================================================================
+     Schlau ableiten (Klasse 5, P2, AB II): eine schwere Aufgabe über eine leichte ausrechnen – 7 · 8 = 5 · 8 + 2 · 8
+     ===================================================================================================== */
+  const ableiten = {
+    generate(level, lp, rng) {
+      const r = rng.int(6, 9), c = rng.int(2, 9), [k, step] = helper(r), d = Math.abs(step), minus = step < 0;
+      const v = { r, c, p: r * c, k, d, kp: k * c, dp: d * c };
+      const rows = [[String(k), '·', String(c), '=', '_'], ['_', '·', String(c), '=', '_'], [String(r), '·', String(c), '=', '_']];
+      return { key: 'ab' + r + 'x' + c, prompt: T(minus ? 'ab.p.minus' : 'ab.p.plus', v), data: { r, c, p: v.p, k, d, minus, vars: v, rows }, answerType: 'slots', solution: [v.kp, d, v.dp, v.p],
+        hints: [hint(1, minus ? 'ab.h1.minus' : 'ab.h1.plus', v, {}), hint(2, minus ? 'ab.h2.minus' : 'ab.h2.plus', v, {})], meta: { ab: 'II', competence: 'struktur' } };
+    },
+    check(task, ans) {
+      const d = task.data, v = d.vars;
+      if (ans.every((x, i) => x === task.solution[i])) return res(true);
+      const total = ans[3];
+      if (total === (d.minus ? v.kp + v.dp : v.kp - v.dp)) return res(false, 'ABLEITEN_RICHTUNG');
+      return res(false, neighbours(d.r, d.c).includes(total) ? 'REIHE_VERWECHSELT' : undefined);
+    },
+    brief: ans => ans.join(' '),
+    solve: task => task.solution,
+    label: task => 'Ableiten: ' + task.data.r + ' · ' + task.data.c,
+    praise: task => T(task.data.minus ? 'ab.ok.minus' : 'ab.ok.plus', task.data.vars),
+    render(stage, task, ctx) {                              // Punktefeld: blau = der zweite Teil (kommt dazu bzw. geht weg)
+      const d = task.data;
+      mount(stage, ctx);
+      const box = h('div', { class: 'c3-field c3-derive' });
+      cur.wrap.append(h('div', { class: 'c3-term', text: d.r + ' · ' + d.c }), box);
+      cur.parts.push(new DF(box, { r: d.minus ? d.k : d.r, c: d.c, split: { dir: 'h', at: d.minus ? d.r : d.k }, interactive: false }));
+    },
+    input(entry, task, submit) {
+      const api = LA.inputs.slots(entry, task.data.rows.length, r => submit(r.flat()), null, task.data.rows), sol = api.solution;
+      entry.querySelector('.slots').classList.add('c3-rows');          // drei Zeilen: kompakter, damit der Aufgabentext frei bleibt
+      api.solution = () => sol([[task.solution[0]], [task.solution[1], task.solution[2]], [task.solution[3]]]);
+      return api;
+    },
+    resultText: resultText('ableiten')
   };
 
   /* =====================================================================================================
@@ -446,6 +490,6 @@
     setSetting: (k, v) => { if (v === undefined) delete forced[k]; else forced[k] = v; }, newTasks, pool, limit, shade, levelsFrom, cardKey, record, helper,      // für Tests
     teacherView,
     zTask, sTask, ALLZ, ALLS,
-    modes: { tafel: { free: tafel }, blitz, reihe, umkehr, puzzle, bingo: { free: bingo }, rennen: { free: rennen }, detektiv, forscher, zehner, stufen, zehnertafel: { free: zehnertafel } }
+    modes: { tafel: { free: tafel }, blitz, reihe, umkehr, puzzle, bingo: { free: bingo }, rennen: { free: rennen }, detektiv, ableiten, forscher, zehner, stufen, zehnertafel: { free: zehnertafel } }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

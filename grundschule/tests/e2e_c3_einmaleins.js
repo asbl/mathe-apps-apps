@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'c3_einmaleins.html');
-groups.push(['.c3-mat', '.c3-side'], ['.c3-term', '.c3-field'], ['.c3-zone', '.stage'], ['.c3-btop', '.c3-bcards'], ['.c3-rside', '.c3-rmid'], ['.mt', '.c3-card']);
+groups.push(['.c3-mat', '.c3-side'], ['.c3-term', '.c3-field'], ['.c3-zone', '.stage'], ['.c3-btop', '.c3-bcards'], ['.c3-rside', '.c3-rmid'], ['.mt', '.c3-card'], ['.slots', '.numpad'], ['.c3-derive', '.entry'], ['.prompt-row', '.slots']);
 
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { key: t.key, kind: t.kind, solution: JSON.parse(JSON.stringify(t.solution)), rep: !!t.rep, data: JSON.parse(JSON.stringify(t.data)), type: t.answerType, hints: t.hints.map(h => h.text), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
 const keys = async (page, n) => { for (const d of String(n)) await page.locator('.np-key', { hasText: new RegExp('^' + d + '$') }).click(); };
@@ -33,7 +33,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Meine Tafel', 'Tägliche Blitzrunde', 'Reihe üben', 'Umkehraufgaben', 'Tafel-Puzzle', 'Bingo', 'Einmaleins-Rennen', 'Zahlen-Detektiv', 'Zehnereinmaleins-Blitz', 'Stufenzahlen-Blitz', 'Zehner-Tafel'], 'Standard: 11 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Meine Tafel', 'Tägliche Blitzrunde', 'Reihe üben', 'Umkehraufgaben', 'Tafel-Puzzle', 'Bingo', 'Einmaleins-Rennen', 'Zahlen-Detektiv', 'Schlau ableiten', 'Zehnereinmaleins-Blitz', 'Stufenzahlen-Blitz', 'Zehner-Tafel'], 'Standard: 12 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=F');
   ok(!(await page.locator('.mode-title').allTextContents()).includes('Einmaleins-Rennen'), 'F-Profil: kein Zeitspiel');
@@ -131,6 +131,22 @@ async function run(browser, name) {
   await done(page);
   ok((await bubble(page)).startsWith(`Richtig. ${d.p} steht bei`), 'alle vier Felder: ' + await bubble(page));
   if (full) await shotAll(page, 'detektiv_richtig');
+
+  section('Klasse 5: Schlau ableiten');
+  const fill = async vals => { for (let i = 0; i < vals.length; i++) { await page.locator('.slot').nth(i).click(); await keys(page, vals[i]); } await page.locator('.np-ok').click(); };
+  for (const minus of [false, true]) {
+    t = await seek(page, '?embed=1&profil=S&modus=ableiten&stufe=10', x => x.data.minus === minus && x.data.c >= 6);
+    d = t.data;
+    eq([await page.locator('.slot').count(), await page.locator('.c3-derive .df-dot.is-in').count()], [4, (minus ? d.k : d.r) * d.c], 'drei Zeilen, Punktefeld');
+    if (full) await shotAll(page, 'k5_ableiten_' + (minus ? 'minus' : 'plus'));
+    const s = t.solution;
+    await fill([s[0], s[1], s[2], minus ? s[0] + s[2] : s[0] - s[2]]);
+    eq(await errs(page), ['ABLEITEN_RICHTUNG'], 'falsche Richtung erkannt');
+    await fill(s);
+    ok((await bubble(page)).startsWith('Richtig.'), 'abgeleitet: ' + await bubble(page));
+  }
+  t = await seek(page, '?embed=1&profil=S&modus=reihe&stufe=10', x => x.data.r >= 2);
+  ok((t.data.r >= 6 || t.data.c >= 6) && t.data.r >= 2 && t.data.r <= 9 && t.data.c >= 2 && t.data.c <= 9, 'Stufe 10: nur schwere Reihen');
 
   section('9 Tafel-Muster');
   await start(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=5&seed=2&runde=24');

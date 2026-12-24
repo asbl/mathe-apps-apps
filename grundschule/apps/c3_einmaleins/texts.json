@@ -90,5 +90,14 @@
   "res.detektiv.3": "Stark! Du findest alle Aufgaben zu einem Ergebnis.",
   "res.forscher.3": "Stark geforscht! Du erklärst Muster in der Tafel.",
   "bl.q": "Wie viel ist das?",
-  "um.q": "Welche Zahl fehlt?"
+  "um.q": "Welche Zahl fehlt?",
+  "ab.p.plus": "{r} · {c} über {k} · {c}: Wie viele {c}er fehlen?",
+  "ab.p.minus": "{r} · {c} über {k} · {c}: Wie viele {c}er sind zu viel?",
+  "ab.h1.plus": "{r} · {c} sind {r} Reihen. {k} Reihen sind rot. Zähle die blauen Reihen.",
+  "ab.h1.minus": "{k} · {c} sind {k} Reihen. Du brauchst nur {r}. Zähle die blauen Reihen.",
+  "ab.h2.plus": "{k} · {c} = {kp} und {d} · {c} = {dp}. Zusammen {p}.",
+  "ab.h2.minus": "{k} · {c} = {kp}. Davon {d} · {c} = {dp} weg: {p}.",
+  "ab.ok.plus": "Richtig. {k} · {c} = {kp} und {d} · {c} = {dp}, zusammen {p}.",
+  "ab.ok.minus": "Richtig. {k} · {c} = {kp}, davon {dp} weg: {r} · {c} = {p}.",
+  "res.ableiten.3": "Stark! Du rechnest schwere Aufgaben über leichte aus."
 }
