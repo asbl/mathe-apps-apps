@@ -357,7 +357,7 @@
   const einheit = {
     generate(level, lp, rng) {
       const kind = rng.pick(['f', 'f', 'u']), big = rng.chance(0.4), w = rng.int(2, 9), hh = rng.int(2, 7), u = big ? 'm' : 'cm';
-      const val = kind === 'f' ? w * hh : 2 * (w + hh), sol = kind === 'f' ? u + '²' : u, v = { w, h: hh, u, val, q: T('w.' + (kind === 'f' ? 'flaeche' : 'umfang')) };
+      const val = kind === 'f' ? w * hh : 2 * (w + hh), sol = kind === 'f' ? u + '²' : u, v = { w, h: hh, u, val, q: T('w.' + (kind === 'f' ? 'flaeche' : 'umfang')), den: kind === 'f' ? 'die' : 'den' };
       return { key: 'ei' + kind + u + w + 'x' + hh, kind: kind + u, prompt: T('ei.p', v), data: { kind, u, vars: v }, answerType: 'choice', solution: sol,
         choices: EINH.map(e => ({ value: e, label: LA.fmt(val) + ' ' + e })), hints: [hint(1, 'ei.h1.' + kind, v, {}), hint(2, 'ei.h2.' + kind, v, {})], meta: { ab: 'I', competence: 'einheiten' } };
     },

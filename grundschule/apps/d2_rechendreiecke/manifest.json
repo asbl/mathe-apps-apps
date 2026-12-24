@@ -44,5 +44,13 @@
      "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "forschen", "title": "Strukturen im Rechendreieck begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Rechendreiecke", "modes": ["plaettchen", "aussen", "luecken", "nuraussen", "wenn", "forscher"], "errorCodes": {"ERGAENZ_FEHLER": "s2"}, "schritte": [
+    {"id": "s1", "text": "Innen stehen drei Zahlen. Außen steht die Summe der zwei Nachbarn.", "bild": [{"karten": ["innen 5", "innen 3"], "hl": []}, {"t": "außen: 5 + 3 = 8"}]},
+    {"id": "s2", "text": "Ist außen bekannt, ergänzt du innen: 8 − 5 = 3.", "bild": [{"t": "5 + ? = 8"}], "ask": {"q": "Außen 10, ein Nachbar innen 6. Wie groß ist der andere?", "options": [{"label": "16"}, {"label": "6"}, {"label": "4", "ok": true}], "yes": "Ja: 6 + 4 = 10.", "no": "Außen ist die Summe der beiden."}},
+    {"id": "s3", "text": "Jede Innenzahl gehört zu zwei Außenzahlen.", "bild": [{"karten": ["5", "3", "2"], "hl": [0]}]}
+   ]}
   ]
 }

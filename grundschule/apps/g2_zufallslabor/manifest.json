@@ -48,5 +48,13 @@
      "hefte": {"standard": ["K3.daten_zufall_kombinieren", "FK3.alle_moeglichkeiten_zufall"], "F": []}},
     {"id": "forschen", "title": "Augensummen und faire Spiele (Forscher)", "modes": ["forscher", "galilei"],
      "hefte": {"standard": ["FK4.daten_zufall", "FK2.alle_moeglichkeiten_zufall", "FK3.alle_moeglichkeiten_zufall"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Sicher, möglich, unmöglich", "modes": ["sicher", "wahrscheinlicher", "bauen", "vermuten", "fair", "anteil", "galilei", "forscher"], "errorCodes": {"SICHER_MOEGLICH": "s2", "ANZAHL_STATT_ANTEIL": "s3"}, "schritte": [
+    {"id": "s1", "text": "In einem Glas sind 5 rote und 1 blaue Kugel.", "bild": [{"karten": ["rot", "rot", "rot", "rot", "rot", "blau"], "hl": [5]}]},
+    {"id": "s2", "text": "Rot ist wahrscheinlicher, Blau ist möglich. Grün ist unmöglich.", "bild": [{"streifen": [5, 6, "rot: 5 von 6"]}, {"streifen": [1, 6, "blau: 1 von 6"]}], "ask": {"q": "Ist „rot“ hier sicher?", "options": [{"label": "Ja, weil es viele rote sind"}, {"label": "Ja, immer"}, {"label": "Nein, es kann auch blau kommen", "ok": true}], "yes": "Richtig: sehr wahrscheinlich ist nicht sicher.", "no": "Eine blaue Kugel liegt auch im Glas."}},
+    {"id": "s3", "text": "Vergleiche den Anteil, nicht nur die Anzahl.", "bild": [{"streifen": [2, 4, "2 von 4"]}, {"streifen": [3, 10, "3 von 10"]}]}
+   ]}
   ]
 }

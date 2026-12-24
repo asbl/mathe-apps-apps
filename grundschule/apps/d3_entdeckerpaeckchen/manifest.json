@@ -49,5 +49,13 @@
      "hefte": {"standard": ["K2.wiederholung_zehner_und_einer", "K3.zahlen_bis_1000", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "forschen", "title": "Gesetzmäßigkeiten begründen (Forscher)", "modes": ["forscher", "summen"],
      "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Päckchen: Was ändert sich?", "modes": ["fortsetzen", "regel", "stoerer", "wenn", "erfinden", "kette", "zug", "forscher", "summen"], "errorCodes": {"REGEL_RICHTUNG": "s2", "REGEL_ERGEBNIS": "s3"}, "schritte": [
+    {"id": "s1", "text": "Schau auf die Aufgaben untereinander.", "bild": [{"karten": ["8+3=11", "8+4=12", "8+5=13"], "hl": []}]},
+    {"id": "s2", "text": "Die erste Zahl bleibt, die zweite wird um 1 größer. Darum wird das Ergebnis um 1 größer.", "bild": [{"karten": ["8+3=11", "8+4=12", "8+5=13"], "hl": [1]}], "ask": {"q": "Beide Zahlen werden um 1 größer. Was macht das Ergebnis bei Plus?", "options": [{"label": "2 größer", "ok": true}, {"label": "1 größer"}, {"label": "gleich"}], "yes": "Ja: 1 und 1.", "no": "Beide Änderungen zählen."}},
+    {"id": "s3", "text": "Bei Minus ist es anders: Werden beide um 1 größer, bleibt der Unterschied gleich.", "bild": [{"karten": ["9−3=6", "10−4=6", "11−5=6"], "hl": []}]}
+   ]}
   ]
 }

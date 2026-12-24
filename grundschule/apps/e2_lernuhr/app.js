@@ -145,13 +145,13 @@
      ===================================================================================================== */
   const vornach = {
     generate(level, lp, rng, forceKind) {
-      const kind = forceKind || (rng.chance(0.5) ? 'zu12' : 'zu24'), hh = rng.int(13, 23), v = { h: hh, h12: hh - 12 };
+      const kind = forceKind || (rng.chance(0.5) ? 'zu12' : 'zu24'), hh = rng.int(13, 23), v = { h: hh, h12: hh - 12, zeit: hh < 18 ? 'nachmittags' : 'abends' };
       return { key: 'vn' + kind + hh, kind, prompt: T('vn.p.' + kind, v), data: { h: hh, vars: v }, answerType: 'number', solution: kind === 'zu12' ? hh - 12 : hh, maxLen: 2,
         hints: [hint(1, 'vn.h1.' + kind, v, {}), hint(2, 'vn.h2', v, {})], meta: { ab: 'I', competence: 'tag' } };
     },
     check: (task, ans) => res(Number(ans) === task.solution),
     solve: task => task.solution,
-    label: task => (task.kind === 'zu12' ? task.data.h + ' Uhr → 12-Stunden-Uhr' : task.data.h - 12 + ' Uhr nachmittags → 24 Stunden'),
+    label: task => (task.kind === 'zu12' ? task.data.h + ' Uhr → 12-Stunden-Uhr' : task.data.h - 12 + ' Uhr ' + task.data.vars.zeit + ' → 24 Stunden'),
     praise: task => T('vn.ok', task.data.vars),
     variant: (task, rng, lp) => vornach.generate(task.level, lp, rng, task.kind),
     render(stage, task, ctx) { mount(stage, ctx); clock({ time: task.data.h * 60, interactive: false, ring24: true, daynight: true }); },

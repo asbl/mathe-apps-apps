@@ -39,5 +39,13 @@
     {"id": "wert", "title": "Werte von sin, cos und tan an den Winkeln 30°, 45°, 60°", "modes": ["wert"], "hefte": {"standard": [], "F": []}},
     {"id": "seite", "title": "Seiten im rechtwinkligen Dreieck mit sin, cos, tan berechnen", "modes": ["seite"], "hefte": {"standard": [], "F": []}},
     {"id": "winkel", "title": "Winkel im rechtwinkligen Dreieck berechnen", "modes": ["winkel"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "sin, cos und tan am rechtwinkligen Dreieck", "modes": ["verhaeltnis", "wert", "seite", "winkel"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Die Hypotenuse liegt gegenüber dem rechten Winkel. Von α aus gibt es Gegen- und Ankathete.", "bild": [{"svg": "<polygon points=\"30,100 180,100 180,20\" fill=\"#fdeee0\" stroke=\"#2f3437\" stroke-width=\"2\"/><text x=\"55\" y=\"95\" font-size=\"14\">α</text><text x=\"185\" y=\"65\" font-size=\"13\">GK</text><text x=\"100\" y=\"115\" font-size=\"13\">AK</text><text x=\"80\" y=\"55\" font-size=\"13\">HYP</text><rect x=\"168\" y=\"88\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#2f3437\"/>", "box": [215, 125]}]},
+    {"id": "s2", "text": "Jede Funktion ist ein Verhältnis zweier Seiten.", "bild": [{"tab": [["sin α", "GK : HYP"], ["cos α", "AK : HYP"], ["tan α", "GK : AK"]], "hl": []}], "ask": {"q": "Gesucht ist c (Hypotenuse), bekannt α und die Gegenkathete. Was nimmst du?", "options": [{"label": "tan"}, {"label": "sin", "ok": true}, {"label": "cos"}], "yes": "Ja: sin verbindet GK und HYP.", "no": "Welche Zeile enthält GK und HYP?"}},
+    {"id": "s3", "text": "Das Verhältnis hängt nur vom Winkel ab, nicht von der Größe des Dreiecks.", "bild": [{"t": "α = 30°:  sin α = 0,5  bei jeder Größe"}]}
+   ]}
   ]
 }

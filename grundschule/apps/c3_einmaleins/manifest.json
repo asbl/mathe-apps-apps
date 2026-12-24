@@ -65,5 +65,13 @@
      "hefte": {"standard": ["K3.einmaleins_wiederholen"], "F": []}},
     {"id": "zehner", "title": "Zehnereinmaleins und Stufenzahlen (eigene Kartei)", "modes": ["zehner", "stufen", "zehnertafel"],
      "hefte": {"standard": ["K4.wiederholung_multiplizieren", "K4.wiederholung_dividieren", "K4.mit_stufenzahlen_multiplizieren_und_dividieren"], "F": ["K4.mit_stufenzahlen_multiplizieren_und_dividieren"]}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Das Einmaleins hängt zusammen", "modes": ["blitz", "reihe", "umkehr", "puzzle", "detektiv", "zehner", "stufen", "forscher"], "errorCodes": {"UMKEHR_FALSCH": "s2"}, "schritte": [
+    {"id": "s1", "text": "Gedreht ist das Feld gleich groß: 3 · 7 = 7 · 3.", "bild": [{"pkt": [3, 7, null]}, {"t": "3 · 7 = 7 · 3 = 21"}]},
+    {"id": "s2", "text": "Geteilt ist die Umkehrung: 21 : 7 fragt, wie oft 7 in 21 passt.", "bild": [{"pkt": [3, 7, 7]}, {"t": "21 : 7 = 3"}], "ask": {"q": "Welche Aufgabe hilft bei 56 : 8?", "options": [{"label": "56 · 8"}, {"label": "7 · 8", "ok": true}, {"label": "8 + 7"}], "yes": "Ja: 7 · 8 = 56, also 56 : 8 = 7.", "no": "Suche die Malaufgabe mit 8, die 56 ergibt."}},
+    {"id": "s3", "text": "Lerne zuerst die Reihen mit 1, 2, 5 und 10. Von dort aus findest du die anderen.", "bild": [{"karten": ["1·", "2·", "5·", "10·"], "hl": []}]}
+   ]}
   ]
 }

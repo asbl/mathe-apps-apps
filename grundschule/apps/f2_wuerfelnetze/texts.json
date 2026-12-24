@@ -71,7 +71,7 @@
   "fo.warum.p": "Diese Figur ist kein Würfelnetz. Begründe: Warum nicht?",
   "fo.warum.block": "Vier Quadrate bilden ein großes Quadrat. An einer Würfelecke treffen sich aber nur drei Flächen.",
   "fo.warum.reihe": "Fünf Quadrate liegen in einer Reihe. Beim Falten landet das fünfte auf dem ersten.",
-  "fo.warum.fuenf": "Ein Würfel hat nur fünf Flächen, die Figur hat aber sechs Quadrate.",
+  "fo.warum.fuenf": "Ein Würfel hat nur fünf Flächen, die Figur hat aber sechs Quadrate. Eines bleibt übrig.",
   "fo.warum.h1": "Falte in Gedanken. Wo landen zwei Quadrate auf derselben Seite?",
   "fo.warum.h2.block": "Um einen Punkt passen beim Würfel nur drei Flächen. Vier Quadrate an einem Punkt lassen sich nicht falten.",
   "fo.warum.h2.reihe": "Vier Quadrate in einer Reihe bilden schon einen Ring. Das fünfte landet auf dem ersten.",

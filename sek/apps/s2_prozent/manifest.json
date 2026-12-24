@@ -56,5 +56,13 @@
     {"id": "prozentwert", "title": "Ich kann den Prozentwert und einen veränderten Preis berechnen.", "modes": ["prozentwert"], "hefte": {"standard": [], "F": []}},
     {"id": "prozentsatz", "title": "Ich kann den Prozentsatz berechnen und erkenne, welcher Wert 100 % ist.", "modes": ["prozentsatz"], "hefte": {"standard": [], "F": []}},
     {"id": "grundwert", "title": "Ich kann den Grundwert berechnen, auch nach einer Preisänderung.", "modes": ["grundwert"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Prozent heißt: von Hundert", "modes": ["bruchteil", "anteil", "prozentwert", "prozentsatz", "grundwert"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Der ganze Streifen ist der Grundwert, also 100 %.", "bild": [{"streifen": [10, 10, "100 % = 250 €"]}]},
+    {"id": "s2", "text": "10 % sind ein Zehntel. Damit findest du viele andere Werte.", "bild": [{"streifen": [2, 10, "20 % = 50 €"]}, {"t": "10 % = 25 €,  20 % = 50 €"}], "ask": {"q": "30 sind 20 %. Wie viel sind 100 %?", "options": [{"label": "150", "ok": true}, {"label": "6"}, {"label": "50"}], "yes": "Ja: 30 · 5.", "no": "20 % passen 5-mal in 100 %."}},
+    {"id": "s3", "text": "Erhöhen um 20 % heißt mal 1,2; senken um 20 % heißt mal 0,8.", "bild": [{"t": "50 € · 1,2 = 60 €"}, {"t": "60 € · 0,8 = 48 €"}, {"t": "nicht wieder 50 €", "hl": true}]}
+   ]}
   ]
 }

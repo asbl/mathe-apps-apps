@@ -49,5 +49,13 @@
      "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": []}},
     {"id": "forschen", "title": "Umfüll-Rätsel (Forscher)", "modes": ["umfuell"],
      "hefte": {"standard": ["FK4.groessen_profis"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Liter und Milliliter", "modes": ["vergleich", "ablesen", "abfuellen", "umwandeln", "stuetz", "sach", "umfuell"], "errorCodes": {"FORM_STATT_INHALT": "s1", "UMWANDLUNG_NULLEN": "s2"}, "schritte": [
+    {"id": "s1", "text": "Die Höhe allein täuscht: Ein schmales Glas wird höher voll als ein breites.", "bild": [{"svg": "<rect x=\"30\" y=\"20\" width=\"30\" height=\"100\" fill=\"#fff\" stroke=\"#2f3437\"/><rect x=\"30\" y=\"50\" width=\"30\" height=\"70\" fill=\"#2f6fc4\"/><rect x=\"90\" y=\"20\" width=\"70\" height=\"100\" fill=\"#fff\" stroke=\"#2f3437\"/><rect x=\"90\" y=\"90\" width=\"70\" height=\"30\" fill=\"#2f6fc4\"/>", "box": [190, 130]}]},
+    {"id": "s2", "text": "1 Liter sind 1000 Milliliter. Ein halber Liter sind 500 ml.", "bild": [{"streifen": [1, 2, "500 ml"]}, {"streifen": [2, 2, "1000 ml = 1 l"]}], "ask": {"q": "2 l 50 ml sind …", "options": [{"label": "250 ml"}, {"label": "2500 ml"}, {"label": "2050 ml", "ok": true}], "yes": "Ja: 2000 und 50.", "no": "Jeder Liter sind 1000 ml."}},
+    {"id": "s3", "text": "Beim Ablesen zuerst prüfen: Wie viel ist ein Strich?", "bild": [{"strahl": [0, 500, [0, 100, 200, 300, 400, 500], []]}]}
+   ]}
   ]
 }

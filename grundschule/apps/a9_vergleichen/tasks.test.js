@@ -108,7 +108,7 @@ const VERIFY = {
     if (k > 1) assert.ok(!M.zuordnen.check(t, { pairs: [[0, 0]] }).ok, 'noch nicht fertig');
     assert.ok(!M.zuordnen.check(t, { pairs: [[0, 0], [0, 1]] }).ok, 'ein Bild doppelt verbunden');
     assert.strictEqual(t.kind, d.a === d.b ? 'gleich' : 'rest');
-    if (d.a !== d.b) assert.ok(M.zuordnen.praise(t).includes(Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PL[d.pa] : PL[d.pb]) + ' bleiben übrig'));
+    if (d.a !== d.b) assert.ok(M.zuordnen.praise(t).includes((globalThis.LA.einzahl || String)(Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PL[d.pa] : PL[d.pb]) + ' bleiben übrig')));
     return t.kind + (d.a > d.b ? 'a' : 'b') + (d.struct ? 's' : 'v');
   },
   forscher(t) {

@@ -59,5 +59,13 @@
     {"id": "erkennen", "title": "Ich kann proportionale und antiproportionale Zuordnungen unterscheiden.", "modes": ["erkennen"], "hefte": {"standard": [], "F": []}},
     {"id": "verhaeltnis", "title": "Ich kann mit Verhältnissen wie 4 : 3 rechnen.", "modes": ["verhaeltnis"], "hefte": {"standard": [], "F": []}},
     {"id": "tempo", "title": "Ich kann Durchschnittsgeschwindigkeiten in km/h berechnen.", "modes": ["tempo"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Proportional oder antiproportional?", "modes": ["proportional", "antiproportional", "tabelle", "erkennen", "verhaeltnis", "tempo"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Proportional: doppelt so viel Ware, doppelter Preis.", "bild": [{"tab": [["kg", "1", "2", "3"], ["€", "4", "8", "12"]], "hl": []}]},
+    {"id": "s2", "text": "Antiproportional: doppelt so viele Helfer, halbe Zeit.", "bild": [{"tab": [["Personen", "1", "2", "4"], ["Stunden", "12", "6", "3"]], "hl": []}], "ask": {"q": "3 Maschinen brauchen 8 Stunden. 6 Maschinen brauchen …", "options": [{"label": "11 Stunden"}, {"label": "4 Stunden", "ok": true}, {"label": "16 Stunden"}], "yes": "Ja: doppelt so viele, halb so lang.", "no": "Mehr Maschinen sind schneller."}},
+    {"id": "s3", "text": "Dreisatz: erst auf 1 rechnen, dann auf die gesuchte Menge.", "bild": [{"karten": ["5 → 70", "1 → 14", "7 → 98"], "hl": []}]}
+   ]}
   ]
 }

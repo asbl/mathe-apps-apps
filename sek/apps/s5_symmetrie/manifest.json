@@ -45,5 +45,13 @@
     {"id": "einordnen", "title": "Ich kann Achsen- und Punktsymmetrie unterscheiden.", "modes": ["einordnen"], "hefte": {"standard": [], "F": []}},
     {"id": "auswahl", "title": "Ich kann aus mehreren Zeichen die mit einer bestimmten Symmetrie auswählen.", "modes": ["auswahl"], "hefte": {"standard": [], "F": []}},
     {"id": "muster", "title": "Ich kann Muster achsen- oder punktsymmetrisch ergänzen.", "modes": ["muster"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Achsen- und punktsymmetrisch", "modes": ["achsen", "einordnen", "auswahl", "muster"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Achsensymmetrisch: Beim Falten an der Achse passen beide Hälften aufeinander.", "bild": [{"gitter": [6, 4, [[1, 1], [2, 1], [2, 2], [3, 1], [3, 2], [4, 1]], 3]}]},
+    {"id": "s2", "text": "Punktsymmetrisch: Nach einer halben Drehung sieht die Figur gleich aus.", "bild": [{"svg": "<path d=\"M20 20 H100 V50 H180 V100 H100 V70 H20 Z\" fill=\"#e8a33d\" stroke=\"#7a5410\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"60\" r=\"4\" fill=\"#2f3437\"/>", "box": [200, 120]}], "ask": {"q": "Wie viele Symmetrieachsen hat ein Quadrat?", "options": [{"label": "4", "ok": true}, {"label": "2"}, {"label": "1"}], "yes": "Ja: zwei durch die Seitenmitten, zwei Diagonalen.", "no": "Denke auch an die Diagonalen."}},
+    {"id": "s3", "text": "Ein Rechteck hat nur 2 Achsen: Beim Falten an der Diagonale passt es nicht.", "bild": [{"svg": "<rect x=\"20\" y=\"20\" width=\"160\" height=\"80\" fill=\"#e8a33d\" stroke=\"#7a5410\" stroke-width=\"2\"/><polygon points=\"20,100 180,20 84,148\" fill=\"none\" stroke=\"#2f3437\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><line x1=\"20\" y1=\"100\" x2=\"180\" y2=\"20\" stroke=\"#6a1b9a\" stroke-width=\"3\" stroke-dasharray=\"7 4\"/>", "box": [200, 155]}]}
+   ]}
   ]
 }

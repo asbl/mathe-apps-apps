@@ -43,5 +43,13 @@
      "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten", "K2.rechnen_mit_ueberschreiten"], "F": ["K2.rechnen_ohne_ueberschreiten"]}},
     {"id": "forschen", "title": "Abdeckungen untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.zahlen_bis_100"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zeilen im Hunderterfeld", "modes": ["zeigen", "wieviele", "bis100", "rechnen", "zerlegen", "forscher"], "errorCodes": {"DREHER": "s2"}, "schritte": [
+    {"id": "s1", "text": "Jede Zeile hat 10 Punkte.", "bild": [{"pkt": [1, 10, 10]}]},
+    {"id": "s2", "text": "3 volle Zeilen und 6 Punkte sind 36. Zähle erst die Zeilen.", "bild": [{"pkt": [3, 10, 10]}, {"pkt": [1, 6, 6]}, {"t": "36 = 30 + 6"}], "ask": {"q": "5 Zeilen und 2 Punkte sind …", "options": [{"label": "25"}, {"label": "7"}, {"label": "52", "ok": true}], "yes": "Ja: 50 und 2.", "no": "Jede Zeile zählt 10."}},
+    {"id": "s3", "text": "Bis 100 fehlen dann noch die leeren Zeilen und der Rest der angefangenen Zeile.", "bild": [{"t": "36 + 4 + 60 = 100"}]}
+   ]}
   ]
 }

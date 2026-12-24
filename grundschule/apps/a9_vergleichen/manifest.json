@@ -57,5 +57,13 @@
      "hefte": {"standard": ["K1.gerade_und_ungerade"], "F": ["K1.gerade_und_ungerade"]}},
     {"id": "forschen", "title": "Gerade, ungerade und Ungleichungen untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Mehr, weniger, gleich viele", "modes": ["mehr", "gleich", "zeichen", "paare", "ordnung", "ordnen", "zuordnen", "forscher"], "errorCodes": {"ZEICHEN_RICHTUNG": "s3"}, "schritte": [
+    {"id": "s1", "text": "Lege immer ein Ding oben mit einem Ding unten zu einem Paar.", "bild": [{"karten": ["● ■", "● ■", "● ■", "●", "●"], "hl": [3, 4]}]},
+    {"id": "s2", "text": "Wo etwas übrig bleibt, sind es mehr.", "bild": [{"karten": ["●", "●", "●", "●", "●"], "hl": [3, 4]}, {"karten": ["■", "■", "■"], "hl": []}], "ask": {"q": "Oben 6, unten 4: Wo sind mehr?", "options": [{"label": "unten"}, {"label": "gleich viele"}, {"label": "oben", "ok": true}], "yes": "Ja: oben bleiben 2 übrig.", "no": "Bilde Paare und schau, was übrig bleibt."}},
+    {"id": "s3", "text": "Die offene Seite des Zeichens zeigt zur größeren Zahl.", "bild": [{"t": "5 > 3"}, {"t": "3 < 5"}]}
+   ]}
   ]
 }

@@ -53,5 +53,13 @@
     {"id": "dreiecke", "title": "Ich kann Winkel in Dreiecken mit der Winkelsumme bestimmen.", "modes": ["dreiecke"], "hefte": {"standard": [], "F": []}},
     {"id": "vierecke", "title": "Ich kann Winkel in Vierecken bestimmen.", "modes": ["vierecke"], "hefte": {"standard": [], "F": []}},
     {"id": "kombi", "title": "Ich kann Winkel in zusammengesetzten Figuren schrittweise berechnen.", "modes": ["kombi"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Winkelregeln an Geraden und im Dreieck", "modes": ["geraden", "dreiecke", "vierecke", "kombi"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Nebenwinkel liegen auf einer Geraden: zusammen 180°.", "bild": [{"svg": "<line x1=\"10\" y1=\"90\" x2=\"190\" y2=\"90\" stroke=\"#2f3437\" stroke-width=\"3\"/><line x1=\"100\" y1=\"90\" x2=\"150\" y2=\"20\" stroke=\"#2f3437\" stroke-width=\"3\"/><text x=\"70\" y=\"75\" font-size=\"14\">126°</text><text x=\"125\" y=\"80\" font-size=\"14\">54°</text>", "box": [200, 110]}]},
+    {"id": "s2", "text": "Scheitelwinkel liegen sich gegenüber und sind gleich groß.", "bild": [{"svg": "<line x1=\"20\" y1=\"20\" x2=\"180\" y2=\"100\" stroke=\"#2f3437\" stroke-width=\"3\"/><line x1=\"20\" y1=\"100\" x2=\"180\" y2=\"20\" stroke=\"#2f3437\" stroke-width=\"3\"/><text x=\"55\" y=\"65\" font-size=\"14\">α</text><text x=\"135\" y=\"65\" font-size=\"14\">α</text>", "box": [200, 120]}], "ask": {"q": "Ein Winkel ist 40°. Wie groß ist sein Nebenwinkel?", "options": [{"label": "40°"}, {"label": "50°"}, {"label": "140°", "ok": true}], "yes": "Ja: 180° − 40°.", "no": "Nebenwinkel ergänzen sich zu 180°."}},
+    {"id": "s3", "text": "Im Dreieck sind alle drei Winkel zusammen 180°, im Viereck 360°.", "bild": [{"svg": "<polygon points=\"20,100 180,100 120,15\" fill=\"#eef3fb\" stroke=\"#2f3437\" stroke-width=\"2\"/><text x=\"35\" y=\"93\" font-size=\"14\">α</text><text x=\"155\" y=\"93\" font-size=\"14\">β</text><text x=\"115\" y=\"38\" font-size=\"14\">γ</text>", "box": [200, 120]}, {"t": "α + β + γ = 180°"}]}
+   ]}
   ]
 }

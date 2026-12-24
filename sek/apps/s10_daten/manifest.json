@@ -60,5 +60,13 @@
     {"id": "verlauf", "title": "Ich kann Liniendiagramme ablesen und Verläufe deuten.", "modes": ["verlauf"], "hefte": {"standard": [], "F": []}},
     {"id": "zuordnen", "title": "Ich kann zu einer Situation den passenden Graphen finden.", "modes": ["zuordnen"], "hefte": {"standard": [], "F": []}},
     {"id": "mittelwert", "title": "Ich kann den Durchschnitt von Werten berechnen.", "modes": ["mittelwert"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Diagramme und Durchschnitt", "modes": ["saeulen", "verlauf", "zuordnen", "mittelwert"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Lies zuerst Achsenbeschriftung und Schrittweite.", "bild": [{"saeulen": [["Mo", 80], ["Di", 60], ["Mi", 100]], "hl": null}]},
+    {"id": "s2", "text": "Durchschnitt: alles zusammen, dann gerecht verteilen.", "bild": [{"saeulen": [["Mo", 80], ["Di", 60], ["Mi", 100]], "hl": 2}, {"t": "(80 + 60 + 100) : 3 = 80"}], "ask": {"q": "Durchschnitt von 2, 4 und 9?", "options": [{"label": "4"}, {"label": "15"}, {"label": "5", "ok": true}], "yes": "Ja: 15 : 3.", "no": "Erst addieren, dann durch 3 teilen."}},
+    {"id": "s3", "text": "In Verlaufsgraphen heißt waagerecht: nichts ändert sich.", "bild": [{"svg": "<polyline points=\"20,100 60,50 110,50 180,20\" fill=\"none\" stroke=\"#1565c0\" stroke-width=\"3\"/><line x1=\"20\" y1=\"100\" x2=\"190\" y2=\"100\" stroke=\"#2f3437\"/><line x1=\"20\" y1=\"100\" x2=\"20\" y2=\"10\" stroke=\"#2f3437\"/>", "box": [200, 115]}]}
+   ]}
   ]
 }

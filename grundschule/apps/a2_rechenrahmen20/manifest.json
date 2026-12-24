@@ -54,5 +54,13 @@
      "hefte": {"standard": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"], "F": ["K1.plus_mit_zehneruebergang"]}},
     {"id": "forschen", "title": "Griffe untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Rechenrahmen: eine Zahl mit einem Griff", "modes": ["stelle", "wieviele", "plusminus", "sagmir", "augenzu", "doppelt", "forscher"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Auf jeder Stange sind 5 rote und 5 blaue Kugeln. Die Farbe zeigt dir die 5.", "bild": [{"zehner": [5, 5]}]},
+    {"id": "s2", "text": "8 schiebst du mit einem Griff: 5 rote und 3 blaue.", "bild": [{"zehner": [5, 3]}], "ask": {"q": "Wie siehst du die 7 am schnellsten?", "options": [{"label": "7 mal 1"}, {"label": "10 und 3"}, {"label": "5 und noch 2", "ok": true}], "yes": "Genau, die 5 siehst du sofort.", "no": "Denke an die Farben: 5 rote, dann blaue."}},
+    {"id": "s3", "text": "13 sind 10 und 3: Erst die ganze obere Stange, dann 3 unten.", "bild": [{"zehner": [10, 3]}]}
+   ]}
   ]
 }

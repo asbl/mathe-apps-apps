@@ -63,5 +63,13 @@
      "hefte": {"standard": ["K1.sachaufgaben_und_daten"], "F": []}},
     {"id": "forschen", "title": "Schätzen mit Annahmen (Forscher)", "modes": ["fermi"],
      "hefte": {"standard": ["K3.sachrechnen_mit_groessen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Sachaufgaben Schritt für Schritt", "modes": ["zuordnen", "wichtig", "frage", "fra", "zwei", "skizze", "kapitaen", "erfinden", "fermi", "gross", "tabelle", "rueckwaerts", "fehlt", "widerspruch"], "errorCodes": {"ALLE_ZAHLEN": "s2", "EINHEIT_FEHLT": "s3"}, "schritte": [
+    {"id": "s1", "text": "Lies die Geschichte und stelle sie dir vor.", "bild": [{"t": "Lea hat 12 Karten. Sie ist 9 Jahre alt. Sie verschenkt 4 Karten."}]},
+    {"id": "s2", "text": "Was ist gefragt? Nur die passenden Zahlen brauchst du.", "bild": [{"karten": ["12", "9", "4"], "hl": [0, 2]}], "ask": {"q": "„Wie viele Karten hat Lea noch?“ Welche Rechnung passt?", "options": [{"label": "12 − 9"}, {"label": "12 − 4", "ok": true}, {"label": "12 + 4"}], "yes": "Ja: Die 9 ist ihr Alter.", "no": "Das Alter gehört nicht zur Frage."}},
+    {"id": "s3", "text": "Rechne und antworte mit einem Satz. Prüfe: Kann das stimmen?", "bild": [{"t": "12 − 4 = 8"}, {"t": "Lea hat noch 8 Karten.", "hl": true}]}
+   ]}
   ]
 }

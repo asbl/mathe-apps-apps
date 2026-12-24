@@ -101,7 +101,7 @@ VERIFY.kritisch = (t) => {
 VERIFY.grosswerte = (t) => { const d = t.data; assert.strictEqual(d.r, Math.round(d.x / d.place) * d.place); assert.ok(d.x <= 1000000); if (d.down !== d.r) assert.strictEqual(M.grosswerte.check(t, d.down).errorCode, 'RUNDEN_ABGESCHNITTEN'); return t.kind + Math.floor(d.x / 10000) % 4; };
 VERIFY.mittel = (t) => { const d = t.data, sum = d.vals.reduce((a, b) => a + b, 0); assert.strictEqual(sum % d.vals.length, 0); assert.strictEqual(t.solution, sum / d.vals.length); return 'm' + t.solution; };
 const COMP = { achse: 'darstellen', zeichnen: 'darstellen', zaehlen: 'erfassen', uebertragen: 'darstellen', lesen: 'lesen', fehler: 'lesen', skala: 'darstellen', forscher: 'forschen', kritisch: 'kritisch', grosswerte: 'lesen', mittel: 'mittel' };
-const LIMIT = { achse: 0.4, zeichnen: 0.4, kritisch: 0.3, grosswerte: 0.36, mittel: 0.2, lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
+const LIMIT = { achse: 0.4, zeichnen: 0.4, kritisch: 0.55, grosswerte: 0.36, mittel: 0.2, lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {

@@ -46,5 +46,13 @@
      "hefte": {"standard": ["K2.wiederholung_zehner_und_einer"], "F": ["K2.wiederholung_zehner_und_einer"]}},
     {"id": "forschen", "title": "Zählzahlen der Grundsteine (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zahlenmauern", "modes": ["hoch", "luecken", "wenn", "ziel", "alle", "forscher"], "errorCodes": {"ERGAENZ_FEHLER": "s2"}, "schritte": [
+    {"id": "s1", "text": "Zwei Steine nebeneinander ergeben zusammen den Stein darüber.", "bild": [{"tab": [["7", "8"], ["3", "4"]], "hl": []}, {"t": "3 + 4 = 7"}]},
+    {"id": "s2", "text": "Fehlt ein unterer Stein, ergänzt du: 4 + ? = 9.", "bild": [{"t": "4 + 5 = 9"}], "ask": {"q": "Oben steht 12, unten links 7. Was fehlt?", "options": [{"label": "12"}, {"label": "5", "ok": true}, {"label": "19"}], "yes": "Ja: 7 + 5 = 12.", "no": "Oben ist die Summe. Ergänze."}},
+    {"id": "s3", "text": "Der mittlere Grundstein steckt in beiden Steinen darüber. Er zählt im Deckstein doppelt.", "bild": [{"karten": ["2", "+3", "+3", "4"], "hl": [1, 2]}]}
+   ]}
   ]
 }

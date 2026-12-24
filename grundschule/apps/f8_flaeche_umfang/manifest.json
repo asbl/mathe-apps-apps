@@ -53,5 +53,13 @@
      "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": []}},
     {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["FK3.raum_fuechse", "FK4.raum_fuechse"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Fläche ist innen, Umfang ist der Rand", "modes": ["auslegen", "rand", "situation", "rechteck", "gleich", "wasPassiert", "schaetzen", "einheit", "forscher"], "errorCodes": {"FLAECHE_UMFANG": "s2", "EINHEIT_QUADRAT": "s3"}, "schritte": [
+    {"id": "s1", "text": "Die Fläche zählt die Kästchen innen.", "bild": [{"gitter": [4, 3, [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2]], null]}, {"t": "4 · 3 = 12 Kästchen"}]},
+    {"id": "s2", "text": "Der Umfang zählt die Kanten außen herum.", "bild": [{"gitter": [4, 3, [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2]], null]}, {"t": "4 + 3 + 4 + 3 = 14 Kanten"}], "ask": {"q": "Du brauchst eine Leiste um ein Bild. Was rechnest du?", "options": [{"label": "die Fläche"}, {"label": "beides"}, {"label": "den Umfang", "ok": true}], "yes": "Ja: Es geht um den Rand.", "no": "Eine Leiste liegt außen herum."}},
+    {"id": "s3", "text": "Fläche misst man in Quadraten (cm²), Umfang in Längen (cm).", "bild": [{"karten": ["cm²: Fläche", "cm: Umfang"], "hl": []}]}
+   ]}
   ]
 }

@@ -66,5 +66,13 @@
      "hefte": {"standard": ["K1.wiederholung_bis_10", "K1.plus_mit_zehneruebergang"], "F": ["K1.wiederholung_bis_10", "K1.plus_mit_zehneruebergang"]}},
     {"id": "forschen", "title": "Zerlegungen systematisch untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K1.zahlen_zerlegen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zahlen im Feld sehen: immer in Fünfern", "modes": ["lege", "wieviele", "blitz", "zerlegen", "freunde", "plusminus", "doppel", "passt", "bilder", "forscher"], "errorCodes": {"STRUKT_IGN": "s2", "ZAEHLT": "s2"}, "schritte": [
+    {"id": "s1", "text": "Eine Reihe im Feld hat 10 Plätze. Nach 5 ist eine Lücke. So siehst du die 5 sofort.", "bild": [{"zehner": [5, 0]}]},
+    {"id": "s2", "text": "7 sind 5 und noch 2. Du musst nicht einzeln zählen.", "bild": [{"zehner": [5, 2]}], "ask": {"q": "Eine volle Fünf und noch 3. Wie viele sind das?", "options": [{"label": "9"}, {"label": "8", "ok": true}, {"label": "7"}], "yes": "Ja: 5 und 3 sind 8.", "no": "Beginne bei 5 und zähle 3 weiter."}},
+    {"id": "s3", "text": "Bei 10 ist die ganze obere Reihe voll. Dann geht es unten weiter.", "bild": [{"zehner": [10, 3]}]}
+   ]}
   ]
 }

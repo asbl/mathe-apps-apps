@@ -62,5 +62,13 @@
      "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten", "K2.rechnen_mit_ueberschreiten"], "F": ["K2.rechnen_ohne_ueberschreiten"]}},
     {"id": "forschen", "title": "Griffe am Hunderter-Rahmen untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.zahlen_bis_100"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zehner und Einer am Rahmen", "modes": ["stelle", "wieviele", "dreher", "nachbar", "rechnen", "analogie", "ergaenzen", "forscher"], "errorCodes": {"DREHER": "s3"}, "schritte": [
+    {"id": "s1", "text": "Eine volle Stange sind 10 Kugeln. Das ist 1 Zehner.", "bild": [{"pkt": [1, 10, 5]}]},
+    {"id": "s2", "text": "34 sind 3 Zehner und 4 Einer.", "bild": [{"pkt": [3, 10, 5]}, {"pkt": [1, 4, 4]}, {"t": "34 = 30 + 4"}], "ask": {"q": "Welche Zahl sind 4 Zehner und 2 Einer?", "options": [{"label": "42", "ok": true}, {"label": "24"}, {"label": "6"}], "yes": "Ja: erst die Zehner, dann die Einer.", "no": "Die Zehner stehen in der Zahl links."}},
+    {"id": "s3", "text": "Achtung beim Sprechen: „vierunddreißig“ nennt die Einer zuerst. Geschrieben steht die 3 vorn.", "bild": [{"t": "34", "hl": true}]}
+   ]}
   ]
 }

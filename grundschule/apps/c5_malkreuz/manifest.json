@@ -50,5 +50,13 @@
      "hefte": {"standard": ["K3.halbschriftlich_dividieren", "K3.halbschriftlich_dividieren_mit_rest"], "F": ["K3.halbschriftlich_dividieren"]}},
     {"id": "forschen", "title": "Zerlegungen begründen und vergleichen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.nachbarzahlen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Malkreuz: in Zehner und Einer zerlegen", "modes": ["rechteck", "malkreuz", "zehner", "teilen", "notiz", "kleckse", "bruecke", "forscher"], "errorCodes": {"NULL_FEHLER": "s2", "TEILPRODUKT_FEHLT": "s3"}, "schritte": [
+    {"id": "s1", "text": "6 · 24: Zerlege 24 in 20 und 4.", "bild": [{"tab": [["·", "20", "4"], ["6", "", ""]], "hl": []}]},
+    {"id": "s2", "text": "Rechne jedes Feld einzeln und zähle zusammen.", "bild": [{"tab": [["·", "20", "4"], ["6", "120", "24"]], "hl": []}, {"t": "120 + 24 = 144"}], "ask": {"q": "Was ist 6 · 40?", "options": [{"label": "240", "ok": true}, {"label": "24"}, {"label": "64"}], "yes": "Ja: 6 · 4 Zehner sind 24 Zehner.", "no": "40 sind 4 Zehner."}},
+    {"id": "s3", "text": "Jeder Teil muss malgenommen werden, auch die Einer.", "bild": [{"t": "6 · 24 = 6 · 20 + 6 · 4"}]}
+   ]}
   ]
 }

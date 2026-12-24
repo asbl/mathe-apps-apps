@@ -73,9 +73,9 @@
   "ta.badcode": "Dieser Code passt zu keinem Zauberquadrat.",
 
   "fo.mitte.p": "Im Zauberquadrat aus den Zahlen 1 bis 9 steht immer die 5 in der Mitte. Begründe: Warum?",
-  "fo.mitte.a": "Die Mitte gehört zu vier Linien. Rechnet man diese vier Linien zusammen, kommt jede Zahl einmal vor und die Mitte dreimal mehr: 4 · 15 = 45 + 3 · Mitte.",
-  "fo.mitte.b": "Die 5 ist die mittlere Zahl von 1 bis 9. Mittlere Zahlen stehen immer in der Mitte.",
-  "fo.mitte.c": "Die 5 ist ungerade, und in der Mitte muss eine ungerade Zahl stehen.",
+  "fo.mitte.a": "Die Mitte liegt auf vier Linien. Zusammen ergeben sie alle Zahlen einmal und die Mitte dreimal dazu: 4 · 15 = 45 + 3 · 5.",
+  "fo.mitte.b": "Die 5 ist die mittlere der Zahlen von 1 bis 9. In einem Zauberquadrat steht die mittlere Zahl deshalb immer genau in der Mitte.",
+  "fo.mitte.c": "Die 5 ist ungerade, und in die Mitte muss eine ungerade Zahl, damit alle Reihen, Spalten und Diagonalen auf 15 kommen können.",
   "fo.mitte.h1": "Zähle: In wie vielen Linien kommt das Mittelfeld vor? Und ein Eckfeld?",
   "fo.mitte.h2": "Vier Linien gehen durch die Mitte: 4 · 15 = 60. Alle Zahlen zusammen sind 45. 60 − 45 = 15 = 3 · 5.",
   "fo.mitte.ok": "Richtig begründet. 4 · 15 = 45 + 3 · 5.",

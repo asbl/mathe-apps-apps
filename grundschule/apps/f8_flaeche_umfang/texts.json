@@ -90,7 +90,7 @@
   "sc.h2.cm": "Das ist klein: Man misst in cm².",
   "sc.h2.m": "Das ist groß: Man misst in m².",
   "sc.ok": "Richtig. Ungefähr {r}.",
-  "ei.p": "Ein Rechteck ist {w} {u} lang und {h} {u} breit. Was stimmt für die {q}?",
+  "ei.p": "Ein Rechteck ist {w} {u} lang und {h} {u} breit. Was stimmt für {den} {q}?",
   "ei.info": "{w} {u} lang, {h} {u} breit",
   "ei.h1.f": "Die Fläche zählt Quadrate. Quadratzentimeter und Quadratmeter schreibt man mit ²: cm², m².",
   "ei.h1.u": "Der Umfang ist eine Länge: rundherum gemessen in {u}.",

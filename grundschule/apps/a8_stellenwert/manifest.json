@@ -57,5 +57,13 @@
      "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen", "K3.dividieren_durch_10_100_zehner_und_einerzahlen"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen"]}},
     {"id": "forschen", "title": "Stellentafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.zahlen_bis_1000"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Stellenwert: Zehn werden eins", "modes": ["buendeln", "material", "geheim", "arten", "verschieben", "mal10", "stufen", "forscher"], "errorCodes": {"NICHT_GEBUENDELT": "s2", "NULL_FEHLT": "s3"}, "schritte": [
+    {"id": "s1", "text": "10 Einer sind 1 Zehner. 10 Zehner sind 1 Hunderter.", "bild": [{"tab": [["H", "Z", "E"], ["", "", "10"], ["", "1", "0"]], "hl": [[2, 1]]}]},
+    {"id": "s2", "text": "Darum steht in jeder Spalte höchstens eine 9. Ab 10 musst du bündeln.", "bild": [{"tab": [["Z", "E"], ["3", "17"], ["4", "7"]], "hl": [[2, 0]]}], "ask": {"q": "3 Zehner und 17 Einer sind …", "options": [{"label": "20"}, {"label": "47", "ok": true}, {"label": "317"}], "yes": "Ja: 10 Einer wurden 1 Zehner.", "no": "Bündle erst 10 Einer."}},
+    {"id": "s3", "text": "Ist eine Stelle leer, schreibst du 0. Sonst rutschen die Ziffern.", "bild": [{"tab": [["H", "Z", "E"], ["4", "0", "2"]], "hl": [[1, 1]]}]}
+   ]}
   ]
 }

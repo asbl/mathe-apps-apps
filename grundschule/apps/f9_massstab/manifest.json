@@ -47,5 +47,13 @@
      "hefte": {"standard": ["K4.massstab_und_plaene"], "F": []}},
     {"id": "forschen", "title": "Vergrößern und Wachstum untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["FK4.groessen_profis"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Maßstab: alle Längen mal dieselbe Zahl", "modes": ["vergroessern", "verkleinern", "detektiv", "umrechnen", "messen", "moebel", "forscher"], "errorCodes": {"ADDIERT_STATT_MULT": "s2", "MASSSTAB_UMGEKEHRT": "s3"}, "schritte": [
+    {"id": "s1", "text": "Doppelt so groß heißt: jede Länge mal 2.", "bild": [{"gitter": [6, 4, [[0, 0], [1, 0]], null]}, {"gitter": [6, 4, [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]], null]}]},
+    {"id": "s2", "text": "Nicht 2 dazuzählen, sondern mal 2 rechnen.", "bild": [{"t": "3 cm · 2 = 6 cm"}], "ask": {"q": "Ein Rechteck 3 mal 5 wird doppelt so groß. Es ist dann …", "options": [{"label": "6 mal 10", "ok": true}, {"label": "5 mal 7"}, {"label": "6 mal 5"}], "yes": "Ja: beide Seiten mal 2.", "no": "Beide Seiten werden verdoppelt."}},
+    {"id": "s3", "text": "1 : 100 heißt: 1 cm im Plan sind 100 cm in Wirklichkeit, also 1 m.", "bild": [{"karten": ["1 cm Plan", "→", "1 m echt"], "hl": []}]}
+   ]}
   ]
 }

@@ -76,7 +76,9 @@
      ===================================================================================================== */
   const kugel = {
     generate(level, lp, rng) {
-      const p = placeOf(level, rng), n = pick(level, rng, p, { mitte: 0.2, kette: 0 }), lo = Math.floor(n / p) * p, hi = lo + p, r = round(n, p), mid = n === lo + p / 2;
+      const p = placeOf(level, rng), auf = rng.chance(0.5);      // beide Nachbarn gleich oft
+      let n; do n = pick(level, rng, p, { mitte: 0.2, kette: 0 }); while ((round(n, p) > n) !== auf);
+      const lo = Math.floor(n / p) * p, hi = lo + p, r = round(n, p), mid = n === lo + p / 2;
       const vars = { n: F(n), lo: F(lo), hi: F(hi), r: F(r), stelle: PNAME[p], mid: F(lo + p / 2) };
       return { key: 'ku' + n + ':' + p, kind: mid ? 'mitte' : r === lo ? 'ab' : 'auf', prompt: T('ku.p', vars), data: { n, p, lo, hi, r, mid, vars }, answerType: 'choice', solution: r === lo ? 'lo' : 'hi',
         choices: [{ value: 'lo', label: T('ku.lo', vars) }, { value: 'hi', label: T('ku.hi', vars) }], wide: true,
@@ -166,8 +168,9 @@
   const NAMES = ['Lina', 'Ben', 'Mia', 'Ali', 'Samet', 'Ida'];
   const detektiv = {
     generate(level, lp, rng) {
+      const stimmt = rng.chance(0.5);      // „richtig“ und „falsch“ gleich oft, sonst lohnt sich Raten
       for (;;) {
-        const type = rng.pick(FALLEN), p = placeOf(level, rng), n = pick(level, rng, p, { mitte: type === 'RUND_MITTE' ? 1 : 0.1, kette: type === 'RUND_KETTE' ? 0.85 : 0.1 }), claim = wrongClaim(n, p, type);
+        const type = stimmt ? 'ok' : rng.pick(FALLEN.filter(f => f !== 'ok')), p = placeOf(level, rng), n = pick(level, rng, p, { mitte: type === 'RUND_MITTE' ? 1 : 0.1, kette: type === 'RUND_KETTE' ? 0.85 : 0.1 }), claim = wrongClaim(n, p, type);
         if (claim == null || claim > 1000000) continue;
         const r = round(n, p), ok = claim === r, vars = { name: rng.pick(NAMES), n: F(n), claim: F(claim), stelle: PNAME[p], r: F(r), kette: F(chain(n, p)) };
         return { key: 'de' + n + ':' + p + ':' + claim, kind: ok ? 'richtig' : type, prompt: T('de.p', vars), data: { n, p, claim, r, type, vars }, answerType: 'choice', solution: ok ? 'ja' : 'nein',

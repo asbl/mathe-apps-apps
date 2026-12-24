@@ -62,5 +62,13 @@
      "hefte": {"standard": ["K4.symmetrie_und_drehen"], "F": []}},
     {"id": "forschen", "title": "Geraden untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["FK4.raum_fuechse"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Senkrecht und parallel", "modes": ["strecke", "begriff", "senkrecht", "parallel", "erkennen", "viereck", "muster", "forscher"], "errorCodes": {"NULLPUNKT_GEO": "s3", "NICHT_SENKRECHT": "s1"}, "schritte": [
+    {"id": "s1", "text": "Senkrecht: Zwei Geraden bilden einen rechten Winkel.", "bild": [{"svg": "<line x1=\"10\" y1=\"80\" x2=\"150\" y2=\"80\" stroke=\"#2f3437\" stroke-width=\"3\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"80\" stroke=\"#1565c0\" stroke-width=\"3\"/><path d=\"M80 66 H94 V80\" fill=\"none\" stroke=\"#c62f3f\" stroke-width=\"2\"/>", "box": [160, 100]}]},
+    {"id": "s2", "text": "Parallel: Zwei Geraden haben überall denselben Abstand.", "bild": [{"svg": "<line x1=\"10\" y1=\"30\" x2=\"150\" y2=\"30\" stroke=\"#2f3437\" stroke-width=\"3\"/><line x1=\"10\" y1=\"70\" x2=\"150\" y2=\"70\" stroke=\"#2f3437\" stroke-width=\"3\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"70\" stroke=\"#c62f3f\" stroke-dasharray=\"4 4\"/><line x1=\"110\" y1=\"30\" x2=\"110\" y2=\"70\" stroke=\"#c62f3f\" stroke-dasharray=\"4 4\"/>", "box": [160, 100]}], "ask": {"q": "Schneiden sich parallele Geraden?", "options": [{"label": "Ja, in der Mitte"}, {"label": "Nein, nie", "ok": true}, {"label": "Ja, ganz hinten"}], "yes": "Richtig: Der Abstand bleibt gleich.", "no": "Der Abstand ist überall gleich."}},
+    {"id": "s3", "text": "Beim Messen beginnt die Strecke bei der 0, nicht am Rand des Geodreiecks.", "bild": [{"strahl": [0, 7, [0, 1, 2, 3, 4, 5, 6, 7], [[0, 5, "5 cm"]]]}]}
+   ]}
   ]
 }

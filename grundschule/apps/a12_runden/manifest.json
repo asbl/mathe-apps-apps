@@ -48,5 +48,14 @@
      "hefte": {"standard": ["K4.runden_und_daten", "K4.rechnen_bis_1_000_000"], "F": ["K4.runden_und_daten"]}},
     {"id": "groesse", "title": "Größenvorstellung bis zur Million (Stützpunkte)", "modes": ["galerie"],
      "hefte": {"standard": ["K4.zahlen_bis_1_000_000", "FK4.zahlen_detektive_bis_zur_million"], "F": ["K4.zahlen_bis_1_000_000"]}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Runden: zum näheren Nachbarn", "modes": ["kugel", "runde", "bereich", "detektiv", "sache", "ueberschlag", "galerie", "forscher"], "errorCodes": {"RUND_MITTE": "s3", "RUND_KETTE": "s4"}, "schritte": [
+    {"id": "s1", "text": "47 liegt zwischen den Zehnern 40 und 50.", "bild": [{"strahl": [40, 50, [40, 45, 47, 50], []]}]},
+    {"id": "s2", "text": "47 ist näher an 50. Darum wird auf 50 gerundet.", "bild": [{"strahl": [40, 50, [40, 45, 47, 50], [[47, 50, "näher"]]]}], "ask": {"q": "Wohin wird 42 auf Zehner gerundet?", "options": [{"label": "40", "ok": true}, {"label": "50"}, {"label": "45"}], "yes": "Ja: 40 ist näher.", "no": "Zähle: Wie weit ist es bis 40, wie weit bis 50?"}},
+    {"id": "s3", "text": "Genau in der Mitte wird aufgerundet: 45 wird zu 50.", "bild": [{"strahl": [40, 50, [40, 45, 50], [[45, 50, "auf"]]]}]},
+    {"id": "s4", "text": "Runde immer nur einmal, direkt auf die verlangte Stelle: 4449 auf Hunderter ist 4400.", "bild": [{"t": "4449 ≈ 4400"}]}
+   ]}
   ]
 }

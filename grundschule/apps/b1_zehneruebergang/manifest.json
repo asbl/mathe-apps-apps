@@ -50,5 +50,13 @@
      "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten"], "F": []}},
     {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Erst bis zur 10", "modes": ["zeig", "zerlege", "schritt", "augenzu", "wie", "kette", "bruecke", "forscher"], "errorCodes": {"ZERL_FALSCH": "s2", "ZWISCHEN_10": "s2"}, "schritte": [
+    {"id": "s1", "text": "8 + 6: Im ersten Zehner sind noch 2 Plätze frei.", "bild": [{"zehner": [8, 0]}]},
+    {"id": "s2", "text": "Lege zuerst 2 dazu. Die 10 ist voll, von den 6 bleiben 4.", "bild": [{"zehner": [8, 2]}, {"t": "8 + 2 = 10"}], "ask": {"q": "Wie viele fehlen von 7 bis 10?", "options": [{"label": "3", "ok": true}, {"label": "7"}, {"label": "4"}], "yes": "Ja: 7 und 3 sind 10.", "no": "Zähle die freien Plätze."}},
+    {"id": "s3", "text": "Dann rechnest du 10 + 4 = 14.", "bild": [{"zehner": [8, 6]}, {"t": "8 + 6 = 10 + 4 = 14"}]}
+   ]}
   ]
 }
