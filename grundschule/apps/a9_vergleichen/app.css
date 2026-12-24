@@ -98,3 +98,20 @@ button.a9-kid{ cursor:pointer; }
 .a9-pic:focus-visible .a9-pic-hit{ stroke:var(--star); stroke-width:1.2; }
 .a9-lines line{ stroke:#22262a; stroke-width:.9; stroke-linecap:round; }
 .a9-pic-dot0{ fill:#2f6fd0; } .a9-pic-dot1{ fill:#2e9a4e; }
+
+/* Stufen 4–6: große Zahlen (Klasse 5) */
+.a9-compare.is-big{ flex-wrap:wrap; }
+.a9-compare.is-big .a9-num{ font-size:2.6rem; }
+.a9-table{ border-collapse:collapse; background:#fff; font-size:1.5rem; text-align:center; }
+.a9-table th, .a9-table td{ min-width:2.6rem; height:2.3rem; border:.1rem solid #9aa2a8; }
+.a9-table th{ font-size:1.25rem; }
+.a9-table .is-mark{ background:var(--hintbg); box-shadow:inset 0 0 0 .16rem var(--hint); font-weight:700; }
+.a9-pool.is-big .a9-card, .a9-row.is-big .a9-place{ min-width:8.2rem; width:auto; font-size:1.8rem; white-space:nowrap; }
+.a9-row.is-big{ flex-wrap:wrap; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .a9-compare.is-big .a9-num{ font-size:2rem; }
+  .a9-table{ font-size:1.25rem; }
+  .a9-table th, .a9-table td{ min-width:2rem; }
+  .a9-row.is-digits{ gap:.25rem; }
+  .a9-row.is-digits .a9-place{ width:3rem; }
+}
