@@ -1,6 +1,6 @@
 # C3 Einmaleins-Tafel und Blitzrechnen
 
-Datei: `dist/c3_einmaleins.html` · Klassen 2–3 · Komponenten: `multable`, `dotfield`, `cover`
+Datei: `dist/c3_einmaleins.html` · Klassen 2–5 · Komponenten: `multable`, `dotfield`, `cover`
 
 ## Übungsformen
 
@@ -14,12 +14,14 @@ Datei: `dist/c3_einmaleins.html` · Klassen 2–3 · Komponenten: `multable`, `d
 | 6 | `bingo` Bingo 👥 | zwei 3 × 3-Karten, die App ruft Aufgaben | – | alle |
 | 7 | `rennen` Einmaleins-Rennen ⏱👥 | geteilter Bildschirm, gleiche Aufgabe, bis 5 Punkte – nur wenn freigeschaltet | – | Standard, Fuchs |
 | 8 | `detektiv` Zahlen-Detektiv | alle Felder mit einem Ergebnis in der leeren Tafel antippen | 3–5 | alle |
+| 13 | `ableiten` Schlau ableiten | schwere Aufgabe über eine leichte: `5 · 8`, `_ · 8`, `7 · 8` mit Punktefeld | 10 | alle |
 | 10 | `zehner` Zehnereinmaleins-Blitz | 7 · 80, 60 · 9, 40 · 30, 560 : 70 – eigener Leitner-Kasten (Karten `z:…`) | 7 | alle |
 | 11 | `stufen` Stufenzahlen-Blitz | · 10, · 100, · 1000, : 10, : 100, : 1000 – eigener Kasten (Karten `s:…`) | 8 | alle |
 | 12 | `zehnertafel` Zehner-Tafel | Sammeltafel 2 · 20 bis 9 · 90, gefärbt nach dem Fach | 7 | alle |
 | 9 | `forscher` Tafel-Muster 🦊 | Finde alle geraden Ergebnisse einer Reihe · Begründe die Ziffernsumme der 9er-Reihe · Ziffernsumme · Aufgaben ohne Tauschaufgaben · ungerade Ergebnisse | 5 | Fuchs |
 
-Stufen (`stufe=`), aufbauend wie in den Heften: 1 Reihen 2/5/10 · 2 dazu Quadrataufgaben · 3 dazu 4/8 · 4 dazu 3/6 · 5 dazu 9/7 · 6 Geteilt · 7 Zehnereinmaleins · 8 Stufenzahlen (W-C3, Klasse 4). Die Kästen für Zehnereinmaleins und Stufenzahlen sind getrennt vom kleinen Einmaleins; dessen Fortschritt und Tafel ändern sich dadurch nicht (Abnahme, Logiktest). Neuer Fehlercode `NULLEN_FALSCH`.
+Stufen (`stufe=`), aufbauend wie in den Heften: 1 Reihen 2/5/10 · 2 dazu Quadrataufgaben · 3 dazu 4/8 · 4 dazu 3/6 · 5 dazu 9/7 · 6 Geteilt · 7 Zehnereinmaleins · 8 Stufenzahlen (W-C3, Klasse 4) · 9 Alle Reihen (Klasse 5) · 10 Schwere Reihen: Faktoren 2–9, mindestens einer ab 6 (Klasse 5).
+Die Stufen 9 und 10 nutzen dieselben Karten wie 1–6 (auch in `blitz`, `reihe`, `umkehr`; `puzzle` und `detektiv` nur Stufe 9). Die Kästen für Zehnereinmaleins und Stufenzahlen sind getrennt vom kleinen Einmaleins; dessen Fortschritt und Tafel ändern sich dadurch nicht (Abnahme, Logiktest). Neuer Fehlercode `NULLEN_FALSCH`.
 
 ## Kartei (Leitner, fünf Fächer)
 
@@ -41,7 +43,7 @@ Blitz-Zeit in Sekunden (2–10) · Zeitgrenze auch im F-Profil · Tauschaufgaben
 
 ## Diagnose
 
-`REIHE_VERWECHSELT` (Ergebnis der Nachbaraufgabe), `UMKEHR_FALSCH`, `ZAEHLT_REIHE` (Beobachtung bei richtiger Antwort: Die Zeit
+`REIHE_VERWECHSELT` (Ergebnis der Nachbaraufgabe), `ABLEITEN_RICHTUNG` (addiert statt abgezogen), `UMKEHR_FALSCH`, `ZAEHLT_REIHE` (Beobachtung bei richtiger Antwort: Die Zeit
 übersteigt 1,5 s je Schritt des kleineren Faktors – ein grober Hinweis auf das Aufsagen der Reihe, nicht im F-Profil).
 Die Antwortzeit je Aufgabe steht im Protokoll.
 

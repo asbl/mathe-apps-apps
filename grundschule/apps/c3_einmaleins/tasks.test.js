@@ -15,8 +15,9 @@ const inRange = (x, max, min) => assert.ok(Number.isInteger(x) && x >= (min == n
 /* unabhängige Angabe der Freigabe: Reihen je Stufe (aufbauend), Quadrate ab Stufe 2 */
 const ROWS = { 1: [2, 5, 10], 2: [2, 5, 10], 3: [2, 5, 10, 4, 8], 4: [2, 5, 10, 4, 8, 3, 6], 5: [2, 5, 10, 4, 8, 3, 6, 9, 7] };
 const NEWROWS = { 1: [2, 5, 10], 3: [4, 8], 4: [3, 6], 5: [9, 7] };
-const allowed = (r, c, level) => { const L = Math.min(level, 5); return ROWS[L].includes(r) || ROWS[L].includes(c) || (L >= 2 && r === c); };
-const isNew = (r, c, level) => (level === 2 ? r === c : NEWROWS[level].includes(r) || NEWROWS[level].includes(c));
+const allowed = (r, c, level) => { if (level === 10) return r >= 2 && r <= 9 && c >= 2 && c <= 9 && (r >= 6 || c >= 6); const L = Math.min(level, 5); return ROWS[L].includes(r) || ROWS[L].includes(c) || (L >= 2 && r === c); };
+const hard = (r, c) => r >= 2 && r <= 9 && c >= 2 && c <= 9 && (r >= 6 || c >= 6);
+const isNew = (r, c, level) => (level === 10 ? hard(r, c) : level === 2 ? r === c : NEWROWS[level].includes(r) || NEWROWS[level].includes(c));
 const basic = (d, level, fn) => { inRange(d.r, 10, 1); inRange(d.c, 10, 1); assert.strictEqual(d.p, d.r * d.c); assert.ok((fn || allowed)(d.r, d.c, level), `${d.r} · ${d.c} ist auf Stufe ${level} noch nicht freigegeben`); };
 const cells = p => { const out = []; for (let r = 1; r <= 10; r++) for (let c = 1; c <= 10; c++) if (r * c === p) out.push(r + ':' + c); return out; };
 
@@ -62,6 +63,13 @@ const VERIFY = {
     assert.ok(!M.detektiv.check(t, d.cells.slice(1)).ok && !M.detektiv.check(t, []).ok);
     return 'p' + d.p;
   },
+  ableiten(t) {
+    const d = t.data; inRange(d.r, 9, 6); inRange(d.c, 9, 2); assert.ok([5, 10].includes(d.k) && Math.abs(d.r - d.k) === d.d);
+    assert.deepStrictEqual(t.solution, [d.k * d.c, d.d, d.d * d.c, d.r * d.c]);
+    const wrong = d.r > d.k ? d.k * d.c - d.d * d.c : d.k * d.c + d.d * d.c;
+    assert.strictEqual(M.ableiten.check(t, [d.k * d.c, d.d, d.d * d.c, wrong]).errorCode, 'ABLEITEN_RICHTUNG');
+    return 'r' + d.r;
+  },
   forscher(t) {
     const d = t.data, k = t.kind, v = d.vars;
     if (k === 'gerade') { assert.ok(d.nums.every(x => x % d.c === 0 && x <= 10 * d.c) && new Set(d.nums).size === d.nums.length && d.nums.length >= 5); assert.deepStrictEqual(t.solution, d.nums.filter(x => x % 2 === 0)); assert.ok(t.solution.length >= 1); assert.ok(t.prompt.includes('alle')); }
@@ -72,7 +80,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { zehner: 'zehner', stufen: 'zehner', blitz: 'auswendig', reihe: 'auswendig', umkehr: 'umkehr', puzzle: 'struktur', detektiv: 'struktur', forscher: 'forschen' };
+const COMP = { zehner: 'zehner', stufen: 'zehner', blitz: 'auswendig', reihe: 'auswendig', umkehr: 'umkehr', puzzle: 'struktur', detektiv: 'struktur', ableiten: 'struktur', forscher: 'forschen' };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -185,7 +193,14 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.ok(M.puzzle.check(t, '6:7').praise.includes('Das Ergebnis steht auch bei 7 · 6'));
   t = find('detektiv', 5, 'S', x => x.data.p === 24);
   assert.deepStrictEqual([t.solution, code(M.detektiv.check(t, ['3:8', '4:6', '6:4', '8:3'])), code(M.detektiv.check(t, ['3:8', '4:6', '6:4', '8:4'])), code(M.detektiv.check(t, ['3:8', '8:3']))], [['3:8', '4:6', '6:4', '8:3'], true, 'REIHE_VERWECHSELT', null]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['REIHE_VERWECHSELT', 'ZAEHLT_REIHE', 'UMKEHR_FALSCH', 'NULLEN_FALSCH'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['REIHE_VERWECHSELT', 'ZAEHLT_REIHE', 'UMKEHR_FALSCH', 'NULLEN_FALSCH', 'ABLEITEN_RICHTUNG'].includes(c));
+});
+
+test('Klasse 5: alle Reihen und schwere Reihen', () => {
+  assert.strictEqual(LA.app.pool(9).length, 100);
+  const ten = LA.app.pool(10);
+  assert.strictEqual(ten.length, 48); assert.ok(ten.every(([r, c]) => hard(r, c)));
+  assert.strictEqual(new Set(ten.map(x => x.join(':'))).size, 48);
 });
 
 test('Einmaleins-Tafel: Felder, Tauschfeld, Ergebnisse', () => {
