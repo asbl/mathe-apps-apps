@@ -55,5 +55,13 @@
      "hefte": {"standard": ["K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "forschen", "title": "Diagramme vergleichen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.daten_zufall_kombinieren"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Diagramme lesen", "modes": ["zaehlen", "uebertragen", "lesen", "fehler", "skala", "forscher", "kritisch", "grosswerte", "mittel"], "errorCodes": {"DIAGRAMM_TAEUSCHT": "s3", "SKALA_SCHRITT": "s2"}, "schritte": [
+    {"id": "s1", "text": "Jede Säule zeigt eine Anzahl. Die Höhe liest du an der Achse ab.", "bild": [{"saeulen": [["Hund", 6], ["Katze", 9], ["Fisch", 3]], "hl": null}]},
+    {"id": "s2", "text": "Prüfe zuerst die Schritte der Achse: in Einern, 2ern oder 5ern?", "bild": [{"saeulen": [["A", 10], ["B", 25], ["C", 15]], "hl": null}], "ask": {"q": "Die Achse hat 5er-Schritte. Eine Säule endet beim 3. Strich. Wie viele sind es?", "options": [{"label": "8"}, {"label": "15", "ok": true}, {"label": "3"}], "yes": "Ja: 3 · 5.", "no": "Jeder Strich zählt 5."}},
+    {"id": "s3", "text": "Beginnt die Achse nicht bei 0, sehen kleine Unterschiede riesig aus.", "bild": [{"svg": "<line x1=\"20\" y1=\"120\" x2=\"190\" y2=\"120\" stroke=\"#2f3437\" stroke-width=\"2\"/><rect x=\"50\" y=\"100\" width=\"40\" height=\"20\" fill=\"#2f6fc4\"/><rect x=\"120\" y=\"40\" width=\"40\" height=\"80\" fill=\"#2f6fc4\"/><text x=\"60\" y=\"94\" font-size=\"14\">52</text><text x=\"130\" y=\"34\" font-size=\"14\">58</text><text x=\"20\" y=\"138\" font-size=\"12\">Achse beginnt bei 50</text>", "box": [200, 145]}]}
+   ]}
   ]
 }

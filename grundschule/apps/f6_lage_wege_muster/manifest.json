@@ -47,5 +47,13 @@
      "hefte": {"standard": ["FK2.muster_folgen", "FK3.muster_folgen"], "F": []}},
     {"id": "sehen", "title": "Genau wahrnehmen: Größe, Muster, Blickrichtung, Wege", "modes": ["sehen"],
      "hefte": {"standard": ["K1.wahrnehmung_und_lage"], "F": ["K1.wahrnehmung_und_lage"]}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Links und rechts, auch von gegenüber", "modes": ["wo", "lege", "ziel", "programmieren", "kuerzester", "muster", "wachsend", "sehen", "forscher"], "errorCodes": {"LINKS_RECHTS": "s2"}, "schritte": [
+    {"id": "s1", "text": "Links und rechts gelten immer von dem aus, der schaut.", "bild": [{"karten": ["links", "Ich", "rechts"], "hl": []}]},
+    {"id": "s2", "text": "Wer dir gegenüber sitzt, hat links und rechts anders herum.", "bild": [{"karten": ["rechts von ihr", "Sie", "links von ihr"], "hl": []}], "ask": {"q": "Was für dich rechts liegt, liegt für dein Gegenüber …", "options": [{"label": "links", "ok": true}, {"label": "rechts"}, {"label": "oben"}], "yes": "Genau.", "no": "Drehe dich in Gedanken um."}},
+    {"id": "s3", "text": "Bei Mustern suchst du das Stück, das sich wiederholt.", "bild": [{"karten": ["●", "■", "▲", "●", "■", "▲"], "hl": [0, 1, 2]}]}
+   ]}
   ]
 }

@@ -65,5 +65,13 @@
     {"id": "folgen", "title": "Ich kann die Regel einer Zahlenfolge erkennen und fehlende Zahlen ergänzen.", "modes": ["folgen"], "hefte": {"standard": [], "F": []}},
     {"id": "aufstellen", "title": "Ich kann zu einem Text den passenden Term finden.", "modes": ["aufstellen"], "hefte": {"standard": [], "F": []}},
     {"id": "figur", "title": "Ich kann Umfang und Flächeninhalt einer Figur als Term angeben.", "modes": ["figur"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Terme sind Rechenpläne", "modes": ["einsetzen", "rueckwaerts", "folgen", "aufstellen", "figur"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "x steht für eine Zahl. Setzt du sie ein, kannst du rechnen.", "bild": [{"t": "2 · x + 7"}, {"t": "x = 6:  2 · 6 + 7 = 19"}]},
+    {"id": "s2", "text": "Rückwärts rechnen kehrt die Schritte in umgekehrter Reihenfolge um.", "bild": [{"karten": ["x", "·2", "+7", "19"], "hl": []}, {"karten": ["19", "−7", ":2", "6"], "hl": []}], "ask": {"q": "„Das Dreifache der Summe aus x und 4“ ist …", "options": [{"label": "x + 4 + 3"}, {"label": "3 · (x + 4)", "ok": true}, {"label": "3 · x + 4"}], "yes": "Ja: erst die Summe, dann mal 3.", "no": "Die Klammer hält die Summe zusammen."}},
+    {"id": "s3", "text": "Bei negativen Zahlen hilft beim Einsetzen eine Klammer.", "bild": [{"t": "x = −3:  x² = (−3)² = 9"}]}
+   ]}
   ]
 }

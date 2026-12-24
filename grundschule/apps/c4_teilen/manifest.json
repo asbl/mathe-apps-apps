@@ -48,5 +48,13 @@
      "hefte": {"standard": ["K3.dividieren_mit_rest"], "F": ["K3.dividieren_mit_rest"]}},
     {"id": "forschen", "title": "Teiler untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.nachbarzahlen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Verteilen und Aufteilen", "modes": ["verteilen", "aufteilen", "zuordnen", "denmal", "rest", "forscher"], "errorCodes": {"REST_ZU_GROSS": "s3", "GRUPPEN_VS_GROESSE": "s2"}, "schritte": [
+    {"id": "s1", "text": "Verteilen: 12 Nüsse an 3 Kinder. Jedes bekommt 4.", "bild": [{"pkt": [3, 4, null]}, {"t": "12 : 3 = 4"}]},
+    {"id": "s2", "text": "Aufteilen: 12 Nüsse, immer 3 in eine Tüte. Es werden 4 Tüten.", "bild": [{"pkt": [4, 3, null]}, {"t": "12 : 3 = 4"}], "ask": {"q": "„Immer 5 Kinder bilden eine Gruppe.“ Was ist gesucht?", "options": [{"label": "die Größe der Gruppe"}, {"label": "die Summe"}, {"label": "die Zahl der Gruppen", "ok": true}], "yes": "Ja, das ist Aufteilen.", "no": "Die Größe 5 ist schon bekannt."}},
+    {"id": "s3", "text": "Bleibt etwas übrig, ist das der Rest. Er ist immer kleiner als die Zahl, durch die du teilst.", "bild": [{"pkt": [2, 5, null]}, {"pkt": [1, 3, null]}, {"t": "13 : 5 = 2 Rest 3"}]}
+   ]}
   ]
 }

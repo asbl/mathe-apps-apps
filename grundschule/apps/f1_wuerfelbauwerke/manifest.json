@@ -53,5 +53,13 @@
      "hefte": {"standard": ["K2.rechenstrich", "K3.schriftlich_addieren"], "F": []}},
     {"id": "koerper", "title": "Körper erkennen: Kugel, Würfel, Quader", "modes": ["koerper"],
      "hefte": {"standard": ["K1.koerper_und_bauen_a"], "F": ["K1.koerper_und_bauen_a"]}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Würfel auch dort zählen, wo man sie nicht sieht", "modes": ["nachbauen", "wieviele", "planschreiben", "nachplan", "welcherplan", "ansichten", "mitn", "koerper", "forscher"], "errorCodes": {"VERDECKT_VERGESSEN": "s2"}, "schritte": [
+    {"id": "s1", "text": "Jeder Würfel liegt auf einem anderen oder auf dem Boden.", "bild": [{"gitter": [3, 3, [[0, 2], [1, 2], [1, 1], [1, 0]], null]}]},
+    {"id": "s2", "text": "Im Bauplan steht für jedes Feld, wie viele Würfel übereinander stehen.", "bild": [{"tab": [["hinten", "1", "0"], ["vorn", "3", "2"]], "hl": []}, {"t": "1 + 3 + 2 = 6"}], "ask": {"q": "Im Feld steht eine 4. Wie viele Würfel sind dort?", "options": [{"label": "4", "ok": true}, {"label": "1"}, {"label": "5"}], "yes": "Ja: ein Turm aus 4.", "no": "Die Zahl ist die Höhe des Turms."}},
+    {"id": "s3", "text": "Von vorn siehst du in jeder Reihe nur den höchsten Turm.", "bild": [{"karten": ["3", "2"], "hl": []}]}
+   ]}
   ]
 }

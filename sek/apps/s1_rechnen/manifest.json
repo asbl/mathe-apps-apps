@@ -56,5 +56,14 @@
     {"id": "brueche", "title": "Ich kann Brüche addieren, subtrahieren, multiplizieren und dividieren.", "modes": ["brueche"], "hefte": {"standard": [], "F": []}},
     {"id": "vergleich", "title": "Ich kann Brüche und Dezimalzahlen der Größe nach vergleichen.", "modes": ["vergleich"], "hefte": {"standard": [], "F": []}},
     {"id": "komma", "title": "Ich kann aus einer bekannten Rechnung das Komma im Ergebnis bestimmen.", "modes": ["komma"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Brüche, Dezimalzahlen und Vorzeichen verstehen", "modes": ["dezimal", "vorrang", "negativ", "brueche", "vergleich", "komma"], "errorCodes": {"RICHTUNG": "s4", "NENNER_VERRECHNET": "s2", "KOMMA": "s3"}, "schritte": [
+    {"id": "s1", "text": "Zum Addieren brauchen Brüche gleich große Teile.", "bild": [{"streifen": [1, 2, "1/2"]}, {"streifen": [1, 3, "1/3"]}]},
+    {"id": "s2", "text": "Teile beide in Sechstel. Dann darf man die Zähler addieren.", "bild": [{"streifen": [3, 6, "3/6"]}, {"streifen": [2, 6, "2/6"]}, {"t": "1/2 + 1/3 = 5/6"}], "ask": {"q": "Warum ist 1/2 + 1/3 nicht 2/5?", "options": [{"label": "weil 5 ungerade ist"}, {"label": "weil man Brüche nie addiert"}, {"label": "2/5 ist kleiner als 1/2 allein", "ok": true}], "yes": "Ja: Dazuzählen kann nicht weniger ergeben.", "no": "Vergleiche 2/5 mit 1/2."}},
+    {"id": "s3", "text": "Dezimalzahlen rechnest du stellengerecht: Komma unter Komma.", "bild": [{"t": "12,90"}, {"t": "− 5,70"}, {"t": "= 7,20", "hl": true}]},
+    {"id": "s4", "text": "Auf der Zahlengeraden geht plus nach rechts, minus nach links.", "bild": [{"strahl": [-12, 2, [-12, -1, 0], [[-12, -1, "+11"]]]}, {"t": "−12 + 11 = −1"}]}
+   ]}
   ]
 }

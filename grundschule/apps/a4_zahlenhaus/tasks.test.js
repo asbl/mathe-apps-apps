@@ -43,7 +43,7 @@ const VERIFY = {
   versteckt(t, level) {
     const d = t.data; house(d.n, level); assert.strictEqual(d.a + d.b, d.n); inRange(d.a, d.n);
     assert.strictEqual(t.solution, d.side === 'rechts' ? d.b : d.a); assert.strictEqual(d.g + t.solution, d.n);
-    assert.ok(t.prompt.includes(String(d.n)) && t.prompt.includes(d.side === 'rechts' ? 'Links sind ' + d.a : 'Rechts sind ' + d.b));
+    assert.ok(t.prompt.includes(String(d.n)) && t.prompt.includes((globalThis.LA.einzahl || String)(d.side === 'rechts' ? 'Links sind ' + d.a + '.' : 'Rechts sind ' + d.b + '.').slice(0, -1)));
     return d.side[0] + t.solution % 4;
   },
   ordnen(t, level, lp) {

@@ -45,5 +45,13 @@
      "hefte": {"standard": ["K2.uhrzeit_und_kalender"], "F": []}},
     {"id": "forschen", "title": "Kalender untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.uhrzeit_und_kalender"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Kalender: Wochen und Tage", "modes": ["ordnen", "gestern", "monate", "datum", "tage", "forscher", "zeitraum"], "errorCodes": {"TAGE_MITGEZAEHLT": "s3"}, "schritte": [
+    {"id": "s1", "text": "Eine Woche hat 7 Tage. Danach beginnt sie von vorn.", "bild": [{"karten": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], "hl": []}]},
+    {"id": "s2", "text": "7 Tage später ist derselbe Wochentag. Im Kalender ist das ein Feld tiefer.", "bild": [{"tab": [["Mo", "Di", "Mi"], ["3", "4", "5"], ["10", "11", "12"]], "hl": [[1, 0], [2, 0]]}], "ask": {"q": "Heute ist Freitag. Welcher Tag ist in 7 Tagen?", "options": [{"label": "Samstag"}, {"label": "Donnerstag"}, {"label": "Freitag", "ok": true}], "yes": "Ja: eine ganze Woche.", "no": "Zähle 7 Tage weiter."}},
+    {"id": "s3", "text": "„Wie viele Tage bis …?“ Den heutigen Tag zählst du nicht mit.", "bild": [{"t": "Mo → Do: 3 Tage"}]}
+   ]}
   ]
 }

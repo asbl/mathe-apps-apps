@@ -48,5 +48,13 @@
      "hefte": {"standard": ["K2.wiederholung_bis_20", "K3.zahlen_bis_1000", "K3.sachrechnen_und_zahlenraetsel"], "F": []}},
     {"id": "forschen", "title": "Strukturen begründen und systematisch zählen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zauberquadrat und Ziffernkarten", "modes": ["fuellen", "legen", "wenn", "groesste", "ziel", "malkarten", "forscher"], "errorCodes": {"STELLENWERT": "s3", "ZAUBER_SUMME": "s2"}, "schritte": [
+    {"id": "s1", "text": "Im Zauberquadrat hat jede Reihe, Spalte und Diagonale dieselbe Summe.", "bild": [{"tab": [["2", "7", "6"], ["9", "5", "1"], ["4", "3", "8"]], "hl": []}]},
+    {"id": "s2", "text": "Suche eine Linie mit nur einer Lücke. Dort kannst du rechnen.", "bild": [{"tab": [["2", "?", "6"], ["9", "5", "1"], ["4", "3", "8"]], "hl": [[0, 1]]}], "ask": {"q": "Die Zauberzahl ist 15. In einer Reihe stehen 2 und 6. Was fehlt?", "options": [{"label": "23"}, {"label": "7", "ok": true}, {"label": "8"}], "yes": "Ja: 15 − 8 = 7.", "no": "Ziehe die beiden Zahlen von 15 ab."}},
+    {"id": "s3", "text": "Für die größte Zahl legst du die größte Ziffer ganz nach links.", "bild": [{"karten": ["7", "5", "3"], "hl": [0]}]}
+   ]}
   ]
 }

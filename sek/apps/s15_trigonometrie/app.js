@@ -85,7 +85,7 @@
       const promptKey = paar[0] === 'a' && paar[1] === 'c' ? 'vh.p' : paar[0] === 'b' ? 'vh.p2' : 'vh.p3';
       const quot = paar[0] + '\u00a0:\u00a0' + paar[1];
       const v = { za: a, zb: b, a: DEZ(a), b: DEZ(b), c: DEZ(c), gk: DEZ(a), ak: DEZ(b), hyp: DEZ(c),
-                  quot, Loesung: T('s15.' + loesung) + ' α', was: VERHAELTNIS[loesung] };
+                  quot, Loesung: T('s15.' + loesung), was: VERHAELTNIS[loesung] };
       const choices = ['sin', 'cos', 'tan'].map(f => ({ value: f, label: T('s15.' + f) }));
       return { key: 'vh' + paar.join('') + a + 'x' + b, prompt: T(promptKey, v), data: Object.assign({ paar, loesung }, v),
         answerType: 'choice', choices, solution: loesung,

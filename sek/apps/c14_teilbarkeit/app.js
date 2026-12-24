@@ -32,7 +32,8 @@
   function teilt(level, lp, rng) {
     const max = level === 1 ? 60 : 200;
     let a, b;
-    do { a = rng.int(2, level === 1 ? 9 : 15); b = rng.chance(0.5) ? a * rng.int(2, Math.floor(max / a)) : rng.int(a + 1, max); } while (b <= a);
+    const soll = rng.chance(0.5);      // Ja und Nein gleich oft, sonst lohnt sich Raten
+    do { a = rng.int(2, level === 1 ? 9 : 15); b = soll ? a * rng.int(2, Math.floor(max / a)) : rng.int(a + 1, max); } while (b <= a || (b % a === 0) !== soll);
     const ja = b % a === 0, q = Math.floor(b / a), r = b % a;
     const phrase = rng.chance(0.5);
     const term = phrase ? 'Ist ' + fmt(a) + ' ein Teiler von ' + fmt(b) + '?' : 'Ist ' + fmt(b) + ' durch ' + fmt(a) + ' teilbar?';
@@ -62,8 +63,12 @@
   /* ---------- 4 Teilbarkeitsregeln ---------- */
   function regeln(level, lp, rng) {
     const d = rng.pick(level === 1 ? [2, 5, 10] : [3, 4, 6, 9]);
-    const base = level === 1 ? rng.int(12, 998) : rng.int(112, 9999);
-    const n = d === 10 ? base * (rng.chance(0.5) ? 10 : 1) + (rng.chance(0.5) ? 0 : rng.int(1, 9)) : base;
+    const soll = rng.chance(0.5);
+    let n;
+    do {
+      const base = level === 1 ? rng.int(12, 998) : rng.int(112, 9999);
+      n = d === 10 ? base * (rng.chance(0.5) ? 10 : 1) + (rng.chance(0.5) ? 0 : rng.int(1, 9)) : base;
+    } while ((n % d === 0) !== soll);
     const ja = n % d === 0;
     const qs = quersumme(n);
     const last = n % 10, last2 = n % 100;

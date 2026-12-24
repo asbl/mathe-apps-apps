@@ -62,5 +62,13 @@
      "hefte": {"standard": ["K2.uhrzeiten", "K2.uhrzeit_und_kalender", "K3.uhrzeiten_h_min_s", "K3.zeitspannen_und_fahrplaene"], "F": ["K3.uhrzeiten_h_min_s"]}},
     {"id": "forschen", "title": "Zeiger und Fahrpläne untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.zeitspannen_und_fahrplaene"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Die Uhr lesen", "modes": ["stellen", "lesen", "zuordnen", "vornach", "spaeter", "spanne", "fahrplan", "tag", "forscher", "nacht", "umsteigen", "zeitumrechnen"], "errorCodes": {"HALB_FALSCH": "s2"}, "schritte": [
+    {"id": "s1", "text": "Der kurze Zeiger zeigt die Stunde. Der lange zeigt die Minuten.", "bild": [{"uhr": [3, 0]}, {"t": "3 Uhr"}]},
+    {"id": "s2", "text": "Geht der lange Zeiger halb herum, ist es halb vier. Der kurze steht dann zwischen 3 und 4.", "bild": [{"uhr": [3, 30]}, {"t": "3:30 Uhr = halb vier"}], "ask": {"q": "Wie spät ist „halb drei“?", "options": [{"label": "3:00 Uhr"}, {"label": "2:30 Uhr", "ok": true}, {"label": "3:30 Uhr"}], "yes": "Ja: eine halbe Stunde vor 3.", "no": "Halb drei heißt: halb auf dem Weg zur 3."}},
+    {"id": "s3", "text": "Jede große Zahl sind für den langen Zeiger 5 Minuten.", "bild": [{"uhr": [7, 15]}, {"t": "7:15 Uhr"}]}
+   ]}
   ]
 }

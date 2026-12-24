@@ -56,5 +56,13 @@
      "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}},
     {"id": "forschen", "title": "Zerlegungen in gleiche Gruppen untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Mal heißt: gleich große Gruppen", "modes": ["gleich", "gruppen", "bild", "legen", "passt", "geschichte", "tausch", "forscher"], "errorCodes": {"ADDIERT_FAKTOREN": "s2", "FAKTOR_ROLLE": "s3"}, "schritte": [
+    {"id": "s1", "text": "3 Teller mit je 4 Äpfeln. Jede Gruppe ist gleich groß.", "bild": [{"pkt": [3, 4, null]}]},
+    {"id": "s2", "text": "Du kannst plus rechnen: 4 + 4 + 4. Kurz heißt das 3 mal 4.", "bild": [{"pkt": [3, 4, null]}, {"t": "4 + 4 + 4 = 3 · 4 = 12"}], "ask": {"q": "Was passt zu 5 + 5?", "options": [{"label": "5 mal 5"}, {"label": "5 mal 2 und 5"}, {"label": "2 mal 5", "ok": true}], "yes": "Ja: 2 Gruppen mit je 5.", "no": "Zähle: Wie oft steht die 5 da?"}},
+    {"id": "s3", "text": "Die erste Zahl zählt die Gruppen, die zweite sagt, wie viele in einer sind.", "bild": [{"karten": ["3 Gruppen", "je 4"], "hl": []}]}
+   ]}
   ]
 }

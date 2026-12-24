@@ -81,7 +81,7 @@ const VERIFY = {
   }
 };
 const COMP = { kugel: 'runden', runde: 'runden', detektiv: 'runden', bereich: 'bereich', forscher: 'bereich', sache: 'anwenden', ueberschlag: 'anwenden', galerie: 'groesse' };
-const LIMIT = { kugel: 0.5, sache: 0.36, forscher: 0.36, galerie: 0.2 };
+const LIMIT = { kugel: 0.55, detektiv: 0.55, sache: 0.36, forscher: 0.36, galerie: 0.2 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {

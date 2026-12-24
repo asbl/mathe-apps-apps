@@ -50,5 +50,13 @@
      "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"]}},
     {"id": "forschen", "title": "Aufgabenfamilien untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.aufgabenfamilien_und_sachaufgaben"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Drei Zahlen, vier Aufgaben", "modes": ["familie", "pfeil", "ergaenzen", "unterschied", "fremd", "geschichte", "freunde", "forscher"], "errorCodes": {"UMKEHR_FALSCH": "s2"}, "schritte": [
+    {"id": "s1", "text": "Aus 3, 4 und 7 entsteht eine Aufgabenfamilie.", "bild": [{"pkt": [1, 7, 3]}]},
+    {"id": "s2", "text": "Plus geht in zwei Reihenfolgen. Minus nimmt einen Teil wieder weg.", "bild": [{"karten": ["3+4=7", "4+3=7", "7−3=4", "7−4=3"], "hl": []}], "ask": {"q": "Welche Aufgabe kehrt 9 + 5 = 14 um?", "options": [{"label": "14 − 5 = 9", "ok": true}, {"label": "14 + 5 = 19"}, {"label": "9 − 5 = 4"}], "yes": "Ja: vom Ganzen wieder wegnehmen.", "no": "Umkehren heißt: zurück zum Anfang."}},
+    {"id": "s3", "text": "Beim Ergänzen suchst du den fehlenden Teil: 4 + ? = 9.", "bild": [{"t": "4 + 5 = 9"}, {"pkt": [1, 9, 4]}]}
+   ]}
   ]
 }

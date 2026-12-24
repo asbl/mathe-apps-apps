@@ -53,5 +53,13 @@
      "hefte": {"standard": ["K2.euro", "K2.geld_und_einkaufen"], "F": ["K2.euro", "K2.geld_und_einkaufen"]}},
     {"id": "forschen", "title": "Möglichkeiten systematisch finden (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K2.euro", "K2.geld_und_einkaufen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Geld: Der Wert zählt, nicht die Anzahl", "modes": ["wieviel", "lege", "tauschen", "reicht", "einkaufen", "rueckgeld", "komma", "schaetzen", "muenze", "forscher"], "errorCodes": {"MUENZE_ANZAHL": "s2", "KOMMA_NULL": "s3"}, "schritte": [
+    {"id": "s1", "text": "Ein 5-Euro-Schein ist so viel wert wie fünf 1-Euro-Münzen.", "bild": [{"karten": ["5 €", "=", "1 €", "1 €", "1 €", "1 €", "1 €"], "hl": []}]},
+    {"id": "s2", "text": "Zähle mit dem größten Stück zuerst: 5, 7, 8.", "bild": [{"karten": ["5 €", "2 €", "1 €"], "hl": []}, {"t": "8 €"}], "ask": {"q": "Was ist mehr wert?", "options": [{"label": "ein 2-€-Stück", "ok": true}, {"label": "drei 50-ct-Stücke"}, {"label": "beides gleich"}], "yes": "Ja: 2 € sind mehr als 150 ct.", "no": "Zähle die Werte, nicht die Stücke."}},
+    {"id": "s3", "text": "100 Cent sind 1 Euro. Nach dem Komma stehen immer zwei Ziffern.", "bild": [{"t": "3,05 € = 3 € 5 ct"}, {"t": "3,50 € = 3 € 50 ct"}]}
+   ]}
   ]
 }

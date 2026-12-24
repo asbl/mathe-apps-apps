@@ -63,5 +63,13 @@
     {"id": "zusammen", "title": "Ich kann Figuren zerlegen oder ergänzen und so berechnen.", "modes": ["zusammen"], "hefte": {"standard": [], "F": []}},
     {"id": "koordinaten", "title": "Ich kann Flächeninhalte im Koordinatensystem bestimmen.", "modes": ["koordinaten"], "hefte": {"standard": [], "F": []}},
     {"id": "koerper", "title": "Ich kann Volumen und Oberfläche von Quadern berechnen, auch rückwärts.", "modes": ["koerper"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Umfang, Fläche, Volumen", "modes": ["rechteck", "dreieck", "zusammen", "koordinaten", "koerper"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Fläche eines Rechtecks: Reihen mal Kästchen je Reihe.", "bild": [{"gitter": [5, 3, [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2], [4, 0], [4, 1], [4, 2]], null]}, {"t": "5 · 3 = 15 cm²"}]},
+    {"id": "s2", "text": "Ein Dreieck ist halb so groß wie das Rechteck mit gleicher Grundseite und Höhe.", "bild": [{"svg": "<rect x=\"20\" y=\"20\" width=\"160\" height=\"80\" fill=\"#fff\" stroke=\"#8a9399\"/><polygon points=\"20,100 180,100 120,20\" fill=\"#e8a33d\" stroke=\"#7a5410\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"100\" stroke=\"#2f3437\" stroke-dasharray=\"5 4\"/>", "box": [200, 120]}], "ask": {"q": "Grundseite 8 cm, Höhe 5 cm: Fläche des Dreiecks?", "options": [{"label": "20 cm²", "ok": true}, {"label": "40 cm²"}, {"label": "13 cm²"}], "yes": "Ja: 8 · 5 : 2.", "no": "Die Hälfte des Rechtecks."}},
+    {"id": "s3", "text": "Volumen eines Quaders: Grundfläche mal Höhe.", "bild": [{"pkt": [3, 4, null]}, {"t": "4 · 3 · 2 = 24 cm³ (2 Schichten)"}]}
+   ]}
   ]
 }

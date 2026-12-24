@@ -60,8 +60,8 @@
 
   "fo.zwei.p": "Die Familie {a}, {a}, {s} hat nur zwei verschiedene Aufgaben. Warum? Wähle die Begründung.",
   "fo.zwei.a": "Die beiden kleinen Zahlen sind gleich. Tauschen ändert nichts.",
-  "fo.zwei.b": "Weil {s} eine gerade Zahl ist.",
-  "fo.zwei.c": "Weil man mit {a} nicht minus rechnen kann.",
+  "fo.zwei.b": "{s} ist gerade, da gibt es nur zwei Aufgaben.",
+  "fo.zwei.c": "Mit zweimal {a} kann man nicht minus rechnen.",
   "fo.zwei.h1": "Schreibe die Tauschaufgabe zu {a} + {a} auf. Was fällt dir auf?",
   "fo.zwei.h2": "{a} + {a} getauscht ist wieder {a} + {a}. Und {s} − {a} = {a} gibt es auch nur einmal.",
   "fo.zwei.ok": "Richtig. Bei gleichen Zahlen sind Aufgabe und Tauschaufgabe dieselbe.",

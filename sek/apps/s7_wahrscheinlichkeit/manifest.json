@@ -48,5 +48,13 @@
     {"id": "gegen", "title": "Ich kann fehlende Wahrscheinlichkeiten bestimmen.", "modes": ["gegen"], "hefte": {"standard": [], "F": []}},
     {"id": "zweimal", "title": "Ich kann bei zwei unabhängigen Schritten die Pfadregeln anwenden.", "modes": ["zweimal"], "hefte": {"standard": [], "F": []}},
     {"id": "ohne", "title": "Ich kann Wahrscheinlichkeiten beim Ziehen ohne Zurücklegen berechnen.", "modes": ["ohne"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Wahrscheinlichkeit als Anteil", "modes": ["einmal", "gegen", "zweimal", "ohne"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Bei gleich wahrscheinlichen Ergebnissen gilt: günstige durch alle.", "bild": [{"karten": ["r", "r", "b", "g", "g", "g"], "hl": [0, 1]}, {"t": "P(rot) = 2/6 = 1/3"}]},
+    {"id": "s2", "text": "Gegenwahrscheinlichkeit: alles zusammen ist 1.", "bild": [{"streifen": [4, 6, "nicht rot: 1 − 1/3 = 2/3"]}], "ask": {"q": "P(Gewinn) = 0,3. Wie groß ist P(kein Gewinn)?", "options": [{"label": "0,3"}, {"label": "1,3"}, {"label": "0,7", "ok": true}], "yes": "Ja: 1 − 0,3.", "no": "Beide zusammen ergeben 1."}},
+    {"id": "s3", "text": "Zweimal ziehen: entlang eines Pfades wird multipliziert, verschiedene Pfade werden addiert.", "bild": [{"t": "P(rot, rot) = 2/6 · 1/5"}, {"t": "ohne Zurücklegen: eine Kugel weniger"}]}
+   ]}
   ]
 }

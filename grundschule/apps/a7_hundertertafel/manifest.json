@@ -54,5 +54,13 @@
      "hefte": {"standard": ["K2.wiederholung_bis_20"], "F": ["K2.wiederholung_bis_20"]}},
     {"id": "forschen", "title": "Tafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Die Hundertertafel: nach rechts 1, nach unten 10", "modes": ["fuellen", "ausschnitt", "puzzle", "pfeile", "raetsel", "muster", "forscher"], "errorCodes": {"ZEILE_SPALTE": "s2"}, "schritte": [
+    {"id": "s1", "text": "In einer Zeile wird jede Zahl nach rechts um 1 größer.", "bild": [{"tab": [["34", "35", "36"]], "hl": []}]},
+    {"id": "s2", "text": "Nach unten wird sie um 10 größer. Die Einerstelle bleibt gleich.", "bild": [{"tab": [["34", "35", "36"], ["44", "45", "46"]], "hl": [[1, 0]]}], "ask": {"q": "Welche Zahl steht unter 58?", "options": [{"label": "68", "ok": true}, {"label": "59"}, {"label": "48"}], "yes": "Ja: 10 mehr.", "no": "Eine Zeile tiefer sind es 10 mehr."}},
+    {"id": "s3", "text": "Am Zeilenende geht es in der nächsten Zeile links weiter: nach 40 kommt 41.", "bild": [{"tab": [["39", "40"], ["49", "50"]], "hl": []}]}
+   ]}
   ]
 }

@@ -47,5 +47,13 @@
      "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": ["K1.rechentabellen_und_einspluseins"]}},
     {"id": "forschen", "title": "Ableitungen in der Tafel untersuchen (Forscher)", "modes": ["netz"],
      "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Kleine Aufgaben helfen", "modes": ["doppel", "helfer", "leiter", "tafel", "muster", "leuchtturm", "netz"], "errorCodes": {"NACHBAR_RICHTUNG": "s2", "ANALOGIE_NICHT": "s3"}, "schritte": [
+    {"id": "s1", "text": "Verdoppeln kannst du gut: 6 + 6 = 12.", "bild": [{"pkt": [2, 6, 6]}]},
+    {"id": "s2", "text": "6 + 7 ist eins mehr als 6 + 6.", "bild": [{"zehner": [6, 7]}, {"t": "6 + 7 = 12 + 1"}], "ask": {"q": "Du weißt 8 + 8 = 16. Was ist 8 + 7?", "options": [{"label": "14"}, {"label": "15", "ok": true}, {"label": "17"}], "yes": "Ja: eins weniger.", "no": "Eine Zahl ist um 1 kleiner geworden."}},
+    {"id": "s3", "text": "Die Einer rechnen immer gleich: 3 + 4 = 7, also auch 13 + 4 = 17.", "bild": [{"t": "3 + 4 = 7"}, {"t": "13 + 4 = 17", "hl": true}]}
+   ]}
   ]
 }

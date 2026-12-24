@@ -50,5 +50,13 @@
      "hefte": {"standard": ["K3.laengen"], "F": []}},
     {"id": "forschen", "title": "Mit Längen forschen (Fermi-Aufgaben)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.laengen"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Messen und umwandeln", "modes": ["messen", "zeichnen", "ordnen", "umwandeln", "schaetzen", "raetsel", "forscher", "vergleich", "komma", "zweischritt"], "errorCodes": {"NULLPUNKT": "s2", "UMWANDLUNG_NULLEN": "s3"}, "schritte": [
+    {"id": "s1", "text": "Lege die 0 des Lineals an den Anfang. Am Ende liest du ab.", "bild": [{"strahl": [0, 10, [0, 2, 4, 6, 8, 10], [[0, 6, "6 cm"]]]}]},
+    {"id": "s2", "text": "Fängst du bei 1 an, musst du 1 abziehen.", "bild": [{"strahl": [0, 10, [0, 1, 7, 10], [[1, 7, "6 cm"]]]}], "ask": {"q": "Ein Strich reicht von 2 bis 9. Wie lang ist er?", "options": [{"label": "7 cm", "ok": true}, {"label": "9 cm"}, {"label": "11 cm"}], "yes": "Ja: 9 − 2.", "no": "Zähle nur den Abschnitt von 2 bis 9."}},
+    {"id": "s3", "text": "1 cm sind 10 mm, 1 m sind 100 cm, 1 km sind 1000 m.", "bild": [{"tab": [["1 cm", "10 mm"], ["1 m", "100 cm"], ["1 km", "1000 m"]], "hl": []}]}
+   ]}
   ]
 }

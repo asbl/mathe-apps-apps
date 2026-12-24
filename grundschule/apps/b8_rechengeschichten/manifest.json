@@ -58,5 +58,13 @@
      "hefte": {"standard": ["K1.umkehraufgabe_und_aufgabenfamilien", "K1.umkehraufgaben_und_unterschied"], "F": ["K1.umkehraufgabe_und_aufgabenfamilien"]}},
     {"id": "forschen", "title": "Rechengeschichten erfinden (Forscher)", "modes": ["erfinder"],
      "hefte": {"standard": ["FK1.rechen_forscher_plus_minus"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Was passiert? Dazu oder weg", "modes": ["passiert", "zeichen", "rueckwaerts", "stellen", "erzaehlen", "zusammen", "mehr", "erfinder"], "errorCodes": {"SCHLUESSELWORT": "s3", "OP_FALSCH": "s2"}, "schritte": [
+    {"id": "s1", "text": "Vorher sind 5 Enten auf dem Teich. 2 schwimmen dazu.", "bild": [{"karten": ["5", "+2", "7"], "hl": []}]},
+    {"id": "s2", "text": "Kommt etwas dazu, rechnest du plus. Geht etwas weg, minus.", "bild": [{"t": "5 + 2 = 7"}, {"t": "7 − 2 = 5"}], "ask": {"q": "Von 8 Vögeln fliegen 3 weg. Welche Aufgabe passt?", "options": [{"label": "3 − 8"}, {"label": "8 − 3", "ok": true}, {"label": "8 + 3"}], "yes": "Ja: Es werden weniger.", "no": "Überlege: Werden es mehr oder weniger?"}},
+    {"id": "s3", "text": "Achtung: Ein Wort wie „mehr“ verrät nicht immer das Zeichen. Stelle dir die Geschichte vor.", "bild": [{"t": "„Wie viele mehr?“ → 7 − 5"}]}
+   ]}
   ]
 }

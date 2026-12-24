@@ -43,5 +43,13 @@
      "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren", "K2.daten_und_zufall", "FK2.alle_moeglichkeiten_zufall"], "F": []}},
     {"id": "forschen", "title": "Anzahlen vorhersagen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall", "FK3.alle_moeglichkeiten_zufall"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Alle Möglichkeiten finden", "modes": ["finde", "ordne", "wieviele", "reihenfolge", "grosszahl", "forscher"], "errorCodes": {"REIHENFOLGE": "s3", "SUMME_STATT_PRODUKT": "s2"}, "schritte": [
+    {"id": "s1", "text": "2 T-Shirts und 3 Hosen. Halte zuerst ein T-Shirt fest.", "bild": [{"karten": ["gelb–blau", "gelb–grau", "gelb–rot"], "hl": []}]},
+    {"id": "s2", "text": "Dann kommt das zweite T-Shirt mit allen Hosen.", "bild": [{"tab": [["", "blau", "grau", "rot"], ["gelb", "✓", "✓", "✓"], ["grün", "✓", "✓", "✓"]], "hl": []}, {"t": "2 · 3 = 6"}], "ask": {"q": "3 T-Shirts und 4 Hosen: Wie viele Kombinationen?", "options": [{"label": "12", "ok": true}, {"label": "7"}, {"label": "4"}], "yes": "Ja: 3 · 4.", "no": "Jedes Shirt passt zu jeder Hose."}},
+    {"id": "s3", "text": "Frage dich: Zählt die Reihenfolge? Schoko unten und Vanille oben ist in der Waffel etwas anderes als umgekehrt.", "bild": [{"karten": ["S | V", "V | S"], "hl": []}]}
+   ]}
   ]
 }

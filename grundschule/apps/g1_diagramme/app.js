@@ -270,7 +270,7 @@
   const NAMES2 = [['Klasse 4a', 'Klasse 4b'], ['Montag', 'Dienstag'], ['Firma A', 'Firma B'], ['Eis Vanille', 'Eis Schoko']];
   const kritisch = {
     generate(level, lp, rng, forceKind) {
-      const kind = forceKind || rng.pick(KR), names = rng.pick(NAMES2);
+      const kind = forceKind || (rng.chance(0.5) ? 'fair' : rng.pick(KR.filter(k => k !== 'fair'))), names = rng.pick(NAMES2);
       let vals, base = 0, ticks, uneven = false, pict = null, claim, ok;
       if (kind === 'abgeschnitten') { const a = 10 * rng.int(8, 12); vals = [a, a + 10 * rng.int(1, 2)]; base = a - 10 * rng.int(1, 2); ticks = [base, base + 10, base + 20, base + 30, base + 40].filter(t => t <= Math.max(...vals) + 10); claim = 'doppelt'; ok = false; }
       else if (kind === 'ungleich') { vals = [rng.pick([20, 30, 40]), rng.pick([60, 80, 100])]; ticks = [0, 10, 20, 50, 100]; uneven = true; claim = 'fast'; ok = false; }

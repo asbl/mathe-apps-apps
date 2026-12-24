@@ -265,7 +265,7 @@
         const opts = truth ? [['a', T('fo.begruende.ja', v)], ['b', 'Nein. ' + T('fo.begruende.x.mal', v)], ['c', 'Nein. ' + T('fo.begruende.x.plus', v)]] : [['a', T('fo.begruende.nein', v)], ['b', 'Ja. ' + T('fo.begruende.x.mal', v)], ['c', 'Nein. ' + T('fo.begruende.x.plus', v)]], order = rng.shuffle(opts);
         return { key: 'begruende' + d + c + truth + order[0][0], kind, prompt: T('fo.begruende.p'), data: { d, c, truth, claim, table: [a(1), a(2), a(3)], story: T('fo.begruende.s', v), vars: v }, answerType: 'choice', solution: 'a', choices: order.map(o => ({ value: o[0], label: o[1] })), hints: [hint(1, 'fo.begruende.h1', v, {}), hint(2, 'fo.begruende.h2', v, {})], meta };
       }
-      const sc = scene(rng, ['links', 'rechts'], 1), ref = obj(sc.items[0].name), right = obj(sc.items.find(it => it.rel === 'rechts').name), name = rng.pick(NAMES), v = { name, dem: ref.dat, A: right.Nom }, order = rng.shuffle(sc.items.slice(1));
+      const sc = scene(rng, ['links', 'rechts'], 1), ref = obj(sc.items[0].name), right = obj(sc.items.find(it => it.rel === 'rechts').name), name = rng.pick(NAMES), v = { name, dem: ref.dat, A: right.Nom.replace(/^D/, 'd') }, order = rng.shuffle(sc.items.slice(1));
       return { key: 'perspektive' + ref.name + right.name + order[0].name + sc.ref[0], kind: 'perspektive', prompt: T('fo.perspektive.p', v), data: { items: sc.items, story: T('fo.perspektive.s', v), vars: v }, answerType: 'choice', solution: right.name, choices: order.map(it => ({ value: it.name, label: it.name })), hints: [hint(1, 'fo.perspektive.h1', v, {}), hint(2, 'fo.perspektive.h2', v, { hl: true })], meta };
     },
     check(task, ans) {

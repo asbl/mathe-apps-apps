@@ -404,7 +404,7 @@
   const PK = Object.keys(PARK);
   const parkettMode = {
     generate(level, lp, rng) {
-      const pool = lp === 'F' ? ['quadrat', 'rechteck', 'dreieck', 'sechseck', 'kreis', 'fuenfeck', 'achteck'] : PK, kind = rng.pick(pool), sol = PARK[kind].tiles ? 'ja' : 'nein', v = { f: T('pk.form.' + kind), w: PARK[kind].winkel };
+      const pool = lp === 'F' ? ['quadrat', 'rechteck', 'dreieck', 'sechseck', 'kreis', 'fuenfeck', 'achteck'] : PK, passt = rng.chance(0.5), kind = rng.pick(pool.filter(k => !!PARK[k].tiles === passt)), sol = passt ? 'ja' : 'nein', v = { f: T('pk.form.' + kind), w: PARK[kind].winkel };
       return { key: 'pk' + kind, kind: sol, prompt: T('pk.p', v), data: { form: kind, vars: v }, answerType: 'choice', solution: sol,
         choices: [{ value: 'ja', label: T('pk.ja') }, { value: 'nein', label: T('pk.nein') }], hints: [hint(1, 'pk.h1', v, {}), hint(2, 'pk.h2.' + sol, v, { show: true })], meta: { ab: 'II', competence: 'parkett' } };
     },

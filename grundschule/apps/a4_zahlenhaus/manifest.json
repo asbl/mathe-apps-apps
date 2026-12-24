@@ -52,5 +52,13 @@
      "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied"], "F": ["K1.umkehraufgaben_und_unterschied"]}},
     {"id": "forschen", "title": "Zerlegungen untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Eine Zahl zerlegen", "modes": ["schuetteln", "haus", "versteckt", "ordnen", "falsch", "blitz", "forscher"], "errorCodes": {"UNVOLLST": "s3", "TEIL_GANZES": "s1"}, "schritte": [
+    {"id": "s1", "text": "5 Plättchen kannst du verschieden aufteilen. Zusammen bleiben es 5.", "bild": [{"zehner": [2, 3]}, {"t": "5 = 2 + 3"}]},
+    {"id": "s2", "text": "Schiebst du 1 Plättchen nach links, wird links 1 mehr und rechts 1 weniger.", "bild": [{"zehner": [3, 2]}, {"t": "5 = 3 + 2"}], "ask": {"q": "5 = 4 + ?", "options": [{"label": "4"}, {"label": "1", "ok": true}, {"label": "9"}], "yes": "Ja: 4 und 1 sind 5.", "no": "Zusammen müssen es 5 bleiben."}},
+    {"id": "s3", "text": "Gehst du der Reihe nach, findest du alle Zerlegungen.", "bild": [{"karten": ["0+5", "1+4", "2+3", "3+2", "4+1", "5+0"], "hl": []}]}
+   ]}
   ]
 }

@@ -54,5 +54,13 @@
      "hefte": {"standard": ["FK3.raum_fuechse"], "F": []}},
     {"id": "formen", "title": "Formen erkennen: Kreis, Dreieck, Viereck; Muster", "modes": ["formen"],
      "hefte": {"standard": ["K1.flaechen_und_muster"], "F": ["K1.flaechen_und_muster"]}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Flächen auslegen und vergleichen", "modes": ["umriss", "wieviele", "groesser", "quadrate", "tangram", "pentomino", "formen", "parkett", "zerschneiden", "forscher"], "errorCodes": {"UMFANG_FLAECHE": "s2"}, "schritte": [
+    {"id": "s1", "text": "Eine Fläche ist so groß wie die Zahl der Kästchen, die hineinpassen.", "bild": [{"gitter": [4, 3, [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]], null]}, {"t": "6 Kästchen"}]},
+    {"id": "s2", "text": "Verschiedene Formen können gleich groß sein.", "bild": [{"gitter": [6, 2, [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], null]}, {"gitter": [3, 2, [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]], null]}], "ask": {"q": "Welche Figur ist größer?", "options": [{"label": "die lange"}, {"label": "die hohe"}, {"label": "beide gleich", "ok": true}], "yes": "Ja: beide 6 Kästchen.", "no": "Zähle die Kästchen."}},
+    {"id": "s3", "text": "Beim Zerschneiden und neu Zusammensetzen bleibt die Fläche gleich.", "bild": [{"svg": "<polygon points=\"40,20 160,20 130,80 10,80\" fill=\"#e8a33d\" stroke=\"#7a5410\"/><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"80\" stroke=\"#2f3437\" stroke-dasharray=\"5 4\"/>", "box": [170, 100]}]}
+   ]}
   ]
 }

@@ -36,5 +36,13 @@
     {"id": "nachbar", "title": "Aus einer Nachbaraufgabe ein Produkt ableiten", "modes": ["nachbar"], "hefte": {"standard": [], "F": []}},
     {"id": "partner", "title": "Partnerzahlen nutzen und geschickt rechnen", "modes": ["partner", "geschickt"], "hefte": {"standard": [], "F": []}},
     {"id": "gesetze", "title": "Rechengesetze erkennen und zum Zusammenfassen nutzen", "modes": ["gesetz", "zusammenfassen"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Geschickt rechnen mit Gesetzen", "modes": ["nachbar", "partner", "geschickt", "gesetz", "zusammenfassen"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Faktoren darf man tauschen und neu klammern. Suche Partner wie 4 · 25 = 100.", "bild": [{"t": "4 · 17 · 25 = (4 · 25) · 17 = 1700"}]},
+    {"id": "s2", "text": "Verteilungsgesetz: Ein Feld lässt sich teilen.", "bild": [{"pkt": [3, 7, 5]}, {"t": "3 · 7 = 3 · 5 + 3 · 2"}], "ask": {"q": "Wie rechnet man 6 · 99 geschickt?", "options": [{"label": "6 · 9 · 9"}, {"label": "6 · 100 − 6", "ok": true}, {"label": "6 · 100 − 1"}], "yes": "Ja: Eine ganze Reihe mit 6 ist zu viel.", "no": "99 ist einer weniger als 100, aber sechsmal."}},
+    {"id": "s3", "text": "Gemeinsame Faktoren kann man zusammenfassen.", "bild": [{"t": "7 · 67 + 7 · 33 = 7 · 100"}]}
+   ]}
   ]
 }

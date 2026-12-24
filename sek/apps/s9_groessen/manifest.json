@@ -65,5 +65,13 @@
     {"id": "flverstehen", "title": "Ich kann mir Flächeneinheiten vorstellen.", "modes": ["flverstehen"], "hefte": {"standard": [], "F": []}},
     {"id": "flumwandeln", "title": "Ich kann Flächeneinheiten umwandeln.", "modes": ["flumwandeln"], "hefte": {"standard": [], "F": []}},
     {"id": "flvergleichen", "title": "Ich kann Flächen mit verschiedenen Einheiten vergleichen.", "modes": ["flvergleichen"], "hefte": {"standard": [], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Einheiten umwandeln und runden", "modes": ["umwandeln", "ergaenzen", "vergleichen", "zeit", "runden"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Bei Längen und Gewichten geht es in 10er-Schritten, bei der Zeit nicht.", "bild": [{"tab": [["1 m", "100 cm"], ["1 kg", "1000 g"], ["1 h", "60 min"]], "hl": [[2, 1]]}]},
+    {"id": "s2", "text": "In die kleinere Einheit wird die Zahl größer.", "bild": [{"t": "2,5 kg = 2500 g"}], "ask": {"q": "1,5 Stunden sind …", "options": [{"label": "105 Minuten"}, {"label": "90 Minuten", "ok": true}, {"label": "150 Minuten"}], "yes": "Ja: 60 + 30.", "no": "Eine Stunde hat 60 Minuten."}},
+    {"id": "s3", "text": "Beim Runden entscheidet die Ziffer rechts neben der Rundungsstelle: ab 5 aufwärts.", "bild": [{"strahl": [190, 200, [190, 195, 197, 200], [[197, 200, "auf"]]]}]}
+   ]}
   ]
 }

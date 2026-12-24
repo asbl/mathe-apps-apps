@@ -56,5 +56,13 @@
      "hefte": {"standard": ["K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"], "F": ["K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"]}},
     {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.rechnen_mit_ueberschreiten"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Rechnen in Sprüngen", "modes": ["strahl", "schritt", "meinweg", "passt", "geschickt", "ergaenzen", "forscher"], "errorCodes": {"RICHTUNG": "s2", "HILFSAUFG_KORREKTUR": "s3"}, "schritte": [
+    {"id": "s1", "text": "47 + 28: Starte bei 47. Springe zuerst die Zehner.", "bild": [{"strahl": [40, 80, [47, 67], [[47, 67, "+20"]]]}]},
+    {"id": "s2", "text": "Dann die Einer: 67 + 8 = 75.", "bild": [{"strahl": [40, 80, [47, 67, 75], [[47, 67, "+20"], [67, 75, "+8"]]]}], "ask": {"q": "Minus heißt: Du springst …", "options": [{"label": "nach rechts"}, {"label": "nach oben"}, {"label": "nach links", "ok": true}], "yes": "Genau, die Zahlen werden kleiner.", "no": "Kleinere Zahlen stehen links."}},
+    {"id": "s3", "text": "Geschickt: 47 + 29 ist fast 47 + 30. Springe 30 und dann 1 zurück.", "bild": [{"karten": ["47", "+30", "77", "−1", "76"], "hl": [4]}, {"t": "47 + 29 = 47 + 30 − 1"}]}
+   ]}
   ]
 }

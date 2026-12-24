@@ -51,5 +51,13 @@
      "hefte": {"standard": ["K1.ziffern_1_bis_5", "K1.ziffern_6_bis_10_und_0", "K1.mengen_und_wuerfelbilder"], "F": ["K1.mengen_und_wuerfelbilder"]}},
     {"id": "forschen", "title": "Ziffernformen untersuchen (Forscher)", "modes": ["raetsel"],
      "hefte": {"standard": ["K1.ziffern_6_bis_10_und_0"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "So schreibst du Ziffern", "modes": ["spuren", "schreiben", "menge", "diktat", "raetsel"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Jede Ziffer hat einen Startpunkt und eine Richtung.", "bild": [{"svg": "<path d=\"M30 30 Q60 0 80 30 Q90 55 30 110 L90 110\" fill=\"none\" stroke=\"#8a9399\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"30\" r=\"8\" fill=\"#2e7d32\"/>", "box": [120, 130]}]},
+    {"id": "s2", "text": "Du fängst beim grünen Punkt an. Oben beginnt fast jede Ziffer.", "bild": [{"t": "1 2 3 4 5 6 7 8 9 0"}], "ask": {"q": "Wo fängst du an?", "options": [{"label": "unten rechts"}, {"label": "irgendwo"}, {"label": "beim grünen Punkt", "ok": true}], "yes": "Genau.", "no": "Der grüne Punkt zeigt den Anfang."}},
+    {"id": "s3", "text": "Die Ziffer sagt, wie viele es sind.", "bild": [{"t": "3", "hl": true}, {"karten": ["●", "●", "●"], "hl": []}]}
+   ]}
   ]
 }

@@ -57,5 +57,13 @@
      "hefte": {"standard": ["K1.zahlen_bis_10_darstellen"], "F": ["K1.zahlen_bis_10_darstellen"]}},
     {"id": "forschen", "title": "Zahleigenschaften erforschen (Forscher)", "modes": ["detektiv"],
      "hefte": {"standard": ["FK1.zahl_detektive"], "F": []}}
+  ],
+  "laufzeit": {"nutzt": {"erklaerung": 2}},
+  "erklaerungen": [
+   {"id": "idee", "title": "Zählen: die letzte Zahl sagt, wie viele", "modes": ["zaehlen", "blitz", "gleich", "vergleich", "bilder", "ergaenzen", "invarianz", "detektiv"], "errorCodes": {}, "schritte": [
+    {"id": "s1", "text": "Tippe jedes Ding genau einmal an und zähle mit.", "bild": [{"karten": ["1", "2", "3", "4"], "hl": []}]},
+    {"id": "s2", "text": "Die letzte Zahl sagt, wie viele es sind.", "bild": [{"karten": ["1", "2", "3", "4"], "hl": [3]}], "ask": {"q": "Ändert sich die Anzahl, wenn du die Dinge weiter auseinander legst?", "options": [{"label": "Ja, es werden weniger"}, {"label": "Nein", "ok": true}, {"label": "Ja, es werden mehr"}], "yes": "Richtig: Kein Ding kommt dazu.", "no": "Zähle noch einmal: Es kommt nichts dazu."}},
+    {"id": "s3", "text": "Würfelbilder erkennst du auf einen Blick, ohne zu zählen.", "bild": [{"pkt": [2, 3, 3]}]}
+   ]}
   ]
 }
