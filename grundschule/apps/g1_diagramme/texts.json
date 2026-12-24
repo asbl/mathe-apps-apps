@@ -110,5 +110,17 @@
   "mi.ok": "Richtig: Gerecht verteilt hat jedes Kind {m} Karten.",
   "res.kritisch.3": "Stark! Dich täuscht kein Diagramm.",
   "res.grosswerte.3": "Stark! Du rundest große Werte sicher.",
-  "res.mittel.3": "Stark! Du verteilst gerecht."
+  "res.mittel.3": "Stark! Du verteilst gerecht.",
+  "ac.p": "Welche Zahlen fehlen an der Achse?",
+  "ac.h1": "Von Linie zu Linie ist der Abstand immer gleich. Wie groß ist er?",
+  "ac.h2": "Die Schritte sind {step}. A = {a}, B = {b}.",
+  "ac.ok": "Richtig. In {step}er-Schritten: A = {a}, B = {b}.",
+  "ze.p": "Stelle die Säulen passend zur Tabelle ein.",
+  "ze.h1": "Von Linie zu Linie sind es {step}.",
+  "ze.h1.half": "Von Linie zu Linie sind es {step}. Die Mitte dazwischen sind {half} mehr.",
+  "ze.ok": "Richtig. Das Diagramm passt zur Tabelle.",
+  "fe5.h2": "Bei „{a}“ steht {x} in der Tabelle. Die Säule zeigt {y}.",
+  "fe5.ok": "Richtig. Bei „{a}“ steht {x} in der Tabelle, die Säule zeigt aber {y}.",
+  "res.achse.3": "Stark! Du beschriftest Achsen sicher.",
+  "res.zeichnen.3": "Stark! Du zeichnest genaue Diagramme."
 }

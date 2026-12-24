@@ -5,7 +5,7 @@
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, shotAll, main, groups } = require('./e2e_lib.js');
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'g1_diagramme.html');
-groups.push(['.round .coach', '.prompt-row'], ['.round .coach', '.numpad'], ['.round .coach', '.choices'], ['.g1-scene', '.g1-cols'], ['.g1-table', '.ch'], ['.g1-story', '.ch'], ['.g1-side', '.ch'], ['.ch', '.g1-stmts'], ['.g1-left', '.g1-right'], ['.g1-table', '.g1-cards']);
+groups.push(['.round .coach', '.prompt-row'], ['.round .coach', '.numpad'], ['.round .coach', '.choices'], ['.g1-scene', '.g1-cols'], ['.g1-table', '.ch'], ['.g1-story', '.ch'], ['.g1-side', '.ch'], ['.ch', '.g1-stmts'], ['.g1-left', '.g1-right'], ['.g1-table', '.g1-cards'], ['.prompt-row', '.slots'], ['.ch', '.entry']);
 
 const task = page => page.evaluate(() => { const t = LA.shell.task; return { key: t.key, kind: t.kind, solution: JSON.parse(JSON.stringify(t.solution)), rep: !!t.rep, data: JSON.parse(JSON.stringify(t.data)), type: t.answerType, hints: t.hints.map(h => h.text), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
 const keys = async (page, n) => { for (const d of String(n)) await page.locator('.np-key', { hasText: new RegExp('^' + d + '$') }).click(); };
@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zählen mit Strichliste', 'Strichliste – Diagramm', 'Diagramm lesen', 'Fehler im Diagramm finden', 'Skalierung wählen', 'Klassen-Umfrage', 'Diagramme kritisch lesen', 'Große Werte runden', 'Gerecht verteilen'], 'Standard: 9 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zählen mit Strichliste', 'Strichliste – Diagramm', 'Diagramm lesen', 'Fehler im Diagramm finden', 'Skalierung wählen', 'Achse beschriften', 'Säulendiagramm zeichnen', 'Klassen-Umfrage', 'Diagramme kritisch lesen', 'Große Werte runden', 'Gerecht verteilen'], 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Diagramm-Fuchs'), 'Fuchs: Diagramm-Fuchs');
@@ -187,6 +187,46 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'mittel');
   await type(page, tk.solution);
   ok((await bub()).startsWith('Richtig') && await page.locator('.g1-col').count() === tk.data.vals.length, 'gerecht verteilt: ' + tk.solution);
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('Klasse 5: Achse beschriften');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  for (const seed of [1, 3, 6]) {
+    await start(page, '?embed=1&profil=S&modus=achse&stufe=5&seed=' + seed);
+    t = await task(page);
+    eq(await page.locator('.g1-miss').allTextContents(), ['A', 'B'], 'zwei Zahlen fehlen');
+    if (full && seed === 1) await shotAll(page, 'k5_achse');
+    await fill(page, t.solution);
+    ok((await bubble(page)).startsWith('Richtig.'), 'Achse: ' + await bubble(page));
+    eq(await page.locator('.g1-miss').count(), 0, 'danach stehen die Zahlen an der Achse');
+  }
+
+  section('Klasse 5: Säulendiagramm zeichnen');
+  for (const seed of [1, 2, 5]) {
+    await start(page, '?embed=1&profil=S&modus=zeichnen&stufe=5&seed=' + seed);
+    t = await task(page);
+    const max = t.data.step * t.data.rows;
+    for (let i = 0; i < t.solution.length; i++) await setBar(page, i, t.solution[i], max);
+    eq((await chv(page)).values, t.solution, 'Säulen durch Antippen eingestellt');
+    if (full && seed === 1) await shotAll(page, 'k5_zeichnen');
+    await done(page);
+    ok((await bubble(page)).startsWith('Richtig.'), 'gezeichnet: ' + await bubble(page));
+  }
+
+  section('Klasse 5: Skalierung und Fehler mit großen Werten');
+  await start(page, '?embed=1&profil=S&modus=skala&stufe=5&seed=2');
+  t = await task(page);
+  eq(await page.locator('.g1-step').count(), 4, 'vier Schrittweiten');
+  await page.locator('.g1-step[data-s="' + t.solution + '"]').click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Skala: ' + await bubble(page));
+  if (full) await shotAll(page, 'k5_skala');
+  await start(page, '?embed=1&profil=S&modus=fehler&stufe=5&seed=2');
+  t = await task(page);
+  if (full) await shotAll(page, 'k5_fehler');
+  await choose(page, t, t.solution);
+  ok((await bubble(page)).includes('in der Tabelle'), 'Fehler gefunden: ' + await bubble(page));
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

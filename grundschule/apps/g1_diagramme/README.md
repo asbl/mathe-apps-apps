@@ -1,6 +1,6 @@
 # G1 Strichliste und Diagramm
 
-Datei: `dist/g1_diagramme.html` · Klassen 1–3 · Komponenten: `chart` (neu), `cover`
+Datei: `dist/g1_diagramme.html` · Klassen 1–3 und 5 · Komponenten: `chart` (neu), `cover`
 
 ## Übungsformen
 
@@ -13,8 +13,12 @@ Datei: `dist/g1_diagramme.html` · Klassen 1–3 · Komponenten: `chart` (neu), 
 | 5 | `skala` Skalierung wählen | 1er-, 2er-, 5er- oder 10er-Schritte so wählen, dass alles auf 10 Linien passt | 3 | alle |
 | 6 | `umfrage` Klassen-Umfrage 👥 | Thema wählen, abstimmen; Strichliste und Diagramm wachsen mit | – | alle |
 | 7 | `forscher` Diagramm-Fuchs 🦊 | Begründe „gleiche Daten, verschiedene Achsen“ · Finde alle Diagramme zur Tabelle · fehlende Säule · doppelt so viele · Finde alle passenden Sätze | 3 | Fuchs |
+| 8 | `achse` Achse beschriften | zwei fehlende Zahlen an der Achse eintragen | 5 | alle |
+| 9 | `zeichnen` Säulendiagramm zeichnen | Säulen zur Tabelle einstellen, auch zwischen zwei Linien | 5 | alle |
 
 Stufen (`stufe=`): 1 Strichliste und Kästchendiagramm · 2 Säulendiagramm mit 2er- und 5er-Schritten · 3 Skalen wählen, 10er-Schritte. · 4 große Werte, Runden, gerecht verteilen (neu, Kl. 4). Neu: `kritisch` Diagramme kritisch lesen (abgeschnittene Achse, ungleiche Schritte, Bildsymbole mit falscher Größe, ein ehrliches Diagramm als Vergleich; Stufen 3, 4), `grosswerte` große Werte runden, `mittel` gerecht verteilen (Mittelwert informell). Neue Fehlercodes `DIAGRAMM_TAEUSCHT`, `RUNDEN_ABGESCHNITTEN`, `MITTEL_SUMME`.
+
+Stufe 5 (Klasse 5, Diagramme zeichnen): `achse`, `zeichnen` sowie `skala` und `fehler` mit Werten bis 2000.
 
 ## Diagramm und Strichliste (`LA.Chart`)
 
@@ -34,6 +38,7 @@ Stufen (`stufe=`): 1 Strichliste und Kästchendiagramm · 2 Säulendiagramm mit 
 
 Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
 
+- `ZWISCHENWERT` (Stufe 5): Wert zwischen zwei Linien auf eine Linie gesetzt.
 - `EINS_DANEBEN`: um 1 verzählt oder eine Säule einen Schritt daneben.
 - `SKALA_SCHRITT`: Linien gezählt statt die Zahlen an der Achse gelesen (Säule doppelt so hoch gezeichnet, Wert geteilt abgelesen).
 

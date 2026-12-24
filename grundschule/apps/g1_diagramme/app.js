@@ -1,5 +1,6 @@
 /* G1 Strichliste und Diagramm – App-Karte G1 in LERNAPPS.md.
    Übungsformen: zaehlen · uebertragen · lesen · fehler · skala · umfrage (frei) · forscher
+   Klasse 5 (Stufe 5, Diagramme zeichnen): achse · zeichnen; skala und fehler mit großen Werten
    Summen und Differenzen werden immer aus den Daten berechnet, nie hinterlegt. */
 (function (g) {
   'use strict';
@@ -17,6 +18,12 @@
   const listOf = (cats, values) => cats.map((c, i) => c.name + ' ' + values[i]).join(', ');
   /** n verschiedene Werte (Vielfache von mult) zwischen lo und hi; distinct: alle verschieden */
   const vals = (rng, n, lo, hi, mult, distinct) => { for (;;) { const v = Array.from({ length: n }, () => rng.int(Math.ceil(lo / mult), Math.floor(hi / mult)) * mult); if (!distinct || new Set(v).size === n) return v; } };
+
+  /* Klasse 5 (Stufe 5): Themen mit großen Werten */
+  const BIG = [['Kinder an den Schulen', ['Nordschule', 'Südschule', 'Parkschule', 'Talschule', 'Bergschule']], ['Spendenlauf in Euro', ['5a', '5b', '5c', '5d', '6a']], ['Altpapier in Kilogramm', ['5a', '5b', '5c', '6a', '6b']], ['Besuche der Bücherei', ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag']]];
+  const bigTopic = (rng, n) => { const t = rng.pick(BIG), names = rng.shuffle(t[1]).slice(0, n); return { title: t[0], cats: names.map((name, i) => ({ name, color: COLORS[i] })) }; };
+  const BIGSTEPS = { F: [2, 5, 10, 50], S: [5, 10, 20, 50, 100], Fuchs: [10, 20, 50, 100, 200] };
+  const ROWS5 = 8;
 
   let cur = null;
   function mount(stage, ctx) {
@@ -118,13 +125,13 @@
   /* 4  Fehler im Diagramm finden (AB II) */
   const fehler = {
     generate(level, lp, rng) {
-      const n = lp === 'F' ? 3 : 4, tp = topic(rng, n), step = lp === 'F' ? (level === 2 ? 1 : 2) : level === 2 ? 2 : 5, rows = 10, values = vals(rng, n, step, rows * step, step, false);
-      for (;;) { const i = rng.int(0, n - 1), y = values[i] + rng.pick([-2, -1, 1, 2]) * step; if (y < 0 || y > rows * step) continue; const shown = values.slice(); shown[i] = y; const v = { a: tp.cats[i].name, x: values[i], y }; return { key: 'fe' + step + tp.cats.map(c => c.name[0]).join('') + values.join('.') + ':' + i + y, prompt: T('fe.p'), data: { title: tp.title, cats: tp.cats, values, shown, step, rows, i, vars: v }, answerType: 'choice', solution: tp.cats[i].name, choices: tp.cats.map(c => ({ value: c.name, label: c.name })), hints: [hint(1, 'fe.h1', v, {}), hint(2, 'fe.h2', v, { wrong: i })], meta: { ab: 'II', competence: 'lesen' } }; }
+      const big = level === 5, n = lp === 'F' ? 3 : 4, tp = big ? bigTopic(rng, n) : topic(rng, n), step = big ? rng.pick(lp === 'F' ? [10, 50] : [10, 50, 100]) : lp === 'F' ? (level === 2 ? 1 : 2) : level === 2 ? 2 : 5, rows = 10, values = vals(rng, n, step, rows * step, step, false);
+      for (;;) { const i = rng.int(0, n - 1), y = values[i] + rng.pick([-2, -1, 1, 2]) * step; if (y < 0 || y > rows * step) continue; const shown = values.slice(); shown[i] = y; const v = { a: tp.cats[i].name, x: values[i], y }; return { key: 'fe' + step + tp.cats.map(c => c.name[0]).join('') + values.join('.') + ':' + i + y, prompt: T('fe.p'), data: { title: tp.title, cats: tp.cats, values, shown, step, rows, i, big, vars: v }, answerType: 'choice', solution: tp.cats[i].name, choices: tp.cats.map(c => ({ value: c.name, label: c.name })), hints: [hint(1, 'fe.h1', v, {}), hint(2, big ? 'fe5.h2' : 'fe.h2', v, { wrong: i })], meta: { ab: 'II', competence: 'lesen' } }; }
     },
     check(task, ans) { return res(ans === task.solution); },
     solve: task => task.solution,
     label: task => 'Fehler im Diagramm: ' + task.data.vars.a + ' (' + task.data.vars.x + ', Säule zeigt ' + task.data.vars.y + ')',
-    praise: task => T('fe.ok', task.data.vars),
+    praise: task => T(task.data.big ? 'fe5.ok' : 'fe.ok', task.data.vars),
     render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.wrap.classList.add('g1-two'); cur.wrap.append(table(d.cats, d.values, { nums: true, flat: true })); chart({ cats: d.cats, values: d.shown, step: d.step, rows: d.rows, box: d.step === 1, title: d.title, interactive: false }); },
     applyHint(hi) { const a = hi.action || {}; if (a.wrong != null) cur.ch.highlight(-1, a.wrong); },
     resultText: resultText('fehler')
@@ -133,12 +140,13 @@
   /* 5  Skalierung wählen (AB II): Achse mit 10 Linien */
   const skala = {
     generate(level, lp, rng) {
-      const s = rng.pick(lp === 'F' ? [2, 5, 10] : [1, 2, 5, 10]), prev = { 1: 0, 2: 1, 5: 2, 10: 5 }[s], mult = lp === 'Fuchs' ? 1 : s, n = lp === 'F' ? 3 : 4, tp = topic(rng, n);
+      const big = level === 5, steps = big ? [10, 50, 100, 200] : CH.STEPS;
+      const s = rng.pick(big ? (lp === 'F' ? [10, 50, 100] : steps) : lp === 'F' ? [2, 5, 10] : [1, 2, 5, 10]), prev = big ? { 10: 5, 50: 10, 100: 50, 200: 100 }[s] : { 1: 0, 2: 1, 5: 2, 10: 5 }[s], mult = big ? (lp === 'F' ? s : s / 2) : lp === 'Fuchs' ? 1 : s, n = lp === 'F' ? 3 : 4, tp = big ? bigTopic(rng, n) : topic(rng, n);
       for (;;) {
         const values = vals(rng, n, Math.max(mult, s * 2), s * 10, mult, false), m = Math.max(...values);
         if (m <= prev * 10) continue;
-        const start = rng.pick(CH.STEPS.filter(x => x !== s)), v = { s, m, top: s * 10 };
-        return { key: 'sk' + s + tp.cats.map(c => c.name[0]).join('') + values.join('.') + start, prompt: T('sk.p'), data: { title: tp.title, cats: tp.cats, values, start, max: m, vars: v }, answerType: 'component', solution: s, hints: [hint(1, 'sk.h1', v, {}), hint(2, 'sk.h2', v, { show: true })], meta: { ab: 'II', competence: 'darstellen' } };
+        const start = rng.pick(steps.filter(x => x !== s)), v = { s, m, top: s * 10 };
+        return { key: 'sk' + s + tp.cats.map(c => c.name[0]).join('') + values.join('.') + start, prompt: T('sk.p'), data: { title: tp.title, cats: tp.cats, values, start, max: m, steps, vars: v }, answerType: 'component', solution: s, hints: [hint(1, 'sk.h1', v, {}), hint(2, 'sk.h2', v, { show: true })], meta: { ab: 'II', competence: 'darstellen' } };
       }
     },
     check(task, ans) { return res(ans === task.solution); },
@@ -148,7 +156,7 @@
     praise: task => T('sk.ok', task.data.vars),
     render(stage, task, ctx) {
       const d = task.data; mount(stage, ctx); cur.step = d.start; cur.wrap.classList.add('g1-two');
-      const c = chart({ cats: d.cats, values: d.values, step: d.start, rows: 10, title: d.title, interactive: false }), btns = CH.STEPS.map(s => h('button', { type: 'button', class: 'btn g1-step', 'aria-pressed': String(s === cur.step), 'data-s': String(s), text: T('sk.step', { s }), onclick: () => { if (cur.locked) return; cur.setStep(s); } }));
+      const c = chart({ cats: d.cats, values: d.values, step: d.start, rows: 10, title: d.title, interactive: false }), btns = d.steps.map(s => h('button', { type: 'button', class: 'btn g1-step', 'aria-pressed': String(s === cur.step), 'data-s': String(s), text: T('sk.step', { s }), onclick: () => { if (cur.locked) return; cur.setStep(s); } }));
       cur.setStep = s => { cur.step = s; c.setState({ step: s }); btns.forEach(b => { const on = Number(b.getAttribute('data-s')) === s; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-sel', on); }); LA.app.step = s; };
       cur.wrap.append(h('div', { class: 'g1-side' }, table(d.cats, d.values, { nums: true, flat: true }), h('div', { class: 'g1-steps', role: 'group' }, btns))); cur.setStep(d.start);
     },
@@ -326,5 +334,67 @@
     resultText: resultText('mittel')
   };
 
-  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher, kritisch, grosswerte, mittel }, TOPICS };
+  /* Achse beschriften (Klasse 5): zwei Zahlen an der Achse fehlen */
+  const achse = {
+    generate(level, lp, rng) {
+      const step = rng.pick(BIGSTEPS[lp]), tp = bigTopic(rng, 3), values = vals(rng, 3, step * 2, step * ROWS5, step, true);
+      const free = Array.from({ length: ROWS5 }, (_, i) => i + 1).filter(i => lp !== 'F' || i > 1), [p, q] = rng.shuffle(free).slice(0, 2).sort((a, b) => a - b);
+      const v = { step, a: p * step, b: q * step, p, q };
+      const rows = Object.assign([['A', '=', '_'], ['B', '=', '_']], { maxLen: 4 });
+      return { key: 'ac' + step + ':' + p + q + values.join('.') + tp.cats.map(c => c.name).join(''), kind: 's' + step, prompt: T('ac.p'), data: { title: tp.title, cats: tp.cats, values, step, rows: ROWS5, miss: [p, q], inputRows: rows, vars: v }, answerType: 'slots', solution: [p * step, q * step],
+        hints: [hint(1, 'ac.h1', v, {}), hint(2, 'ac.h2', v, {})], meta: { ab: 'I', competence: 'darstellen' } };
+    },
+    check(task, ans) {
+      if (same(ans, task.solution)) return res(true);
+      const d = task.data;
+      return res(false, ans.some((x, i) => x !== task.solution[i] && (x === d.miss[i] || x === task.solution[i] - d.step + 1)) ? 'SKALA_SCHRITT' : undefined);
+    },
+    brief: ans => 'A = ' + ans[0] + ', B = ' + ans[1],
+    solve: task => task.solution.slice(),
+    label: task => 'Achse beschriften (' + task.data.step + 'er-Schritte)',
+    praise: task => T('ac.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const c = chart({ cats: d.cats, values: d.values, step: d.step, rows: d.rows, title: d.title, interactive: false });
+      const ticks = c.wrap.querySelectorAll('.ch-tick');
+      cur.letters = show => d.miss.forEach((i, k) => { ticks[i].textContent = show ? String(i * d.step) : 'AB'[k]; ticks[i].classList.toggle('g1-miss', !show); });
+      cur.letters(false);
+    },
+    input(entry, task, submit) {
+      const api = LA.inputs.slots(entry, 2, r => submit(r.flat()), null, task.data.inputRows), sol = api.solution;
+      api.solution = t => sol(t.solution.map(x => [x]));
+      return api;
+    },
+    afterOk() { cur.letters(true); },
+    resultText: resultText('achse')
+  };
+
+  /* Säulendiagramm zeichnen (Klasse 5): Säulen zur Tabelle einstellen, auch zwischen zwei Linien */
+  const zeichnen = {
+    generate(level, lp, rng) {
+      const step = rng.pick(BIGSTEPS[lp]), snap = lp !== 'F' && step % 2 === 0 ? step / 2 : step, n = lp === 'F' ? 3 : 4, tp = bigTopic(rng, n);
+      let values;
+      do values = vals(rng, n, step, step * ROWS5, snap, true); while (snap !== step && !values.some(x => x % step !== 0));      // mindestens ein Wert zwischen zwei Linien
+      const v = { list: listOf(tp.cats, values), step, half: snap };
+      return { key: 'ze' + step + values.join('.') + tp.cats.map(c => c.name).join(''), kind: 's' + step, prompt: T('ze.p'), data: { title: tp.title, cats: tp.cats, values, step, snap, rows: ROWS5, vars: v }, answerType: 'component', solution: values,
+        hints: [hint(1, snap === step ? 'ze.h1' : 'ze.h1.half', v, {}), hint(2, 'ue.h2', v, { show: true })], meta: { ab: 'II', competence: 'darstellen' } };
+    },
+    check(task, ans) {
+      const d = task.data, s = d.values;
+      if (same(ans, s)) return res(true);
+      const wrong = ans.map((x, i) => i).filter(i => ans[i] !== s[i]);
+      if (wrong.every(i => s[i] % d.step !== 0 && ans[i] % d.step === 0 && Math.abs(ans[i] - s[i]) === d.snap)) return res(false, 'ZWISCHENWERT');
+      return res(false, wrong.length === 1 && Math.abs(ans[wrong[0]] - s[wrong[0]]) === d.snap ? 'EINS_DANEBEN' : undefined);
+    },
+    brief: (ans, task) => listOf(task.data.cats, ans),
+    solve: task => task.solution.slice(),
+    label: task => 'Säulendiagramm zeichnen (' + task.data.step + 'er-Schritte): ' + task.data.vars.list,
+    praise: task => T('ze.ok', task.data.vars),
+    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.wrap.classList.add('g1-two'); cur.wrap.append(table(d.cats, d.values, { nums: true })); chart({ cats: d.cats, step: d.step, rows: d.rows, edit: true, snap: d.snap, title: d.title }); },
+    input: (entry, task, submit) => doneInput(entry, submit, () => cur.ch.getValue().values),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.locked = true; cur.ch.setInteractive(false); cur.ch.animateSolution([{ values: task.solution }]); } },
+    resultText: resultText('zeichnen')
+  };
+
+  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher, kritisch, grosswerte, mittel, achse, zeichnen }, TOPICS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
