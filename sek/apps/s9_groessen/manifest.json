@@ -19,7 +19,10 @@
     {"id": "ergaenzen", "title": "Größen ergänzen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "vergleichen", "title": "Größen vergleichen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zeit", "title": "Zeitspannen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "runden", "title": "Runden", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+    {"id": "runden", "title": "Runden", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "flverstehen", "title": "Flächen verstehen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "flumwandeln", "title": "Flächen umwandeln", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "flvergleichen", "title": "Flächen vergleichen", "phase": 2, "ab": "I", "klassen": [5, 6, 7, 8], "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "leicht"},
@@ -44,13 +47,23 @@
     "ABGESCHNITTEN": "abgeschnitten statt gerundet",
     "IMMER_AUF": "aufgerundet statt abgerundet",
     "FALSCHE_STELLE": "auf die falsche Stelle gerundet",
-    "NULLEN_FEHLEN": "Nullen nach dem Runden weggelassen"
+    "NULLEN_FEHLEN": "Nullen nach dem Runden weggelassen",
+    "REIHE_ALS_EINS": "volle Zehnerreihe als eins gezählt",
+    "WEISS_GEZAEHLT": "ungefärbte Kästchen gezählt",
+    "EINHEIT_WAHL": "unpassende Flächeneinheit gewählt",
+    "SEITE_NICHT_UMGERECHNET": "Seiten mit verschiedenen Einheiten multipliziert",
+    "UMFANG": "Umfang statt Fläche",
+    "FLAECHE_FAKTOR": "Flächen mit 10 oder 1000 statt 100 umgerechnet",
+    "EIN_SCHRITT": "nur einen von zwei Umrechnungsschritten"
   },
   "competences": [
     {"id": "umwandeln", "title": "Ich kann Längen, Massen und Zeiten in andere Einheiten umwandeln.", "modes": ["umwandeln"], "hefte": {"standard": [], "F": []}},
     {"id": "ergaenzen", "title": "Ich kann Größen auf eine Zielgröße ergänzen.", "modes": ["ergaenzen"], "hefte": {"standard": [], "F": []}},
     {"id": "vergleichen", "title": "Ich kann Größen mit verschiedenen Einheiten vergleichen.", "modes": ["vergleichen"], "hefte": {"standard": [], "F": []}},
     {"id": "zeit", "title": "Ich kann mit Uhrzeiten und Zeitspannen rechnen.", "modes": ["zeit"], "hefte": {"standard": [], "F": []}},
-    {"id": "runden", "title": "Ich kann Zahlen auf eine angegebene Stelle runden.", "modes": ["runden"], "hefte": {"standard": [], "F": []}}
+    {"id": "runden", "title": "Ich kann Zahlen auf eine angegebene Stelle runden.", "modes": ["runden"], "hefte": {"standard": [], "F": []}},
+    {"id": "flverstehen", "title": "Ich kann mir Flächeneinheiten vorstellen.", "modes": ["flverstehen"], "hefte": {"standard": [], "F": []}},
+    {"id": "flumwandeln", "title": "Ich kann Flächeneinheiten umwandeln.", "modes": ["flumwandeln"], "hefte": {"standard": [], "F": []}},
+    {"id": "flvergleichen", "title": "Ich kann Flächen mit verschiedenen Einheiten vergleichen.", "modes": ["flvergleichen"], "hefte": {"standard": [], "F": []}}
   ]
 }
