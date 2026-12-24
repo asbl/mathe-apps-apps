@@ -20,6 +20,24 @@
 .entry .slot-row{ flex-wrap:wrap; justify-content:center; }
 .entry .slot-op{ font-size:1.35rem; }
 
+/* Klasse 5: Bildkarten, Zahlenstrahl, Punktefeld */
+.c1-cards{ display:grid; grid-template-columns:1fr 1fr; gap:.55rem; width:min(100%, 48rem); }
+.c1-card{ display:flex; align-items:center; justify-content:center; min-height:5.5rem; padding:.55rem; border:.16rem solid var(--line); border-radius:.8rem; background:#fff; font:inherit; font-size:1.05rem; line-height:1.35; text-align:left; color:var(--ink); cursor:pointer; }
+.c1-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .15rem var(--accent-d); }
+.c1-card .c1-svg{ width:100%; height:auto; max-height:22vh; }
+.c1-card .c1-num{ font-size:21px; }
+.c1-line{ width:100%; max-width:40rem; }
+.c1-line .c1-svg{ width:100%; height:auto; }
+.c1-field{ width:100%; display:flex; justify-content:center; }
+.c1-field .c1-svg{ width:auto; height:min(40vh, 15rem); max-width:100%; }
+.c1-dot{ fill:#3f72af; }
+.c1-dot.is-new{ fill:#2e9a4a; }
+.c1-dot.is-gone{ fill:#fff; stroke:#ae2f2b; stroke-width:2; }
+.c1-ring{ fill:none; stroke:#5d6165; stroke-width:2; }
+.c1-axis{ stroke:var(--ink); stroke-width:1.2; }
+.c1-arc{ fill:none; stroke:#3f72af; stroke-width:2.5; }
+.c1-num{ font-size:13px; text-anchor:middle; fill:var(--ink); }
+
 /* Markt-Spiel */
 .tool-box.c1-market{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.6rem; padding:.6rem; }
 .c1-row{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.6rem; align-items:start; }

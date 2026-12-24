@@ -1,5 +1,6 @@
 /* C1 Malaufgaben verstehen – App-Karte C1 in LERNAPPS.md.
-   Übungsformen: gleich · gruppen · bild · legen · passt · geschichte · tausch · markt (zu zweit) · forscher */
+   Übungsformen: gleich · gruppen · bild · legen · passt · geschichte · tausch · markt (zu zweit) · forscher
+   Klasse 5 (Stufen 5/6): bilder · sprung · aendern · term · welche */
 (function (g) {
   'use strict';
   const LA = g.LA, GR = LA.Groups;
@@ -12,7 +13,7 @@
   /* Einstellung der Lehrkraft: Malzeichen eingeführt? Vorher steht überall „mal“ (auch auf der Stufe „Malzeichen“). */
   let forced = null;                                        // nur für Tests
   const point = () => (forced != null ? forced : !!(LA.profiles && LA.profiles.settings && LA.profiles.settings.app && LA.profiles.settings.app.malzeichen));
-  const style = level => (level >= 3 && point() ? 'punkt' : 'mal');
+  const style = level => (level >= 5 || (level >= 3 && point()) ? 'punkt' : 'mal');      // Stufen 5/6 (Klasse 5): immer Malpunkt
   const word = level => (style(level) === 'punkt' ? '·' : 'mal');
   const mal = (k, n, level) => GR.term(k, n, style(level));
   const plus = (k, n) => GR.term(k, n, 'plus');
@@ -255,6 +256,192 @@
   };
 
   /* =====================================================================================================
+     Klasse 5 (Stufen 5 und 6): Bilder, Sprünge, Veränderungen und Sachsituationen
+     ===================================================================================================== */
+  const NS = 'http://www.w3.org/2000/svg';
+  /** zwei verschiedene Faktoren für Klasse 5 */
+  function big(lp, rng) {
+    const [a, b, c, d] = lp === 'F' ? [2, 5, 2, 6] : lp === 'Fuchs' ? [3, 10, 3, 10] : [2, 8, 2, 8];
+    let k, n; do { k = rng.int(a, b); n = rng.int(c, d); } while (k === n);
+    return { k, n };
+  }
+  const dot = (x, y, cls) => `<circle class="c1-dot${cls ? ' ' + cls : ''}" cx="${x}" cy="${y}" r="6"/>`;
+  /** Bild zu einer Liste von Gruppengrößen: Punktefeld (Reihen), umrandete Gruppen oder Sprünge am Zahlenstrahl */
+  function picSvg(typ, g, mark) {
+    let body = '', w, hgt;
+    if (typ === 'feld') {
+      w = Math.max(...g) * 18; hgt = g.length * 18;
+      g.forEach((n, r) => { for (let i = 0; i < n; i++) body += dot(i * 18 + 9, r * 18 + 9, mark && mark(r, i)); });
+    } else if (typ === 'gruppen') {
+      const cols = Math.min(5, Math.ceil(Math.sqrt(g.length * 2))), bw = 5 * 16 + 6, bh = Math.ceil(Math.max(...g) / 5) * 16 + 6;
+      w = Math.min(cols, g.length) * (bw + 8); hgt = Math.ceil(g.length / cols) * (bh + 8);
+      g.forEach((n, j) => {
+        const x = (j % cols) * (bw + 8) + 4, y = Math.floor(j / cols) * (bh + 8) + 4;
+        body += `<rect class="c1-ring" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12"/>`;
+        for (let i = 0; i < n; i++) body += dot(x + 11 + (i % 5) * 16, y + 11 + Math.floor(i / 5) * 16);
+      });
+    } else {
+      const total = sum(g), max = Math.floor(total / 5) * 5 + 5, step = max > 50 ? 10 : 5, px = v => 14 + v / max * 372;
+      w = 400; hgt = 96;
+      body += `<line class="c1-axis" x1="6" x2="394" y1="66" y2="66"/>`;
+      for (let v = 0; v <= max; v++) body += `<line class="c1-axis" x1="${px(v)}" x2="${px(v)}" y1="${v % step ? 62 : 56}" y2="${v % step ? 70 : 76}"/>` + (v % step ? '' : `<text class="c1-num" x="${px(v)}" y="93">${v}</text>`);
+      let at = 0;
+      for (const n of g) { const x1 = px(at), x2 = px(at + n); body += `<path class="c1-arc" d="M${x1} 62Q${(x1 + x2) / 2} ${62 - Math.min(100, 24 + (x2 - x1) * 1.2)} ${x2} 62"/>`; at += n; }
+    }
+    return `<svg xmlns="${NS}" class="c1-svg c1-svg-${typ}" viewBox="0 0 ${w} ${hgt}" aria-hidden="true">${body}</svg>`;
+  }
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const picText = c => T('pic.' + c.typ, { list: c.g.join(', ') });
+
+  /* Auswahl „2 von 4“ (Bilder oder Geschichten) */
+  function cardsRender(stage, ctx, head, cards, content) {
+    mount(stage, ctx, null);
+    cur.sel = [];
+    const btns = cards.map((c, i) => {
+      const b = h('button', Object.assign({ type: 'button', class: 'c1-card' }, content(c)));
+      b.addEventListener('click', () => { if (cur.locked) return; cur.sel = cur.sel.includes(i) ? cur.sel.filter(x => x !== i) : cur.sel.concat(i); cur.draw(); });
+      return b;
+    });
+    cur.draw = () => { btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.sel.includes(i))); b.classList.toggle('is-sel', cur.sel.includes(i)); }); LA.app.sel = cur.sel.slice(); };
+    cur.wrap.append(head, h('div', { class: 'c1-cards', role: 'group' }, btns));
+    cur.draw();
+  }
+  const rightOf = cards => cards.map((c, i) => (c.ok ? i : -1)).filter(i => i >= 0);
+  const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const cardsMode = {
+    brief: ans => (ans.length ? ans.map(i => i + 1).join(' und ') : 'nichts gewählt'),
+    solve: task => task.solution.slice(),
+    input: (entry, task, submit) => LA.inputs.done(entry, submit, () => cur.sel.slice().sort((a, b) => a - b), { markEl: cur.wrap, onLock: () => { cur.locked = true; } }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.sel = task.solution.slice(); cur.draw(); } }
+  };
+
+  const bilder = Object.assign({}, cardsMode, {
+    generate(level, lp, rng) {
+      const { k, n } = big(lp, rng), v = { k, n, total: k * n, mal: mal(k, n, level) };
+      const types = rng.shuffle(['feld', 'gruppen', 'strahl']), right = new Array(k).fill(n);
+      const uneven = right.slice(), a = rng.int(0, k - 1), b = (a + rng.int(1, k - 1)) % k; uneven[a]--; uneven[b]++;
+      const other = rng.pick([new Array(k + 1).fill(n), new Array(k).fill(n + 1), new Array(k).fill(n > 2 ? n - 1 : n + 2)]);
+      const cards = rng.shuffle([{ typ: types[0], g: right, ok: true }, { typ: types[1], g: right.slice(), ok: true },
+        { typ: rng.pick(['gruppen', 'strahl']), g: uneven, ok: false }, { typ: rng.pick(types), g: other, ok: false }]);
+      return { key: 'bl' + k + 'x' + n + cards.map(c => c.typ[0] + (c.ok ? '' : c.g.length + '.' + c.g[0])).join(''), prompt: T('bl.p', v), data: { k, n, cards, vars: v }, answerType: 'component', solution: rightOf(cards),
+        hints: [hint(1, 'bl.h1', v, {}), hint(2, 'bl.h2', v, { show: true })], meta: { ab: 'II', competence: 'term' } };
+    },
+    check(task, ans) {
+      const a = ans.slice().sort((x, y) => x - y);
+      if (sameList(a, task.solution)) return res(true);
+      const uneven = a.some(i => { const c = task.data.cards[i]; return !c.ok && !GR.equal(c.g); });
+      return res(false, uneven ? 'UNGLEICH_GRUPPEN' : undefined);
+    },
+    label: task => 'Passende Bilder zu ' + task.data.vars.mal,
+    praise: task => T('bl.ok', task.data.vars),
+    render(stage, task, ctx) { cardsRender(stage, ctx, h('div', { class: 'c1-term', text: task.data.vars.mal }), task.data.cards, c => ({ html: picSvg(c.typ, c.g), 'aria-label': picText(c) })); },
+    resultText: resultText('bilder')
+  });
+
+  /** „_ · _ = _“; der Tausch zählt, mit Hinweis auf die Rollen */
+  const eqRows = level => Object.assign([['_', word(level), '_', '=', '_']], { maxLen: 3 });
+  function eqCheck(d, ans, ok, okRolle) {
+    const [x, y, z] = ans;
+    if (x === d.k && y === d.n && z === d.k * d.n) return { ok: true, praise: T(ok, d.vars) };
+    if (x === d.n && y === d.k && z === d.k * d.n) return { ok: true, obs: ['FAKTOR_ROLLE'], praise: T(okRolle, d.vars) };
+    return res(false, z === x + y ? 'ADDIERT_FAKTOREN' : undefined);
+  }
+  const sprung = {
+    generate(level, lp, rng) {
+      const { k, n } = big(lp, rng), v = vars(k, n, level, ['teller', 'perle']);
+      return { key: 'sp' + k + 'x' + n, prompt: T('sp.p'), data: { k, n, vars: v, rows: eqRows(level) }, answerType: 'slots', solution: [k, n, k * n],
+        hints: [hint(1, 'sp.h1', v, {}), hint(2, 'sp.h2', v, {})], meta: { ab: 'I', competence: 'term' } };
+    },
+    check: (task, ans) => eqCheck(task.data, ans, 'sp.ok', 'sp.ok.rolle'),
+    brief: ans => ans.join(' '),
+    solve: task => task.solution,
+    label: task => 'Sprünge: ' + task.data.vars.mal,
+    praise: task => T('sp.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx, null);
+      cur.wrap.append(h('div', { class: 'c1-line', role: 'img', 'aria-label': T('pic.strahl', { list: new Array(d.k).fill(d.n).join(', ') }), html: picSvg('strahl', new Array(d.k).fill(d.n)) }));
+    },
+    input: (entry, task, submit) => slotInput(entry, task.data.rows, submit, task.solution),
+    resultText: resultText('sprung')
+  };
+
+  const aendern = {
+    generate(level, lp, rng) {
+      const top = lp === 'F' ? 5 : 9, op = rng.pick(['reihe', 'spalte', 'weg']);
+      let k, n; do { k = rng.int(op === 'weg' ? 3 : 2, top); n = rng.int(2, top); } while (k === n);
+      const k2 = op === 'reihe' ? k + 1 : op === 'weg' ? k - 1 : k, n2 = op === 'spalte' ? n + 1 : n, diff = op === 'spalte' ? k : n;
+      const v = { alt: mal(k, n, level), neu: mal(k2, n2, level), diff, a: k * n, b: k2 * n2 };
+      return { key: 'ae' + op[0] + k + 'x' + n, kind: op, prompt: T(op === 'weg' ? 'ae.p.weg' : 'ae.p.dazu', v), data: { k, n, op, vars: v }, answerType: 'number', solution: diff, maxLen: 3,
+        hints: [hint(1, 'ae.h1.' + op, v, {}), hint(2, 'ae.h2.' + op, v, { show: true })], meta: { ab: 'II', competence: 'term' } };
+    },
+    check(task, ans) {
+      const d = task.data, a = Number(ans);
+      if (a === task.solution) return res(true);
+      return res(false, a === (d.op === 'spalte' ? d.n : d.k) ? 'REIHE_VERWECHSELT' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => 'Verändern: ' + task.data.vars.alt + ' → ' + task.data.vars.neu,
+    praise: task => T(task.data.op === 'weg' ? 'ae.ok.weg' : 'ae.ok.dazu', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx, null);
+      const box = h('div', { class: 'c1-field', role: 'img', 'aria-label': T('pic.feld', { list: new Array(d.k).fill(d.n).join(', ') }) });
+      cur.wrap.append(h('div', { class: 'c1-term', text: d.vars.alt + ' → ' + d.vars.neu }), box);
+      cur.showChange = show => {
+        const g = new Array(d.k + (show && d.op === 'reihe' ? 1 : 0)).fill(d.n + (show && d.op === 'spalte' ? 1 : 0));
+        box.innerHTML = picSvg('feld', g, !show ? null : (r, i) => (d.op === 'reihe' && r === d.k) || (d.op === 'spalte' && i === d.n) ? 'is-new' : d.op === 'weg' && r === d.k - 1 ? 'is-gone' : '');
+      };
+      cur.showChange(false);
+    },
+    applyHint(hi) { if ((hi.action || {}).show) cur.showChange(true); },
+    afterOk() { cur.showChange(true); },
+    resultText: resultText('aendern')
+  };
+
+  const NAMES = ['Mia', 'Ben', 'Lea', 'Tim', 'Sara', 'Ali'];
+  const STORIES = ['kisten', 'saal', 'stifte', 'seiten', 'bus', 'regal'];
+  const story = (id, v, rng) => T('st.' + id, Object.assign({ a: rng.pick(NAMES) }, v));
+  const term = {
+    generate(level, lp, rng) {
+      const [lo, hi] = lp === 'F' ? [3, 12] : lp === 'Fuchs' ? [11, 30] : [6, 25];
+      let k, n; do { k = rng.int(2, lp === 'F' ? 6 : 10); n = rng.int(lo, hi); } while (k === n);
+      const id = rng.pick(STORIES), v = { k, n, total: k * n, mal: mal(k, n, level), mal2: mal(n, k, level) };
+      return { key: 'tm' + id + k + 'x' + n, kind: id, prompt: T('tm.p'), data: { k, n, story: story(id, v, rng), vars: v, rows: eqRows(level) }, answerType: 'slots', solution: [k, n, k * n],
+        hints: [hint(1, 'tm.h1', v, {}), hint(2, 'tm.h2', v, {})], meta: { ab: 'II', competence: 'geschichte' } };
+    },
+    check: (task, ans) => eqCheck(task.data, ans, 'tm.ok', 'tm.ok.rolle'),
+    brief: ans => ans.join(' '),
+    solve: task => task.solution,
+    label: task => 'Aufgabe zur Geschichte: ' + task.data.story,
+    praise: task => T('tm.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx, null); cur.wrap.append(h('p', { class: 'c1-story', text: task.data.story })); },
+    input: (entry, task, submit) => slotInput(entry, task.data.rows, submit, task.solution),
+    resultText: resultText('term')
+  };
+
+  const welche = Object.assign({}, cardsMode, {
+    generate(level, lp, rng) {
+      const { k, n } = big(lp, rng), v = { k, n, total: k * n, mal: mal(k, n, level), big: Math.max(k, n) + 6, small: Math.min(k, n) };
+      const ids = rng.shuffle(STORIES).slice(0, 2), wrong = rng.shuffle(['dazu', 'weg', 'ort']).slice(0, 2);
+      const b = rng.pick(NAMES.slice(3)), a = rng.pick(NAMES.slice(0, 3));
+      const cards = rng.shuffle(ids.map(id => ({ typ: id, text: story(id, v, rng), ok: true }))
+        .concat(wrong.map(id => ({ typ: id, text: T('no.' + id, Object.assign({ a, b }, v)), ok: false }))));
+      return { key: 'we' + k + 'x' + n + cards.map(c => c.typ.slice(0, 2)).join(''), prompt: T('we.p', v), data: { k, n, cards, vars: v }, answerType: 'component', solution: rightOf(cards),
+        hints: [hint(1, 'we.h1', v, {}), hint(2, 'we.h2', v, { show: true })], meta: { ab: 'II', competence: 'geschichte' } };
+    },
+    check(task, ans) {
+      const a = ans.slice().sort((x, y) => x - y);
+      if (sameList(a, task.solution)) return res(true);
+      return res(false, a.some(i => ['dazu', 'ort'].includes(task.data.cards[i].typ)) ? 'ADDIERT_FAKTOREN' : undefined);
+    },
+    label: task => 'Passende Geschichten zu ' + task.data.vars.mal,
+    praise: task => T('we.ok', task.data.vars),
+    render(stage, task, ctx) { cardsRender(stage, ctx, h('div', { class: 'c1-term', text: task.data.vars.mal }), task.data.cards, c => ({ text: c.text })); },
+    resultText: resultText('welche')
+  });
+
+  /* =====================================================================================================
      9  Gleich viele, aber anders (Fuchs, AB II/III)
      ===================================================================================================== */
   const FO = ['arten', 'warum', 'finde', 'je', 'mehr'];
@@ -352,6 +539,6 @@
 
   LA.app = {
     setPoint: v => { forced = v; }, style, mal,              // für Tests
-    modes: { gleich, gruppen, bild, legen, passt, geschichte, tausch, markt: { free: markt }, forscher }
+    modes: { gleich, gruppen, bild, legen, passt, geschichte, tausch, bilder, sprung, aendern, term, welche, markt: { free: markt }, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
