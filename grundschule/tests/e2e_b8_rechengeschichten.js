@@ -38,6 +38,16 @@ async function run(browser, name) {
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Geschichten-Erfinder'), 'Fuchs: Geschichten-Erfinder');
 
+  section('Vorgerechnetes Beispiel (noch ohne Eingabe)');
+  for (const m of ['passiert', 'rueckwaerts', 'zusammen', 'mehr']) for (const seed of [1, 2, 3, 4]) {
+    await start(page, '?embed=1&profil=S&modus=' + m + '&seed=' + seed);
+    const x = await page.evaluate(() => { const s = LA.shell, gen = s.mode.generate; let t; s.mode.example = (...a) => (t = gen(...a)); s.showExample(); delete s.mode.example; return { data: t.data, solution: t.solution }; });
+    eq(await page.evaluate(() => [document.querySelector('.stage .b8-eqcard').textContent]), [[x.solution.a, x.solution.op, x.solution.b, '=', x.solution.c].join(' ')], m + ' (' + seed + '): Lösung steht da');
+    if (full && seed === 1) await shotAll(page, 'beispiel_' + m);
+    await page.locator('.bubble-actions .btn').click();
+    ok(await page.evaluate(() => !!LA.shell.task) && !(await page.locator('.stage.is-example').count()), m + ' (' + seed + '): „Jetzt du“ startet die erste Aufgabe');
+  }
+
   section('Film: vorwärts, rückwärts, anhalten');
   t = await seek(page, '?embed=1&profil=S&modus=passiert&stufe=3', x => x.data.op === '−' && x.data.type === 'parkplatz' && x.data.b >= 2);
   d = t.data;
