@@ -303,10 +303,12 @@ async function run(browser, name) {
   let r = await page.evaluate(() => LA.app.riddle);
   const hidden = r.side === 'rechts' ? r.right : r.left;
   eq([await page.locator('.sb-lid').count(), await page.locator('.sb-dot').count()], [1, 9 - hidden], 'eine Seite ist zugedeckt');
-  eq(await say(), r.side === 'rechts' ? `Kind 2: In der Box sind 9. Links sind ${r.left}. Wie viele sind rechts?` : `Kind 2: In der Box sind 9. Rechts sind ${r.right}. Wie viele sind links?`, 'Frage an Kind 2');
+  // Bei 1 heißt es „ist“ statt „sind“ (LA.einzahl)
+  const einzahl = text => page.evaluate(x => LA.einzahl(x), text);
+  eq(await say(), await einzahl(r.side === 'rechts' ? `Kind 2: In der Box sind 9. Links sind ${r.left}. Wie viele sind rechts?` : `Kind 2: In der Box sind 9. Rechts sind ${r.right}. Wie viele sind links?`), 'Frage an Kind 2');
   if (full) await shotAll(page, 'raetsel_frage');
   await page.locator('.a4-riddle .btn-primary').click();
-  eq([await say(), await page.locator('.sb-lid').count()], [`9 = ${r.left} + ${r.right}. Verdeckt waren ${hidden}.`, 0], 'Aufdecken zeigt die Lösung');
+  eq([await say(), await page.locator('.sb-lid').count()], [await einzahl(`9 = ${r.left} + ${r.right}. Verdeckt waren ${hidden}.`), 0], 'Aufdecken zeigt die Lösung');
   if (full) await shotAll(page, 'raetsel_aufgedeckt');
   await page.locator('.a4-riddle .btn-primary').click();
   eq(await say(), 'Kind 2 schüttelt. Kind 1 schaut weg.', 'Rollen werden getauscht');
