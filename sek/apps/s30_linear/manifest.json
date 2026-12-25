@@ -1,0 +1,297 @@
+{
+  "id": "s30",
+  "file": "s30_linear.html",
+  "title": "Lineare Funktionen",
+  "subject": "mathematik",
+  "topic_id": "funktionen",
+  "subtopic": "lineare-funktionen",
+  "topic": "Funktionen",
+  "subtitle": "Geraden ablesen und zeichnen, Gleichungen aufstellen, Nullstellen, Alltag und eigene Beispiele",
+  "klassen": [
+    7,
+    8,
+    9
+  ],
+  "leitidee": "Muster und Strukturen",
+  "regal": "rechnen",
+  "layout": "side",
+  "vorschau": {
+    "modus": "ablesen",
+    "stufe": 1,
+    "seed": 3
+  },
+  "components": [
+    "plot",
+    "mathtasten"
+  ],
+  "related": [
+    "s3",
+    "s16",
+    "s6"
+  ],
+  "modes": [
+    {
+      "id": "ablesen",
+      "title": "Gleichung am Graphen ablesen",
+      "phase": 1,
+      "ab": "I",
+      "klassen": [
+        7,
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "zeichnen",
+      "title": "Geraden zeichnen",
+      "phase": 2,
+      "ab": "II",
+      "klassen": [
+        7,
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "punkte",
+      "title": "Gleichung aufstellen",
+      "phase": 2,
+      "ab": "II",
+      "klassen": [
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "wert",
+      "title": "Werte und Nullstellen",
+      "phase": 2,
+      "ab": "II",
+      "klassen": [
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "sache",
+      "title": "Lineare Funktionen im Alltag",
+      "phase": 3,
+      "ab": "II",
+      "klassen": [
+        7,
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "erzeugen",
+      "title": "Eigene Gerade finden",
+      "phase": 3,
+      "ab": "III",
+      "klassen": [
+        8,
+        9
+      ],
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "leicht"
+    },
+    {
+      "id": 2,
+      "title": "mittel"
+    },
+    {
+      "id": 3,
+      "title": "knifflig"
+    }
+  ],
+  "settings": {},
+  "laufzeit": {
+    "braucht": {
+      "plot": 1,
+      "mathtasten": 2
+    },
+    "nutzt": {
+      "erklaerung": 1
+    }
+  },
+  "errorCodes": {
+    "SYNTAX": "Eingabe nicht lesbar",
+    "WRONG": "falsch, ohne erkannten Fehlertyp",
+    "VERTAUSCHT": "m und b vertauscht",
+    "VORZEICHEN": "Vorzeichen der Steigung oder beim Umstellen",
+    "VORZEICHEN_B": "Vorzeichen von b",
+    "XACHSE": "Schnitt mit der x-Achse statt b",
+    "B_FALSCH": "b falsch",
+    "KEHRWERT": "Δx durch Δy gerechnet",
+    "NUR_DY": "nicht durch Δx geteilt",
+    "STEIGUNG": "Steigung falsch",
+    "Y_ALS_B": "y-Wert eines Punktes als b",
+    "SENKRECHT": "zwei Punkte mit gleichem x",
+    "B_VERGESSEN": "b bzw. Anfangswert vergessen",
+    "EINGESETZT": "y-Wert für x eingesetzt",
+    "NICHT_GETEILT": "nicht durch m geteilt",
+    "YACHSE": "y-Achsenabschnitt statt Nullstelle",
+    "MAL_STATT_DURCH": "multipliziert statt dividiert",
+    "ADDIERT": "Änderungsraten addiert",
+    "PREIS_STATT_MENGE": "Funktionswert statt Stelle",
+    "RICHTUNG": "Steigen und Fallen verwechselt",
+    "ACHSE": "y-Achsenabschnitt nicht wie verlangt",
+    "PUNKT": "Punkt liegt nicht auf der Geraden",
+    "NICHT_PARALLEL": "nicht parallel",
+    "IDENTISCH": "identisch statt parallel",
+    "LAGE": "parallel auf der falschen Seite",
+    "FLACHER": "nicht steiler"
+  },
+  "erklaerungen": [
+    {
+      "id": "geraden",
+      "title": "Was bedeuten m und b?",
+      "modes": [
+        "ablesen",
+        "zeichnen",
+        "punkte",
+        "wert",
+        "sache",
+        "erzeugen"
+      ],
+      "errorCodes": {
+        "VERTAUSCHT": "achse",
+        "KEHRWERT": "steigung",
+        "NUR_DY": "steigung",
+        "VORZEICHEN": "fallen"
+      }
+    }
+  ],
+  "competences": [
+    {
+      "id": "ablesen",
+      "title": "Ich kann zu einer Geraden die Gleichung angeben.",
+      "modes": [
+        "ablesen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "zeichnen",
+      "title": "Ich kann eine Gerade zu ihrer Gleichung zeichnen.",
+      "modes": [
+        "zeichnen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "punkte",
+      "title": "Ich kann aus einer Tabelle oder zwei Punkten die Gleichung bestimmen.",
+      "modes": [
+        "punkte"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "wert",
+      "title": "Ich kann Werte und Nullstellen linearer Funktionen berechnen.",
+      "modes": [
+        "wert"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "sache",
+      "title": "Ich kann Alltagssituationen mit linearen Funktionen beschreiben.",
+      "modes": [
+        "sache"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    },
+    {
+      "id": "erzeugen",
+      "title": "Ich kann Geraden mit vorgegebenen Eigenschaften angeben.",
+      "modes": [
+        "erzeugen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}
