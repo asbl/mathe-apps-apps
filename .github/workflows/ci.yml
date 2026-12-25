@@ -9,6 +9,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Neuer Push auf denselben PR bricht den veralteten Lauf ab; alle anderen Läufe bleiben unberührt.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -31,4 +36,6 @@ jobs:
           ln -s ../engine/assets grundschule/assets
           ln -s ../engine/core sek/core
           ln -s ../engine/assets sek/assets
-          for t in grundschule/apps/*/tasks.test.js sek/apps/*/tasks.test.js; do node "$t" | tail -1; done
+          # Je Kern ein Test gleichzeitig; xargs meldet einen Fehler, sobald einer der Tests fehlschlägt.
+          printf '%s\0' grundschule/apps/*/tasks.test.js sek/apps/*/tasks.test.js | xargs -0 -P "$(nproc)" -I{} bash -c '
+            if aus=$(node "$1" 2>&1); then tail -1 <<<"$aus"; else printf "✘ %s\n%s\n" "$1" "$(tail -c 3000 <<<"$aus")"; exit 1; fi' _ {}
