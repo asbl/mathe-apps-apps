@@ -164,11 +164,13 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
   for (const level of meta.levels) for (const lp of meta.profiles) {
     test(`Generator ${meta.id} · Stufe ${level} · Profil ${lp}: ${N} Aufgaben`, () => {
       const rng = LA.rng.mulberry32(level * 131 + lp.length * 7 + meta.id.length);
-      const classes = {}, keys = new Set();
+      const gesehen = new Map(), classes = {}, keys = new Set();
       for (let i = 0; i < N; i++) {
         const t = mode.generate(level, lp, rng);
+        const inhalt = JSON.stringify(t), bekannt = gesehen.get(inhalt);
+        if (bekannt !== undefined) { classes[bekannt]++; continue; }      // dieselbe Aufgabe wurde schon geprüft, nur mitzählen
         const cls = (level >= 5 || (meta.id === 'forscher' && level === 7) ? BIGV : VERIFY)[meta.id](t, level, lp);
-        classes[cls] = (classes[cls] || 0) + 1; keys.add(t.key);
+        classes[cls] = (classes[cls] || 0) + 1; gesehen.set(inhalt, cls); keys.add(t.key);
         assert.strictEqual(t.meta.competence, COMP[meta.id]);
         const sol = mode.solve(t), r = mode.check(t, sol);
         assert.ok(r.ok, 'check lehnt die Musterlösung ab: ' + t.key);

@@ -54,11 +54,13 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
   for (const level of meta.levels) for (const lp of meta.profiles) {
     test(`Generator ${meta.id} · Stufe ${level} · Profil ${lp}: ${N} Aufgaben`, () => {
       const rng = LA.rng.mulberry32(level * 131 + lp.length * 7 + meta.id.length);
-      const classes = {};
+      const gesehen = new Map(), classes = {};
       for (let i = 0; i < N; i++) {
         const t = mode.generate(level, lp, rng);
+        const inhalt = JSON.stringify(t), bekannt = gesehen.get(inhalt);
+        if (bekannt !== undefined) { classes[bekannt]++; continue; }      // dieselbe Aufgabe wurde schon geprüft, nur mitzählen
         const cls = VERIFY[meta.id](t, level, lp);
-        classes[cls] = (classes[cls] || 0) + 1;
+        classes[cls] = (classes[cls] || 0) + 1; gesehen.set(inhalt, cls);
         const sol = mode.solve(t), r = mode.check(t, sol);
         assert.ok(r.ok, 'check lehnt die Musterlösung ab: ' + t.key);
         const texts = [t.prompt, mode.label(t), r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label));

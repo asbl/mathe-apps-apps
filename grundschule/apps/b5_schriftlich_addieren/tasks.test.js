@@ -85,8 +85,12 @@ const VERIFY = {
     assert.strictEqual(new Set(d.blots.map(id => id.split(':')[1])).size, d.blots.length, 'je Spalte höchstens ein Klecks (eindeutige Lösung)');
     d.blots.forEach((id, k) => { const [w, i] = id.split(':'), n = w === 'res' ? sum : nums[+w[1]]; assert.ok(+i < String(n).length); assert.strictEqual(t.solution[k], String(Math.floor(n / 10 ** +i) % 10)); });
     // Eindeutigkeit durch Probieren: genau eine Belegung der Kleckse ergibt eine richtige Rechnung
-    let hits = 0; const total = 10 ** d.blots.length;
-    for (let m = 0; m < total; m++) { const a = nums.slice(); let s = sum, x = m; for (const id of d.blots) { const [w, i] = id.split(':'), dig = x % 10; x = Math.floor(x / 10); const p = 10 ** +i; if (w === 'res') s = s - (Math.floor(s / p) % 10) * p + dig * p; else { const r = +w[1]; a[r] = a[r] - (Math.floor(a[r] / p) % 10) * p + dig * p; } } if (sumOf(a) === s) hits++; }
+    // Je Klecks ändert sich die Differenz „Summanden − Ergebnis“ unabhängig von den anderen. Statt aller 10⁴ Belegungen zählen wir,
+    // welche Teilsummen der ersten beiden Kleckse zu denen der übrigen passen (gleiche Trefferzahl, viel weniger Schritte).
+    const beitrag = d.blots.map(id => { const [w, i] = id.split(':'), n = w === 'res' ? sum : nums[+w[1]], p = 10 ** +i, alt = Math.floor(n / p) % 10; return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => (x - alt) * p * (w === 'res' ? -1 : 1)); });
+    const summen = teile => teile.reduce((l, b) => l.flatMap(x => b.map(y => x + y)), [0]), rest = sumOf(nums) - sum, vorn = new Map();
+    for (const x of summen(beitrag.slice(0, 2))) vorn.set(x, (vorn.get(x) || 0) + 1);
+    let hits = 0; for (const y of summen(beitrag.slice(2))) hits += vorn.get(-rest - y) || 0;
     assert.strictEqual(hits, 1, 'Kleckse eindeutig lösbar');
     return 'k' + d.blots.length + sum % 5;
   },

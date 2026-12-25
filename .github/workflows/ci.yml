@@ -36,6 +36,7 @@ jobs:
           ln -s ../engine/assets grundschule/assets
           ln -s ../engine/core sek/core
           ln -s ../engine/assets sek/assets
+          lscpu | grep 'Model name'
           # Je Kern ein Test gleichzeitig; xargs meldet einen Fehler, sobald einer der Tests fehlschlägt.
           printf '%s\0' grundschule/apps/*/tasks.test.js sek/apps/*/tasks.test.js | xargs -0 -P "$(nproc)" -I{} bash -c '
-            if aus=$(node "$1" 2>&1); then tail -1 <<<"$aus"; else printf "✘ %s\n%s\n" "$1" "$(tail -c 3000 <<<"$aus")"; exit 1; fi' _ {}
+            if aus=$(node "$1" 2>&1); then echo "$SECONDS s  $(tail -1 <<<"$aus")  $1"; else printf "✘ %s\n%s\n" "$1" "$(tail -c 3000 <<<"$aus")"; exit 1; fi' _ {}

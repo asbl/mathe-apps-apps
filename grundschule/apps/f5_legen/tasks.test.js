@@ -8,6 +8,10 @@ globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root
 ['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/tiles.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, TL = globalThis.LA.Tiles, M = LA.app.modes, A = LA.app;
+{ // Der Löser ist deterministisch: gleiche Fläche mit gleichen Teilen nur einmal rechnen, das Ergebnis immer als neue Kopie ausgeben
+  const loesen = TL.solve, bekannt = new Map();
+  TL.solve = (...a) => { const k = JSON.stringify(a); if (!bekannt.has(k)) bekannt.set(k, JSON.stringify(loesen.apply(TL, a))); return JSON.parse(bekannt.get(k)); };
+}
 const N = 10000;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
@@ -127,11 +131,13 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
   for (const level of meta.levels) for (const lp of meta.profiles) {
     test(`Generator ${meta.id} · Stufe ${level} · Profil ${lp}: ${N} Aufgaben`, () => {
       const rng = LA.rng.mulberry32(level * 131 + lp.length * 7 + meta.id.length);
-      const classes = {}, keys = new Set();
+      const gesehen = new Map(), classes = {}, keys = new Set();
       for (let i = 0; i < N; i++) {
         const t = mode.generate(level, lp, rng);
+        const inhalt = JSON.stringify(t), bekannt = gesehen.get(inhalt);
+        if (bekannt !== undefined) { classes[bekannt]++; continue; }      // dieselbe Aufgabe wurde schon geprüft, nur mitzählen
         const cls = VERIFY[meta.id](t, level, lp);
-        classes[cls] = (classes[cls] || 0) + 1; keys.add(t.key);
+        classes[cls] = (classes[cls] || 0) + 1; gesehen.set(inhalt, cls); keys.add(t.key);
         assert.strictEqual(t.meta.competence, COMP[meta.id]);
         const sol = mode.solve(t), r = mode.check(t, sol);
         assert.ok(r.ok, 'check lehnt die Musterlösung ab: ' + t.key);
