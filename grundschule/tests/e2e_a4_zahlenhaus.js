@@ -4,6 +4,7 @@
 'use strict';
 const path = require('path');
 const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, shotAll, main, groups } = require('./e2e_lib.js');
+const sind = n => (n === 1 ? 'ist' : 'sind');   // „Links ist 1“, sonst „Links sind 4“
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'a4_zahlenhaus.html');
 groups.push(['.a4-box', '.a4-house'], ['.a4-house', '.a4-field'], ['.a4-box', '.a4-field'], ['.a4-zone', '.stage'], ['.slots', '.numpad'], ['.numpad', '.a4-dup'], ['.a4-col', '.a4-col + .a4-col'], ['.a4-riddle .prompt', '.a4-riddle .a4-box'], ['.a4-riddle .a4-box', '.a4-riddle .a4-bar']);
 
@@ -303,7 +304,7 @@ async function run(browser, name) {
   let r = await page.evaluate(() => LA.app.riddle);
   const hidden = r.side === 'rechts' ? r.right : r.left;
   eq([await page.locator('.sb-lid').count(), await page.locator('.sb-dot').count()], [1, 9 - hidden], 'eine Seite ist zugedeckt');
-  eq(await say(), r.side === 'rechts' ? `Kind 2: In der Box sind 9. Links sind ${r.left}. Wie viele sind rechts?` : `Kind 2: In der Box sind 9. Rechts sind ${r.right}. Wie viele sind links?`, 'Frage an Kind 2');
+  eq(await say(), r.side === 'rechts' ? `Kind 2: In der Box sind 9. Links ${sind(r.left)} ${r.left}. Wie viele sind rechts?` : `Kind 2: In der Box sind 9. Rechts ${sind(r.right)} ${r.right}. Wie viele sind links?`, 'Frage an Kind 2');
   if (full) await shotAll(page, 'raetsel_frage');
   await page.locator('.a4-riddle .btn-primary').click();
   eq([await say(), await page.locator('.sb-lid').count()], [`9 = ${r.left} + ${r.right}. Verdeckt waren ${hidden}.`, 0], 'Aufdecken zeigt die Lösung');
@@ -335,7 +336,7 @@ async function run(browser, name) {
   t = await task(page);
   const vis = t.data.side === 'rechts' ? t.data.a : t.data.b;
   eq([await page.locator('.sb-img').count(), await page.locator('.sb-lid').count(), await page.locator('.a4-field:visible').count()], [vis, 1, 0], 'versteckt: sichtbare Bilder, eine Seite zugedeckt, kein Plättchenfeld');
-  eq(await page.locator('.prompt').first().textContent(), t.data.side === 'rechts' ? `In der Box sind ${t.data.n} ${BILD[t.data.sym]}. Links sind ${t.data.g}. Wie viele sind rechts?` : `In der Box sind ${t.data.n} ${BILD[t.data.sym]}. Rechts sind ${t.data.g}. Wie viele sind links?`, 'Frage mit Gegenstand');
+  eq(await page.locator('.prompt').first().textContent(), t.data.side === 'rechts' ? `In der Box sind ${t.data.n} ${BILD[t.data.sym]}. Links ${sind(t.data.g)} ${t.data.g}. Wie viele sind rechts?` : `In der Box sind ${t.data.n} ${BILD[t.data.sym]}. Rechts ${sind(t.data.g)} ${t.data.g}. Wie viele sind links?`, 'Frage mit Gegenstand');
   if (full) await shotAll(page, 's0_versteckt');
   await type(page, t.solution);
   eq(await page.evaluate(() => [LA.shell.round.last.ok, LA.shell.round.last.level]), [true, 6], 'richtig gelöst, Stufe 6 protokolliert');
