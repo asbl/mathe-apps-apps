@@ -67,6 +67,14 @@ async function run(browser, name) {
   await page.locator('.entry .btn-go').last().click();
   eq(await page.locator('.s30-pruefen').isDisabled(), true, 'nächste Aufgabe beginnt leer');
 
+  await start(page, 'zeichnen', 2);
+  const hilfe = page.locator('.top-btn.help');
+  await hilfe.click();
+  await hilfe.click();
+  eq(await page.locator('.stage.has-solution .pl-point').count(), 2, 'Lösung zeigt beide Punkte');
+  await page.locator('.entry .btn-go').last().click();
+  eq(await anzahl(page, '.pl-point'), 0, 'nach der Lösung beginnt die nächste Aufgabe leer');
+
   section('3 Gleichung aufstellen');
   for (const stufe of [1, 3]) {
     t = await start(page, 'punkte', stufe);

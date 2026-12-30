@@ -211,7 +211,7 @@
       male();
       mat.setze = setze;
       return { mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); }, retry() {},
-        lock() { zu = true; ok.disabled = neu.disabled = true; }, solution: s => { pts = s.map(p => p.slice()); male(); } };
+        lock() { zu = true; ok.disabled = neu.disabled = true; }, solution: tk => { pts = tk.solution.map(p => p.slice()); male(); } };
     },
     applyHint(hi, task) { if (hi.stage === 2) zeigeDreieck(task.data); },
     afterOk(task) { zeigeDreieck(task.data); }
